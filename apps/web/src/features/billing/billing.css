@@ -1,0 +1,68 @@
+.plan-hero {
+  margin: 2px 0 0;
+  font-size: 22px;
+  letter-spacing: -0.5px;
+}
+
+.plan-price {
+  display: block;
+  margin-top: 4px;
+  color: #302b40;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+}
+
+.plan-period {
+  color: #8b8499;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.plan-table th[scope="row"] {
+  color: #4a4559;
+  font-weight: 600;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 13px;
+  background: #fff;
+}
+
+.plan-table thead th {
+  vertical-align: bottom;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.plan-name {
+  display: block;
+  color: #5c40b2;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.plan-current {
+  display: inline-block;
+  margin-top: 4px;
+  color: #1f7a4a;
+  font-size: 11px;
+}
+
+.plan-table .is-current {
+  background: #faf7ff;
+}
+
+.checkout-box {
+  display: grid;
+  gap: 8px;
+  padding: 14px 16px;
+  border: 1px dashed #c9bff0;
+  border-radius: 12px;
+  background: #faf8fe;
+}
+
+.checkout-box .demo-tag {
+  justify-self: start;
+  margin: 0;
+}

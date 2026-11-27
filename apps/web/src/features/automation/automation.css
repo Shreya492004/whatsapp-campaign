@@ -1,0 +1,49 @@
+.workflow-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.workflow-card.is-off {
+  background: #fcfbfe;
+}
+
+.workflow-card.is-off .panel-title {
+  color: #8b8499;
+}
+
+.workflow-summary {
+  margin: 0;
+  overflow: hidden;
+  color: #4a4559;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.trigger-line {
+  margin: 0;
+  color: #6f6982;
+  font-size: 13px;
+}
+
+.type-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.safety-list {
+  max-width: 760px;
+  padding: 20px 22px;
+  border: 1px solid #ece7f6;
+  border-radius: 14px;
+  background: #fff;
+}
+
+@media (max-width: 640px) {
+  .type-grid {
+    grid-template-columns: 1fr;
+  }
+}

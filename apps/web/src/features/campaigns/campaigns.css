@@ -1,0 +1,115 @@
+.stepper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+}
+
+.stepper button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px 7px 7px;
+  border: 1px solid #ece7f6;
+  border-radius: 999px;
+  background: #fff;
+  color: #6f6982;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+}
+
+.stepper button:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.stepper-num {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border-radius: 50%;
+  background: #f0eef4;
+  font-size: 12px;
+}
+
+.stepper .is-current button {
+  border-color: #8b70e2;
+  color: #5c40b2;
+}
+
+.stepper .is-current .stepper-num {
+  background: #7556d9;
+  color: #fff;
+}
+
+.stepper .is-done .stepper-num {
+  background: #e3f6ea;
+  color: #1f7a4a;
+}
+
+.wizard-panel {
+  display: grid;
+  gap: 18px;
+}
+
+.wizard-footer {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 16px;
+  border-top: 1px solid #f3f0f9;
+}
+
+.choice-list {
+  display: grid;
+  gap: 8px;
+}
+
+.eligibility {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: #f7f3ff;
+}
+
+.eligibility > div {
+  display: grid;
+}
+
+.eligibility-list {
+  margin: 0;
+  padding-left: 18px;
+  color: #4a4559;
+  line-height: 1.7;
+}
+
+.review-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 24px;
+  align-items: start;
+}
+
+.progress-block {
+  margin-bottom: 18px;
+}
+
+.summary-grid-5 {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+@media (max-width: 1000px) {
+  .review-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-grid-5 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

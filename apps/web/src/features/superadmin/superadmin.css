@@ -1,0 +1,63 @@
+.sidebar-staff {
+  background: #221c3a;
+  border-right-color: #2f2850;
+}
+
+.sidebar-staff .brand,
+.sidebar-staff .profile-name {
+  color: #f3efff;
+}
+
+.sidebar-staff .section-label,
+.sidebar-staff .profile-role {
+  color: #a59cc8;
+}
+
+.sidebar-staff .nav-link {
+  color: #cfc8ea;
+}
+
+.sidebar-staff .nav-link:hover {
+  background: rgb(255 255 255 / 8%);
+  color: #fff;
+}
+
+.sidebar-staff .nav-link[aria-current="page"] {
+  background: #3a2f6b;
+  color: #fff;
+}
+
+.sidebar-staff .sidebar-footer {
+  border-top-color: #352d5a;
+}
+
+.sidebar-staff .signout {
+  color: #cfc8ea;
+}
+
+.support-start {
+  max-width: 620px;
+  margin-bottom: 18px;
+}
+
+.flag-list {
+  display: grid;
+  gap: 10px;
+  max-width: 760px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.flag-list p {
+  margin: 0;
+}
+
+.demo-reset {
+  max-width: 760px;
+  margin-top: 24px;
+}
+
+.demo-reset p {
+  margin: 0;
+}

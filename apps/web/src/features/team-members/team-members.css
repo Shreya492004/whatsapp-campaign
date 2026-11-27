@@ -1,0 +1,35 @@
+.team-page {
+  max-width: 1120px;
+}
+
+
+/* Role guide */
+
+.role-guide {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.role-guide-item {
+  padding: 16px 18px;
+  border: 1px solid #ece7f6;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.role-guide-title {
+  display: block;
+  color: #5c40b2;
+  font-weight: 700;
+}
+
+.role-guide-description {
+  display: block;
+  margin-top: 6px;
+  color: #6f6982;
+  line-height: 1.6;
+}

@@ -1,0 +1,156 @@
+.bulk-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #f1ecff;
+}
+
+.bulk-bar .field-select {
+  min-height: 30px;
+}
+
+.col-check {
+  width: 36px;
+}
+
+.col-check input {
+  accent-color: #7556d9;
+}
+
+.rule-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.rule-row .field-input {
+  flex: 1 1 140px;
+}
+
+.rule-list {
+  margin: 12px 0 0;
+  padding-left: 18px;
+  color: #4a4559;
+  line-height: 1.7;
+}
+
+.dropzone {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 32px 20px;
+  border: 1.5px dashed #c9bff0;
+  border-radius: 12px;
+  background: #faf8fe;
+  cursor: pointer;
+  text-align: center;
+}
+
+.dropzone:focus-within {
+  border-color: #7556d9;
+}
+
+.dropzone-title {
+  font-weight: 700;
+}
+
+.preview-table {
+  max-height: 260px;
+  overflow: auto;
+}
+
+/* Tag picker */
+
+.tag-picker .row .field-select {
+  flex: 1 1 200px;
+}
+
+.tag-selected {
+  min-height: 26px;
+  align-items: center;
+}
+
+.tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 4px 3px 10px;
+  border-radius: 999px;
+  background: #ede6ff;
+  color: #5c40b2;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.tag-chip button {
+  display: grid;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.tag-chip button:hover,
+.tag-chip button:focus-visible {
+  background: rgb(92 64 178 / 15%);
+}
+
+.tag-chip-icon {
+  width: 11px;
+  height: 11px;
+}
+
+.tag-empty {
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px dashed #d9d2ea;
+  border-radius: 10px;
+  background: #faf8fe;
+}
+
+.tag-empty p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.tag-new {
+  margin-top: 4px;
+}
+
+.tag-mode {
+  justify-self: start;
+}
+
+.tag-panel {
+  display: grid;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid #ece7f6;
+  border-radius: 10px;
+  background: #faf8fe;
+}
+
+.tag-panel .inline-form {
+  margin-top: 0;
+}
+
+.field-label-sm {
+  color: #6f6982;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.tag-picker > .muted-note {
+  margin: 0;
+}

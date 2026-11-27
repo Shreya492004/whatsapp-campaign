@@ -1,0 +1,78 @@
+.auth-page {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 16px;
+  background: radial-gradient(circle at 20% 0%, #efe8ff 0, transparent 45%), #fcfbff;
+}
+
+.auth-brand {
+  margin-bottom: 26px;
+}
+
+.auth-card {
+  width: min(440px, 100%);
+  padding: 28px 30px;
+  border: 1px solid #ece7f6;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 18px 50px rgb(41 32 77 / 8%);
+}
+
+.auth-title {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: -0.5px;
+}
+
+.auth-subtitle {
+  margin: 8px 0 20px;
+  color: #6f6982;
+  line-height: 1.6;
+}
+
+.auth-footer {
+  margin-top: 18px;
+  color: #6f6982;
+  text-align: center;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.demo-accounts {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid #f3f0f9;
+}
+
+.demo-accounts summary {
+  color: #5c40b2;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.org-choices {
+  margin-bottom: 14px;
+}
+
+.org-choice {
+  display: grid;
+  width: 100%;
+  gap: 2px;
+  padding: 12px 14px;
+  border: 1px solid #ece7f6;
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+.org-choice:hover,
+.org-choice:focus-visible {
+  border-color: #8b70e2;
+  background: #faf7ff;
+}
