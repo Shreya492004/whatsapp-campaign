@@ -4,8 +4,7 @@ import { Button } from "../../components/common/Button";
 import { TextField } from "../../components/common/Fields";
 import { useSession } from "../../context/SessionContext";
 import { errorMessage } from "../../hooks/useAction";
-import { STAFF_DEMO_EMAIL, authService, demoEmails, type Membership } from "../../services/authService";
-import { resetDemoData } from "../../services/persistence";
+import { DEMO_PASSWORD, STAFF_DEMO_EMAIL, authService, demoEmails, type Membership } from "../../services/authService";
 import { ROLE_LABELS } from "../../types/roles";
 import { AuthShell } from "./AuthShell";
 
@@ -45,7 +44,7 @@ export function LoginPage() {
   }
 
   function choose(m: Membership) {
-    authService.chooseOrg(m);
+    void authService.chooseOrg(m).catch(() => undefined);
     signInOrg(m.orgId, m.actor);
     navigate("/app");
   }
@@ -94,11 +93,19 @@ export function LoginPage() {
         <p className="muted-note center">Forgot your password? Ask your organization's admin, or contact support.</p>
       </form>
 
+      {import.meta.env.DEV && (
       <details className="demo-accounts">
         <summary>Demo accounts</summary>
         <p className="muted-note">
-          This build has no real authentication. These accounts belong to the sample business "Demo Company". Pick one to fill in its email, then enter any
-          password. Businesses you create with Sign up are saved in this browser; log in with the email you used.
+          These accounts belong to the sample business "Demo Company" (created by <code>npm run db:seed</code>). Pick one to fill in its email
+          {DEMO_PASSWORD ? (
+            <>
+              , then use the development password <code>{DEMO_PASSWORD}</code>.
+            </>
+          ) : (
+            "."
+          )}{" "}
+          Businesses you create with Sign up log in with the email and password you chose.
         </p>
         <ul className="item-list">
           {demoEmails().map((d) => (
@@ -119,11 +126,8 @@ export function LoginPage() {
             </button>
           </li>
         </ul>
-        <Button size="sm" variant="ghost" className="btn-text-danger" onClick={resetDemoData}>
-          Reset demo data
-        </Button>
-        <p className="muted-note">Deletes every business created in this browser and restores the sample data.</p>
       </details>
+      )}
     </AuthShell>
   );
 }

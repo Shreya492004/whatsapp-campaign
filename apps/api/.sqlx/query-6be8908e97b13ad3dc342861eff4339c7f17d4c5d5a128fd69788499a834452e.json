@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT u.email FROM organization_members m JOIN users u ON u.id = m.user_id\n             WHERE m.organization_id = $1 AND m.id = $2 AND m.status = 'active'",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "email",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "6be8908e97b13ad3dc342861eff4339c7f17d4c5d5a128fd69788499a834452e"
+}

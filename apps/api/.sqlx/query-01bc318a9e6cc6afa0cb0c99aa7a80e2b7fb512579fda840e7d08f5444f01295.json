@@ -1,0 +1,20 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE organizations SET name = $2, email = $3, phone = $4, address = $5, timezone = $6, logo_file_id = $7 WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "01bc318a9e6cc6afa0cb0c99aa7a80e2b7fb512579fda840e7d08f5444f01295"
+}

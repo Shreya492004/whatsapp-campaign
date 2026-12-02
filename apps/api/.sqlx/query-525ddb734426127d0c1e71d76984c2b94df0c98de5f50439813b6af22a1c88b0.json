@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT DISTINCT (c.started_at AT TIME ZONE o.timezone)::date AS \"day!\",\n                  (now() AT TIME ZONE o.timezone)::date AS \"today!\"\n           FROM campaigns c JOIN organizations o ON o.id = c.organization_id\n           WHERE c.organization_id = $1 AND c.started_at IS NOT NULL",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "day!",
+        "type_info": "Date"
+      },
+      {
+        "ordinal": 1,
+        "name": "today!",
+        "type_info": "Date"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "525ddb734426127d0c1e71d76984c2b94df0c98de5f50439813b6af22a1c88b0"
+}

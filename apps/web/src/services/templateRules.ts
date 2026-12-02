@@ -80,6 +80,22 @@ export function canAddButton(buttons: TemplateButton[], type: TemplateButtonType
   return buttons.filter((b) => b.type === type).length < BUTTON_LIMITS[type];
 }
 
+/** Normalises input: fixed text for authentication, grouped buttons, only used variables. */
+export function cleanTemplateInput(input: TemplateInput): TemplateInput {
+  if (input.category === "authentication" && input.auth) {
+    return { ...input, ...authContent(input.auth) };
+  }
+  const used = new Set(placeholdersIn(input.body));
+  return {
+    ...input,
+    auth: null,
+    header: input.headerFormat === "text" ? input.header : "",
+    headerMediaName: ["image", "video", "document"].includes(input.headerFormat) ? input.headerMediaName : null,
+    buttons: groupButtons(input.buttons),
+    variables: input.variables.filter((v) => used.has(v.index)).sort((a, b) => a.index - b.index),
+  };
+}
+
 function wordsWithoutVariables(text: string): number {
   return text.replace(/\{\{\d+\}\}/g, " ").trim().split(/\s+/).filter(Boolean).length;
 }

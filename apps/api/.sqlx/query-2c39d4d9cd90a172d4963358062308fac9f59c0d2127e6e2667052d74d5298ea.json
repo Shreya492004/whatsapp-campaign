@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE contacts\n         SET consent = 'opted_out', opted_out_at = COALESCE(opted_out_at, now()),\n             consent_source = $3, consent_at = now(), updated_at = now()\n         WHERE organization_id = $1 AND id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "2c39d4d9cd90a172d4963358062308fac9f59c0d2127e6e2667052d74d5298ea"
+}

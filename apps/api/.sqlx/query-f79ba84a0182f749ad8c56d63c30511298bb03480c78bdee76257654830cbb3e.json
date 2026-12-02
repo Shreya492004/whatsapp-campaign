@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE subscriptions SET plan_id = $2, cycle = $3, status = 'active', trial_ends_at = NULL,\n                   cancel_at_period_end = false, current_period_end = $4\n                 WHERE organization_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "f79ba84a0182f749ad8c56d63c30511298bb03480c78bdee76257654830cbb3e"
+}

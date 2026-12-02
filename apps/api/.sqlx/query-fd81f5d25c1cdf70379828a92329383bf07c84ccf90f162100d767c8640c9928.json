@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE messages SET status = 'failed', error = 'Sending was interrupted; not retried to avoid a duplicate.'\n                 WHERE organization_id = $1 AND id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "fd81f5d25c1cdf70379828a92329383bf07c84ccf90f162100d767c8640c9928"
+}

@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE organizations SET mask_phones_for_agents = $2, reply_target_minutes = $3,\n                rating_enabled = $4, rating_question = $5\n         WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Bool",
+        "Int4",
+        "Bool",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "7782aba678822b88f351c7e9750ddd6a7d34b9b091f44c45828fe71a86f5cc59"
+}

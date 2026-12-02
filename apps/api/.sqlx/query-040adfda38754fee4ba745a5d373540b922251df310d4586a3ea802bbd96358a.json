@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT EXISTS (SELECT 1 FROM auto_reply_log WHERE organization_id = $1 AND contact_id = $2\n             AND rule_key = $3 AND sent_at > now() - interval '1 day') AS \"x!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "x!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "040adfda38754fee4ba745a5d373540b922251df310d4586a3ea802bbd96358a"
+}

@@ -12,7 +12,7 @@ import { useResource } from "../../hooks/useResource";
 import { campaignsService } from "../../services/campaignsService";
 import { contactsService, type ContactsSnapshot } from "../../services/contactsService";
 import { currentPlan } from "../../services/serviceUtils";
-import { db } from "../../services/store";
+import { workspace } from "../../services/workspace";
 import { templatesService } from "../../services/templatesService";
 import { whatsappService } from "../../services/whatsappService";
 import type { Campaign, CampaignDraft } from "../../types/campaigns";
@@ -69,7 +69,11 @@ function Wizard({ actor, contacts, templates, existing }: WizardProps) {
     audience: existing?.audience ?? { type: contacts.tags.length ? "tags" : "all", tagIds: [], segmentId: null },
     variableMap: existing?.variableMap ?? {},
   }));
-  const [schedule, setSchedule] = useState<ScheduleChoice>({ mode: "now", at: "" });
+  // The campaign planner links here with ?at=YYYY-MM-DDTHH:mm to pre-fill a scheduled time.
+  const [schedule, setSchedule] = useState<ScheduleChoice>(() => {
+    const at = new URLSearchParams(window.location.search).get("at");
+    return at && plan.features.campaignScheduling && new Date(at).getTime() > Date.now() + 60_000 ? { mode: "later", at } : { mode: "now", at: "" };
+  });
   const [confirmed, setConfirmed] = useState(false);
   // Generated once per wizard so retries and double-clicks can't send twice.
   const [idempotencyKey] = useState(() => crypto.randomUUID());
@@ -191,8 +195,8 @@ function Wizard({ actor, contacts, templates, existing }: WizardProps) {
             draft={draft}
             template={template}
             account={account}
-            tags={db.tags}
-            segments={db.segments}
+            tags={workspace().tags}
+            segments={workspace().segments}
             schedulingAllowed={plan.features.campaignScheduling}
             planName={plan.name}
             schedule={schedule}

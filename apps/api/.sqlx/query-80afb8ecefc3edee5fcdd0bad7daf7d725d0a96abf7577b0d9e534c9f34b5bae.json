@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT count(*) AS \"n!\" FROM conversations\n           WHERE organization_id = $1 AND assignee_member_id IS NULL AND status <> 'resolved' AND NOT blocked",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "n!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "80afb8ecefc3edee5fcdd0bad7daf7d725d0a96abf7577b0d9e534c9f34b5bae"
+}

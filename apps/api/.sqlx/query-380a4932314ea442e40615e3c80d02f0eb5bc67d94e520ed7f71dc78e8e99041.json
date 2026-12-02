@@ -1,0 +1,35 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id, blocked, assignee_member_id FROM conversations\n         WHERE organization_id = $1 AND contact_id = $2 ORDER BY last_message_at DESC LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "blocked",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 2,
+        "name": "assignee_member_id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "380a4932314ea442e40615e3c80d02f0eb5bc67d94e520ed7f71dc78e8e99041"
+}

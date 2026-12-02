@@ -1,0 +1,73 @@
+{
+  "$comment": "Golden cases for services/segmentRules.ts and apps/api/src/rules/segments.rs. Both test suites load this file.",
+  "contacts": {
+    "asha": { "name": "Asha Rao", "phone": "+919876543210", "email": "Asha@Example.com", "tagIds": ["t-vip"], "fields": { "city": "Pune", "orders": "12", "birthday": "1990-05-14", "spend": "1,250" }, "consent": "opted_in" },
+    "ravi": { "name": "Ravi Kumar", "phone": "+14155550100", "email": null, "tagIds": [], "fields": { "city": "", "orders": "abc" }, "consent": "unknown" },
+    "meera": { "name": "Meera", "phone": "+447700900123", "email": "meera@shop.co.uk", "tagIds": ["t-vip", "t-new"], "fields": { "orders": "3", "birthday": "2001-02-30" }, "consent": "opted_out" }
+  },
+  "conditions": [
+    { "contact": "asha", "condition": { "attribute": "tag", "operator": "equals", "value": "t-vip" }, "expected": true },
+    { "contact": "ravi", "condition": { "attribute": "tag", "operator": "equals", "value": "t-vip" }, "expected": false },
+    { "contact": "ravi", "condition": { "attribute": "tag", "operator": "not_exists", "value": "" }, "expected": true },
+    { "contact": "asha", "condition": { "attribute": "tag", "operator": "not_equals", "value": "t-new" }, "expected": true },
+    { "contact": "meera", "condition": { "attribute": "tag", "operator": "exists", "value": "" }, "expected": true },
+    { "contact": "asha", "condition": { "attribute": "tag", "operator": "equals", "value": "" }, "expected": false },
+    { "contact": "asha", "condition": { "attribute": "consent", "operator": "equals", "value": "OPTED_IN" }, "expected": true },
+    { "contact": "meera", "condition": { "attribute": "consent", "operator": "not_equals", "value": "opted_in" }, "expected": true },
+    { "contact": "asha", "condition": { "attribute": "contact.name", "operator": "contains", "value": "rao" }, "expected": true },
+    { "contact": "asha", "condition": { "attribute": "contact.name", "operator": "equals", "value": "  asha rao " }, "expected": true },
+    { "contact": "asha", "condition": { "attribute": "contact.phone", "operator": "equals", "value": "+91 98765-43210" }, "expected": true },
+    { "contact": "ravi", "condition": { "attribute": "contact.email", "operator": "not_exists", "value": "" }, "expected": true },
+    { "contact": "ravi", "condition": { "attribute": "contact.email", "operator": "not_equals", "value": "x@y.z" }, "expected": true },
+    { "contact": "ravi", "condition": { "attribute": "contact.email", "operator": "not_contains", "value": "y" }, "expected": true },
+    { "contact": "asha", "condition": { "attribute": "contact.email", "operator": "equals", "value": "asha@example.com" }, "expected": true },
+    { "contact": "asha", "condition": { "attribute": "field.orders", "operator": "gt", "value": "10" }, "expected": true },
+    { "contact": "asha", "condition": { "attribute": "field.orders", "operator": "lte", "value": "12" }, "expected": true },
+    { "contact": "ravi", "condition": { "attribute": "field.orders", "operator": "gt", "value": "1" }, "expected": false },
+    { "contact": "ravi", "condition": { "attribute": "field.orders", "operator": "lt", "value": "1" }, "expected": false },
+    { "contact": "asha", "condition": { "attribute": "field.spend", "operator": "gte", "value": "1250" }, "expected": true },
+    { "contact": "asha", "condition": { "attribute": "field.birthday", "operator": "lt", "value": "2000-01-01" }, "expected": true },
+    { "contact": "asha", "condition": { "attribute": "field.birthday", "operator": "gt", "value": "5" }, "expected": false },
+    { "contact": "meera", "condition": { "attribute": "field.birthday", "operator": "exists", "value": "" }, "expected": true },
+    { "contact": "meera", "condition": { "attribute": "field.birthday", "operator": "lt", "value": "2002-01-01" }, "expected": false },
+    { "contact": "ravi", "condition": { "attribute": "field.city", "operator": "exists", "value": "" }, "expected": false },
+    { "contact": "ravi", "condition": { "attribute": "field.city", "operator": "not_exists", "value": "" }, "expected": true },
+    { "contact": "ravi", "condition": { "attribute": "field.missing", "operator": "equals", "value": "x" }, "expected": false },
+    { "contact": "asha", "condition": { "attribute": "field.city", "operator": "equals", "value": "pune" }, "expected": true },
+    { "contact": "asha", "condition": { "attribute": "contact.name", "operator": "gt", "value": "a" }, "expected": false },
+    { "contact": "asha", "condition": { "attribute": "field.orders", "operator": "equals", "value": "12.0" }, "expected": false },
+    { "contact": "asha", "condition": { "attribute": "field.orders", "operator": "gte", "value": "-3" }, "expected": true },
+    { "contact": "asha", "condition": { "attribute": "foo", "operator": "equals", "value": "x" }, "expected": false },
+    { "contact": "asha", "condition": { "attribute": "field.city", "operator": "contains", "value": "" }, "expected": false }
+  ],
+  "groups": [
+    { "contact": "asha", "groups": [[{ "attribute": "tag", "operator": "equals", "value": "t-vip" }, { "attribute": "consent", "operator": "equals", "value": "opted_in" }]], "expected": true },
+    { "contact": "meera", "groups": [[{ "attribute": "tag", "operator": "equals", "value": "t-vip" }, { "attribute": "consent", "operator": "equals", "value": "opted_in" }]], "expected": false },
+    { "contact": "meera", "groups": [[{ "attribute": "tag", "operator": "equals", "value": "t-vip" }, { "attribute": "consent", "operator": "equals", "value": "opted_in" }], [{ "attribute": "field.orders", "operator": "lt", "value": "5" }]], "expected": true },
+    { "contact": "ravi", "groups": [], "expected": false },
+    { "contact": "ravi", "groups": [[]], "expected": false },
+    { "contact": "ravi", "groups": [[], [{ "attribute": "tag", "operator": "not_exists", "value": "" }]], "expected": true }
+  ],
+  "validate": {
+    "fields": [
+      { "id": "f1", "key": "orders", "label": "Orders", "type": "number" },
+      { "id": "f2", "key": "birthday", "label": "Birthday", "type": "date" },
+      { "id": "f3", "key": "city", "label": "City", "type": "text" }
+    ],
+    "tags": [{ "id": "t-vip", "name": "VIP" }],
+    "cases": [
+      { "groups": [], "error": "Add at least one condition." },
+      { "groups": [[]], "error": "Add at least one condition." },
+      { "groups": [[{ "attribute": "field.gone", "operator": "equals", "value": "x" }]], "error": "A condition uses a field that no longer exists. Choose another." },
+      { "groups": [[{ "attribute": "consent", "operator": "contains", "value": "x" }]], "error": "\"Contains\" can't be used with Consent." },
+      { "groups": [[{ "attribute": "tag", "operator": "equals", "value": "t-missing" }]], "error": "Choose a tag for every tag condition. Create tags under Tags & fields." },
+      { "groups": [[{ "attribute": "tag", "operator": "exists", "value": "" }]], "error": null },
+      { "groups": [[{ "attribute": "field.city", "operator": "equals", "value": "  " }]], "error": "Enter a value for City." },
+      { "groups": [[{ "attribute": "field.orders", "operator": "gt", "value": "ten" }]], "error": "Orders needs a number." },
+      { "groups": [[{ "attribute": "field.birthday", "operator": "lt", "value": "2024-02-30" }]], "error": "Birthday needs a date." },
+      { "groups": [[{ "attribute": "field.birthday", "operator": "lt", "value": "2024-02-29" }]], "error": null },
+      { "groups": [[{ "attribute": "contact.name", "operator": "lt", "value": "a" }]], "error": "\"Less than\" can't be used with Name." },
+      { "groups": [[{ "attribute": "field.orders", "operator": "equals", "value": "1,000" }]], "error": "Orders needs a number." }
+    ]
+  }
+}

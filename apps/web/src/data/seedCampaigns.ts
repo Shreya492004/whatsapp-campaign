@@ -1,7 +1,7 @@
 import type { Campaign } from "../types/campaigns";
 import { DAY, HOUR, ago, fromNow } from "../utils/time";
 
-const emptyStats = { total: 0, queued: 0, sent: 0, delivered: 0, read: 0, failed: 0, excluded: 0 };
+const emptyStats = { total: 0, queued: 0, sent: 0, delivered: 0, read: 0, failed: 0, replied: 0, excluded: 0 };
 const offerMap = { 1: "contact.name", 2: "field.city" };
 const refMap = { 1: "contact.name", 2: "field.reference_number" };
 
@@ -10,7 +10,7 @@ export const seedCampaigns: Campaign[] = [
   {
     id: "cp1",
     name: "Seasonal offer",
-    accountId: "w1",
+    accountId: "00000000-0000-4000-8000-000000050001",
     templateId: "tp2",
     audience: { type: "all", tagIds: [], segmentId: null },
     variableMap: offerMap,
@@ -26,7 +26,7 @@ export const seedCampaigns: Campaign[] = [
   {
     id: "cp2",
     name: "Wholesale order confirmations",
-    accountId: "w1",
+    accountId: "00000000-0000-4000-8000-000000050001",
     templateId: "tp1",
     audience: { type: "segment", tagIds: [], segmentId: "s2" },
     variableMap: refMap,
@@ -42,7 +42,7 @@ export const seedCampaigns: Campaign[] = [
   {
     id: "cp3",
     name: "Early access for returning customers",
-    accountId: "w1",
+    accountId: "00000000-0000-4000-8000-000000050001",
     templateId: "tp2",
     audience: { type: "segment", tagIds: [], segmentId: "s1" },
     variableMap: offerMap,
@@ -58,7 +58,7 @@ export const seedCampaigns: Campaign[] = [
   {
     id: "cp4",
     name: "Newsletter: new arrivals",
-    accountId: "w1",
+    accountId: "00000000-0000-4000-8000-000000050001",
     templateId: "tp2",
     audience: { type: "all", tagIds: [], segmentId: null },
     variableMap: offerMap,
@@ -74,7 +74,7 @@ export const seedCampaigns: Campaign[] = [
   {
     id: "cp5",
     name: "Weekend offer reminder",
-    accountId: "w1",
+    accountId: "00000000-0000-4000-8000-000000050001",
     templateId: "tp2",
     audience: { type: "all", tagIds: [], segmentId: null },
     variableMap: offerMap,
@@ -90,7 +90,7 @@ export const seedCampaigns: Campaign[] = [
   {
     id: "cp6",
     name: "Event invitation",
-    accountId: "w1",
+    accountId: "00000000-0000-4000-8000-000000050001",
     templateId: "tp2",
     audience: { type: "all", tagIds: [], segmentId: null },
     variableMap: offerMap,
@@ -106,7 +106,7 @@ export const seedCampaigns: Campaign[] = [
   {
     id: "cp7",
     name: "Summer sale",
-    accountId: "w1",
+    accountId: "00000000-0000-4000-8000-000000050001",
     templateId: "tp2",
     audience: { type: "all", tagIds: [], segmentId: null },
     variableMap: offerMap,

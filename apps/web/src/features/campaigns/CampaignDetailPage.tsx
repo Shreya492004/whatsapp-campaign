@@ -12,7 +12,7 @@ import { hasPermission } from "../../config/permissions";
 import { useAction } from "../../hooks/useAction";
 import { usePolling, useResource } from "../../hooks/useResource";
 import { campaignsService } from "../../services/campaignsService";
-import { db } from "../../services/store";
+import { workspace } from "../../services/workspace";
 import type { CampaignRecipient, RecipientStatus } from "../../types/campaigns";
 import type { Actor } from "../../types/team";
 import { downloadFile, toCsv } from "../../utils/csv";
@@ -42,8 +42,8 @@ export function CampaignDetailPage({ actor }: { actor: Actor }) {
       <ResourceView resource={resource} loadingLabel="Loading campaign…">
         {({ campaign: c }) => {
           const [tone, label] = CAMPAIGN_STATUS[c.status];
-          const template = db.templates.find((t) => t.id === c.templateId);
-          const account = db.accounts.find((a) => a.id === c.accountId);
+          const template = workspace().templates.find((t) => t.id === c.templateId);
+          const account = workspace().accounts.find((a) => a.id === c.accountId);
           const done = c.stats.total - c.stats.queued;
           const act = (action: "pause" | "resume" | "cancel", msg: string) => run(() => campaignsService.setStatus(actor, c.id, action), msg).then(() => resource.reload());
 
@@ -52,7 +52,7 @@ export function CampaignDetailPage({ actor }: { actor: Actor }) {
               <PageHeader
                 breadcrumbs={["Workspace", "Campaigns", c.name]}
                 title={c.name}
-                description={`${describeAudience(c.audience, db.tags, db.segments)} · ${template?.name ?? "deleted template"} · ${account?.displayName ?? "—"}`}
+                description={`${describeAudience(c.audience, workspace().tags, workspace().segments)} · ${template?.name ?? "deleted template"} · ${account?.displayName ?? "—"}`}
                 actions={
                   <>
                     <Link className="btn btn-ghost btn-md" to="/app/campaigns">
@@ -119,6 +119,7 @@ export function CampaignDetailPage({ actor }: { actor: Actor }) {
                 <StatCard label="Sent" value={c.stats.sent} note={percent(c.stats.sent, c.stats.total)} />
                 <StatCard label="Delivered" value={c.stats.delivered} note={percent(c.stats.delivered, c.stats.total)} />
                 <StatCard label="Read" value={c.stats.read} note={percent(c.stats.read, c.stats.total)} />
+                <StatCard label="Replied" value={c.stats.replied} note={percent(c.stats.replied, c.stats.total)} />
                 <StatCard label="Failed" value={c.stats.failed} tone={c.stats.failed ? "danger" : "default"} note={percent(c.stats.failed, c.stats.total)} />
               </section>
               <p className="muted-note">Statuses come from Meta's delivery webhooks. "Read" means the message was opened; it doesn't confirm a purchase or reply.</p>

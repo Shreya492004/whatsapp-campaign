@@ -1,0 +1,12 @@
+# Keep build contexts small and secret-free.
+.git
+**/target
+**/node_modules
+**/.env
+**/.env.*
+!**/.env.example
+apps/api/.data
+apps/web/dist
+apps/web/scripts/.build
+deploy/.env
+.claude

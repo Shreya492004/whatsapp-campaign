@@ -3,7 +3,7 @@ import type { WorkflowType } from "../types/automation";
 export interface WorkflowField {
   key: string;
   label: string;
-  kind: "text" | "textarea" | "time" | "select" | "agent";
+  kind: "text" | "textarea" | "time" | "select" | "agent" | "chatbot";
   hint?: string;
   options?: { value: string; label: string }[];
   required?: boolean;
@@ -16,13 +16,16 @@ export interface WorkflowTypeInfo {
   fields: WorkflowField[];
 }
 
-/** MVP automation types from plan §6.7. The visual builder comes later. */
+/** Form-based automation types from plan §6.7. Multi-step conversations are built as chatbots. */
 export const WORKFLOW_TYPES: Record<WorkflowType, WorkflowTypeInfo> = {
   welcome: {
     label: "Welcome response",
     trigger: "A new contact messages you for the first time",
     description: "Greets first-time customers automatically.",
-    fields: [{ key: "message", label: "Welcome message", kind: "textarea", required: true }],
+    fields: [
+      { key: "message", label: "Welcome message", kind: "textarea", required: true },
+      { key: "chatbotId", label: "Then start a chatbot (optional)", kind: "chatbot", hint: "The bot takes over right after the welcome message." },
+    ],
   },
   keyword: {
     label: "Keyword reply",

@@ -1,0 +1,80 @@
+{
+  "$comment": "Golden cases for services/automationRules.ts and apps/api/src/rules/automation.rs: keyword matching and routing decisions.",
+  "keywords": [
+    { "message": "STOP", "keyword": "stop", "match": "exact", "expected": true },
+    { "message": "stop!!", "keyword": "stop", "match": "exact", "expected": true },
+    { "message": "please stop", "keyword": "stop", "match": "exact", "expected": false },
+    { "message": "What is the PRICE?", "keyword": "price", "match": "contains", "expected": true },
+    { "message": "pricing please", "keyword": "price", "match": "contains", "expected": false },
+    { "message": "whats the prise of this", "keyword": "price", "match": "fuzzy", "expected": true },
+    { "message": "delivry time?", "keyword": "delivery time", "match": "fuzzy", "expected": true },
+    { "message": "deliver tim", "keyword": "delivery time", "match": "fuzzy", "expected": true },
+    { "message": "send the invoice", "keyword": "delivery time", "match": "fuzzy", "expected": false },
+    { "message": "appointmnet", "keyword": "appointment", "match": "fuzzy", "expected": true },
+    { "message": "hi", "keyword": "hey", "match": "fuzzy", "expected": false },
+    { "message": "   ", "keyword": "stop", "match": "contains", "expected": false },
+    { "message": "hello", "keyword": "  ", "match": "contains", "expected": false },
+    { "message": "¿Dónde está la tienda?", "keyword": "tienda", "match": "fuzzy", "expected": true }
+  ],
+  "routing": {
+    "teams": [
+      { "id": "support", "name": "Support", "memberIds": ["a", "b", "c"] },
+      { "id": "sales", "name": "Sales", "memberIds": ["b"] }
+    ],
+    "rules": [
+      { "id": "r1", "name": "Sales leads", "enabled": true, "condition": { "kind": "keyword", "keywords": ["price", "buy"] }, "target": { "kind": "team", "teamId": "sales", "strategy": "round_robin" }, "matched": 0 },
+      { "id": "r2", "name": "VIPs to Ana", "enabled": true, "condition": { "kind": "tag", "tagId": "vip" }, "target": { "kind": "agent", "memberId": "a" }, "matched": 0 },
+      { "id": "r3", "name": "Off", "enabled": false, "condition": { "kind": "any" }, "target": { "kind": "agent", "memberId": "c" }, "matched": 0 },
+      { "id": "r4", "name": "Pune support", "enabled": true, "condition": { "kind": "field", "key": "city", "value": "pune" }, "target": { "kind": "team", "teamId": "support", "strategy": "least_busy" }, "matched": 0 }
+    ],
+    "members": [
+      { "id": "a", "name": "Ana", "open": 2 },
+      { "id": "b", "name": "Ben", "open": 5 },
+      { "id": "c", "name": "Cy", "open": 1 }
+    ],
+    "cases": [
+      {
+        "name": "keyword to sales round robin",
+        "settings": { "maxOpenPerAgent": null, "fallbackTeamId": null, "lastAssigned": {} },
+        "contact": { "tagIds": [], "fields": {} }, "message": "How much to BUY this?",
+        "expected": { "memberId": "b", "ruleId": "r1", "teamId": "sales", "reason": "Matched \"Sales leads\" (next in turn)." }
+      },
+      {
+        "name": "sales full falls through to fallback",
+        "settings": { "maxOpenPerAgent": 5, "fallbackTeamId": "support", "lastAssigned": {} },
+        "contact": { "tagIds": [], "fields": {} }, "message": "price?",
+        "expected": { "memberId": "c", "ruleId": null, "teamId": null, "reason": "\"Sales leads\" matched, but everyone in that team is inactive or at the limit. Sent to the Support team (fewest open chats)." }
+      },
+      {
+        "name": "vip agent",
+        "settings": { "maxOpenPerAgent": null, "fallbackTeamId": null, "lastAssigned": {} },
+        "contact": { "tagIds": ["vip"], "fields": {} }, "message": "hello",
+        "expected": { "memberId": "a", "ruleId": "r2", "teamId": null, "reason": "Matched \"VIPs to Ana\"." }
+      },
+      {
+        "name": "vip agent full, no fallback",
+        "settings": { "maxOpenPerAgent": 2, "fallbackTeamId": null, "lastAssigned": {} },
+        "contact": { "tagIds": ["vip"], "fields": {} }, "message": "hello",
+        "expected": { "memberId": null, "ruleId": null, "teamId": null, "reason": "\"VIPs to Ana\" matched, but Ana is at the limit. No fallback team is set, so it stays unassigned." }
+      },
+      {
+        "name": "field rule least busy",
+        "settings": { "maxOpenPerAgent": null, "fallbackTeamId": null, "lastAssigned": {} },
+        "contact": { "tagIds": [], "fields": { "city": " Pune " } }, "message": "hi",
+        "expected": { "memberId": "c", "ruleId": "r4", "teamId": "support", "reason": "Matched \"Pune support\" (fewest open chats)." }
+      },
+      {
+        "name": "round robin continues after last",
+        "settings": { "maxOpenPerAgent": null, "fallbackTeamId": null, "lastAssigned": { "support": "a" } },
+        "contact": { "tagIds": [], "fields": {} }, "message": "hi",
+        "expected": { "memberId": null, "ruleId": null, "teamId": null, "reason": "No rule matched. No fallback team is set, so it stays unassigned." }
+      },
+      {
+        "name": "fallback full",
+        "settings": { "maxOpenPerAgent": 1, "fallbackTeamId": "support", "lastAssigned": {} },
+        "contact": { "tagIds": [], "fields": {} }, "message": "hi",
+        "expected": { "memberId": null, "ruleId": null, "teamId": null, "reason": "No rule matched. The Support team is full too, so it stays unassigned." }
+      }
+    ]
+  }
+}

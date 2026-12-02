@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT count(*) AS \"n!\" FROM campaign_recipients\n           WHERE organization_id = $1 AND campaign_id = $2 AND status IN ('queued', 'sending')",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "n!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "08bb6922d486d1e1d2720fef5636acbe26d9c12c12f8fb19f6d35f6c8338532a"
+}

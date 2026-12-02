@@ -1,0 +1,36 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE campaign_recipients SET status = 'sending', sending_at = now(), updated_at = now()\n         WHERE id IN (\n           SELECT id FROM campaign_recipients\n           WHERE organization_id = $1 AND campaign_id = $2 AND status = 'queued'\n           ORDER BY id LIMIT $3 FOR UPDATE SKIP LOCKED)\n         RETURNING id, phone, params",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "phone",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "params",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "8f38d443c71a737c18b77b600ed393db6353a0473426be558861f6843d3d9868"
+}

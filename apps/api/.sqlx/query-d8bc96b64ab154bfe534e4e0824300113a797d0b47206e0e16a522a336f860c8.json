@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE invoices SET status = 'paid' WHERE organization_id = $1 AND id = $2 AND status = 'failed' RETURNING number",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "number",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "d8bc96b64ab154bfe534e4e0824300113a797d0b47206e0e16a522a336f860c8"
+}

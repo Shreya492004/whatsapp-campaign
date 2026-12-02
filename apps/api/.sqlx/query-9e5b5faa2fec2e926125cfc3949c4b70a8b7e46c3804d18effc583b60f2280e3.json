@@ -1,0 +1,60 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT n.id, n.kind, n.title, n.body, n.created_at, n.link, r.member_id AS \"read?\"\n           FROM notifications n\n           LEFT JOIN notification_reads r ON r.organization_id = n.organization_id AND r.notification_id = n.id AND r.member_id = $2\n           WHERE n.organization_id = $1 AND n.kind = ANY($3)\n           ORDER BY n.created_at DESC LIMIT 200",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "kind",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "title",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "body",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 5,
+        "name": "link",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "read?",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "TextArray"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false
+    ]
+  },
+  "hash": "9e5b5faa2fec2e926125cfc3949c4b70a8b7e46c3804d18effc583b60f2280e3"
+}

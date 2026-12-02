@@ -1,0 +1,20 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO audit_log (id, organization_id, actor_member_id, actor_name, resource, action, created_at)\n             VALUES ($1, $2, $3, $4, $5, $6, now() - make_interval(secs => $7))\n             ON CONFLICT (id) DO NOTHING",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Text",
+        "Text",
+        "Float8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "3fd8774b45249ed63243fec1e2b93fa129ae4543ed7b430e361960b2605e204d"
+}

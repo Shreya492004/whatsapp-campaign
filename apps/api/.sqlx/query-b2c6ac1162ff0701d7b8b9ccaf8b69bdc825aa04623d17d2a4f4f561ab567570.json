@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id FROM whatsapp_accounts\n         WHERE organization_id = $1 AND status = 'connected'\n         ORDER BY connected_at, id LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "b2c6ac1162ff0701d7b8b9ccaf8b69bdc825aa04623d17d2a4f4f561ab567570"
+}

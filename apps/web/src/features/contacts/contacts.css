@@ -154,3 +154,84 @@
 .tag-picker > .muted-note {
   margin: 0;
 }
+
+/* Saved list conditions: AND inside a group, OR between groups. */
+.segment-group {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid #e3dcef;
+  border-radius: 12px;
+  background: #fcfbfe;
+}
+
+.segment-group .btn {
+  justify-self: start;
+}
+
+.rule-row .rule-join {
+  width: 44px;
+  flex: none;
+}
+
+.rule-row .field-select {
+  width: auto;
+  flex: 1 1 0;
+  min-width: 100px;
+}
+
+.logic-tag {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: #ede6ff;
+  color: #5c40b2;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.logic-tag.is-or {
+  background: #fff1d6;
+  color: #8a5a00;
+}
+
+.or-divider {
+  display: flex;
+  justify-content: center;
+  margin: 8px 0;
+}
+
+.segment-summary .rule-list {
+  margin-top: 8px;
+  margin-bottom: 4px;
+}
+
+.rule-row .field-input {
+  min-width: 100px;
+}
+
+.rule-row .btn {
+  flex: none;
+}
+
+/* New attribute row inside the contact form. */
+.attribute-new {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 130px;
+  gap: 8px;
+}
+
+.attribute-new .btn {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+/* A little room under fieldset headings in the contact form. */
+.tag-picker > legend {
+  margin-bottom: 8px;
+}
+
+.attribute-new .attribute-wide {
+  grid-column: 1 / -1;
+}

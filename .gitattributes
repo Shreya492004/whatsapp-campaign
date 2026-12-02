@@ -1,0 +1,5 @@
+# sqlx checksums migrations byte-for-byte: never let git rewrite their line endings.
+apps/api/migrations/*.sql text eol=lf
+apps/api/.sqlx/*.json text eol=lf
+*.sh text eol=lf
+deploy/** text eol=lf

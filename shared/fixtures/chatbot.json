@@ -1,0 +1,160 @@
+{
+  "$comment": "Golden cases for services/chatbotEngine.ts and apps/api/src/rules/chatbot.rs. Runs compare the from/text of every line, then waitingAt, done and the contact.",
+  "ctx": {
+    "fields": [{ "id": "f1", "key": "city", "label": "City", "type": "text" }],
+    "tags": [{ "id": "vip", "name": "VIP" }],
+    "teams": [{ "id": "support", "name": "Support", "memberIds": [] }],
+    "members": []
+  },
+  "bot": {
+    "id": "bot1", "name": "Welcome bot", "description": "", "enabled": true,
+    "trigger": { "kind": "keyword", "keywords": ["hi"] },
+    "blocks": [
+      { "id": "s", "type": "start", "x": 0, "y": 0, "data": {} },
+      { "id": "m1", "type": "message", "x": 0, "y": 0, "data": { "text": "Hi {first_name}! Welcome to {company}." } },
+      { "id": "q1", "type": "question", "x": 0, "y": 0, "data": { "text": "What's your email?", "saveTo": "email", "validation": "email", "retryText": "" } },
+      { "id": "c1", "type": "condition", "x": 0, "y": 0, "data": { "subject": "field", "tagId": "", "fieldKey": "city", "operator": "equals", "value": "pune" } },
+      { "id": "b1", "type": "buttons", "x": 0, "y": 0, "data": { "text": "Pick one", "options": [{ "id": "o1", "label": "Sales" }, { "id": "o2", "label": "Support" }] } },
+      { "id": "t1", "type": "tag", "x": 0, "y": 0, "data": { "action": "add", "tagId": "vip" } },
+      { "id": "e1", "type": "end", "x": 0, "y": 0, "data": { "text": "Thanks {name}" } },
+      { "id": "a1", "type": "assign", "x": 0, "y": 0, "data": { "target": "team", "memberId": "", "teamId": "support", "note": "" } }
+    ],
+    "connections": [
+      { "id": "k1", "from": "s", "port": "next", "to": "m1" },
+      { "id": "k2", "from": "m1", "port": "next", "to": "q1" },
+      { "id": "k3", "from": "q1", "port": "next", "to": "c1" },
+      { "id": "k4", "from": "c1", "port": "yes", "to": "b1" },
+      { "id": "k5", "from": "c1", "port": "no", "to": "e1" },
+      { "id": "k6", "from": "b1", "port": "o1", "to": "t1" },
+      { "id": "k7", "from": "t1", "port": "next", "to": "e1" },
+      { "id": "k8", "from": "b1", "port": "o2", "to": "a1" }
+    ],
+    "createdAt": "", "updatedAt": "", "updatedBy": "", "runs": 0, "completed": 0
+  },
+  "runs": [
+    {
+      "name": "sales path with a retry",
+      "contact": { "name": "Asha Rao", "email": "", "tagIds": [], "fields": { "city": "Pune" } },
+      "answers": [{ "text": "not-an-email" }, { "text": "asha@x.co" }, { "text": "sales" }],
+      "expected": {
+        "lines": [
+          ["bot", "Hi Asha! Welcome to {company}."],
+          ["bot", "What's your email?"],
+          ["user", "not-an-email"],
+          ["bot", "Please send a valid email."],
+          ["user", "asha@x.co"],
+          ["system", "Saved \"asha@x.co\" to email"],
+          ["system", "Condition city equals \"pune\" → Yes"],
+          ["bot", "Pick one"],
+          ["user", "sales"],
+          ["system", "Added tag \"VIP\""],
+          ["bot", "Thanks Asha Rao"],
+          ["system", "Conversation ended."]
+        ],
+        "waitingAt": null, "done": true,
+        "contact": { "name": "Asha Rao", "email": "asha@x.co", "tagIds": ["vip"], "fields": { "city": "Pune" } }
+      }
+    },
+    {
+      "name": "condition no",
+      "contact": { "name": "Ravi", "email": "", "tagIds": [], "fields": { "city": "Delhi" } },
+      "answers": [{ "text": "ravi@x.co" }],
+      "expected": {
+        "lines": [
+          ["bot", "Hi Ravi! Welcome to {company}."],
+          ["bot", "What's your email?"],
+          ["user", "ravi@x.co"],
+          ["system", "Saved \"ravi@x.co\" to email"],
+          ["system", "Condition city equals \"pune\" → No"],
+          ["bot", "Thanks Ravi"],
+          ["system", "Conversation ended."]
+        ],
+        "waitingAt": null, "done": true,
+        "contact": { "name": "Ravi", "email": "ravi@x.co", "tagIds": [], "fields": { "city": "Delhi" } }
+      }
+    },
+    {
+      "name": "bad option then hand-off",
+      "contact": { "name": "", "email": "", "tagIds": [], "fields": { "city": "pune" } },
+      "answers": [{ "text": "a@b.co" }, { "text": "billing" }, { "text": "Support", "optionId": "o2" }],
+      "expected": {
+        "lines": [
+          ["bot", "Hi there! Welcome to {company}."],
+          ["bot", "What's your email?"],
+          ["user", "a@b.co"],
+          ["system", "Saved \"a@b.co\" to email"],
+          ["system", "Condition city equals \"pune\" → Yes"],
+          ["bot", "Pick one"],
+          ["user", "billing"],
+          ["bot", "Please choose one of the options."],
+          ["user", "Support"],
+          ["system", "Handed off to team Support. The bot stops and an agent continues."]
+        ],
+        "waitingAt": null, "done": true,
+        "contact": { "name": "", "email": "a@b.co", "tagIds": [], "fields": { "city": "pune" } }
+      }
+    },
+    {
+      "name": "waits at the question",
+      "contact": { "name": "Mia Wong", "email": "", "tagIds": [], "fields": {} },
+      "answers": [],
+      "expected": {
+        "lines": [["bot", "Hi Mia! Welcome to {company}."], ["bot", "What's your email?"]],
+        "waitingAt": "q1", "done": false,
+        "contact": { "name": "Mia Wong", "email": "", "tagIds": [], "fields": {} }
+      }
+    }
+  ],
+  "checkAnswer": [
+    { "value": "1,250", "validation": "number", "expected": true },
+    { "value": "12a", "validation": "number", "expected": false },
+    { "value": "-3.5", "validation": "number", "expected": true },
+    { "value": "a@b.co", "validation": "email", "expected": true },
+    { "value": "a@b", "validation": "email", "expected": false },
+    { "value": "2024-05-01", "validation": "date", "expected": true },
+    { "value": "12/05/2024", "validation": "date", "expected": true },
+    { "value": "1-5-24", "validation": "date", "expected": true },
+    { "value": "tomorrow", "validation": "date", "expected": false },
+    { "value": "  ", "validation": "text", "expected": false },
+    { "value": "anything", "validation": "text", "expected": true }
+  ],
+  "fillText": [
+    { "text": "Hi {first_name}, your city is {city}. Mail: {email}. {unknown}", "contact": { "name": "Asha Rao", "email": "", "tagIds": [], "fields": { "city": "Pune" } }, "expected": "Hi Asha, your city is Pune. Mail: {email}. {unknown}" },
+    { "text": "Hello {NAME}", "contact": { "name": "", "email": "x@y.z", "tagIds": [], "fields": {} }, "expected": "Hello {NAME}" },
+    { "text": "{name} / {First_Name}", "contact": { "name": "", "email": "", "tagIds": [], "fields": {} }, "expected": "there / {First_Name}" }
+  ],
+  "validate": {
+    "bot": {
+      "name": " ", "trigger": { "kind": "keyword", "keywords": [] },
+      "blocks": [
+        { "id": "s", "type": "start", "x": 0, "y": 0, "data": {} },
+        { "id": "m", "type": "message", "x": 0, "y": 0, "data": { "text": " " } },
+        { "id": "b", "type": "buttons", "x": 0, "y": 0, "data": { "text": "Pick", "options": [{ "id": "1", "label": "A" }, { "id": "2", "label": "a" }, { "id": "3", "label": "" }, { "id": "4", "label": "This label is far too long" }] } },
+        { "id": "q", "type": "question", "x": 0, "y": 0, "data": { "text": "Q?", "saveTo": "nope", "validation": "text", "retryText": "" } },
+        { "id": "w", "type": "wait", "x": 0, "y": 0, "data": { "minutes": 2000 } },
+        { "id": "e", "type": "end", "x": 0, "y": 0, "data": { "text": "" } }
+      ],
+      "connections": [{ "id": "c1", "from": "s", "port": "next", "to": "m" }, { "id": "c2", "from": "m", "port": "next", "to": "e" }]
+    },
+    "expected": [
+      ["error", null, "Give the chatbot a name."],
+      ["error", null, "Add at least one trigger keyword, or start it only from rules."],
+      ["error", "m", "Send message: write the message."],
+      ["error", "b", "Reply buttons: WhatsApp allows at most 3 options."],
+      ["error", "b", "Reply buttons: every option needs a label."],
+      ["error", "b", "Reply buttons: option labels can be at most 20 characters."],
+      ["error", "b", "Reply buttons: option labels must be different."],
+      ["warning", "b", "Reply buttons: \"A\" isn't connected, so the bot stops there."],
+      ["warning", "b", "Reply buttons: \"a\" isn't connected, so the bot stops there."],
+      ["warning", "b", "Reply buttons: \"(no label)\" isn't connected, so the bot stops there."],
+      ["warning", "b", "Reply buttons: \"This label is far too long\" isn't connected, so the bot stops there."],
+      ["error", "q", "Ask a question: choose where to save the answer."],
+      ["warning", "q", "Ask a question: \"After answer\" isn't connected, so the bot stops there."],
+      ["error", "w", "Wait: wait 1 minute to 23 hours (the reply window is 24 hours)."],
+      ["warning", "w", "Wait: \"Then\" isn't connected, so the bot stops there."],
+      ["warning", "b", "Reply buttons: no path leads here, so it never runs."],
+      ["warning", "q", "Ask a question: no path leads here, so it never runs."],
+      ["warning", "w", "Wait: no path leads here, so it never runs."]
+    ]
+  }
+}

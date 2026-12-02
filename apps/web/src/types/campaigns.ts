@@ -24,6 +24,8 @@ export interface CampaignStats {
   delivered: number;
   read: number;
   failed: number;
+  /** Recipients who replied after receiving the campaign. */
+  replied: number;
   /** Contacts excluded for opt-out or missing consent. */
   excluded: number;
 }

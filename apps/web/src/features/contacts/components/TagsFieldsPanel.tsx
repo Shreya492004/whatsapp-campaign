@@ -70,7 +70,7 @@ export function TagsFieldsPanel({ actor, data, canManage, onChanged, onConfirm }
                     onClick={() =>
                       onConfirm({
                         title: `Delete tag "${t.name}"?`,
-                        message: `It's removed from ${count(t.id)} contacts and from any saved list rules. Contacts are kept.`,
+                        message: `It's removed from ${count(t.id)} contacts. Contacts are kept. A tag used by a list, sequence, routing rule, chatbot or pending campaign can't be deleted.`,
                         confirmLabel: "Delete tag",
                         destructive: true,
                         onConfirm: async () => {
@@ -128,7 +128,7 @@ export function TagsFieldsPanel({ actor, data, canManage, onChanged, onConfirm }
                   onClick={() =>
                     onConfirm({
                       title: `Delete field "${f.label}"?`,
-                      message: "Values stored in this field on every contact will no longer be shown.",
+                      message: "Values stored in this field on every contact will no longer be shown. A field used by a template, list, routing rule, chatbot or campaign can't be deleted.",
                       confirmLabel: "Delete field",
                       destructive: true,
                       onConfirm: async () => {

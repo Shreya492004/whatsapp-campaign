@@ -1,0 +1,27 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO user_sessions (user_id, token_hash, device, user_agent, ip, expires_at)\n         VALUES ($1, $2, $3, $4, $5, now() + make_interval(days => $6))\n         RETURNING id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Bytea",
+        "Text",
+        "Text",
+        "Text",
+        "Int4"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "05ec032eb612d2a9824de2cb1cb7e371ac5ee5c21e8647b966a86c3dfb70f143"
+}

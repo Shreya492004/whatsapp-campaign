@@ -1,0 +1,42 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT u.name AS user_name,\n                      m.id AS \"member_id?\", m.role AS \"role?\", m.status AS \"status?\"\n               FROM user_sessions s\n               JOIN users u ON u.id = s.user_id\n               LEFT JOIN organization_members m\n                      ON m.user_id = u.id AND m.organization_id = $3\n               WHERE s.id = $1 AND s.user_id = $2\n                 AND s.revoked_at IS NULL AND s.expires_at > now()",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "user_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "member_id?",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "role?",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "status?",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "37a85c5ee04e361fe71d2923d7f9363cb573c11ce68116fc720c2cb4decce6c7"
+}

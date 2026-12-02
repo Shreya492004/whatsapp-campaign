@@ -77,9 +77,15 @@ export function advanceRecipients(campaign: Campaign, recipients: CampaignRecipi
   });
 }
 
+/** Whether a recipient replied: a stable share of those who read the message. */
+export function hasReplied(r: CampaignRecipient): boolean {
+  return r.status === "read" && hash(r.campaignId + r.contactId + "reply") % 100 < 38;
+}
+
 export function computeStats(recipients: CampaignRecipient[], excluded: number): CampaignStats {
   const count = (s: RecipientStatus) => recipients.filter((r) => r.status === s).length;
   const read = count("read");
+  const replied = recipients.filter(hasReplied).length;
   const delivered = count("delivered") + read;
   const sent = count("sent") + delivered;
   return {
@@ -89,6 +95,7 @@ export function computeStats(recipients: CampaignRecipient[], excluded: number):
     delivered,
     read,
     failed: count("failed"),
+    replied,
     excluded,
   };
 }

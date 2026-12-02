@@ -32,17 +32,32 @@ export interface CustomField {
   type: CustomFieldType;
 }
 
-export type SegmentRule =
-  | { kind: "tag"; tagId: string }
-  | { kind: "consent"; consent: ConsentStatus }
-  | { kind: "field"; key: string; value: string };
+export type RuleOperator =
+  | "equals"
+  | "not_equals"
+  | "exists"
+  | "not_exists"
+  | "lt"
+  | "gt"
+  | "lte"
+  | "gte"
+  | "contains"
+  | "not_contains";
+
+export interface SegmentCondition {
+  /** "tag", "consent", "contact.name|phone|email" or "field.<custom field key>". */
+  attribute: string;
+  operator: RuleOperator;
+  /** Tag id for tag conditions; unused for exists / not_exists. */
+  value: string;
+}
 
 export interface Segment {
   id: string;
   name: string;
   description: string;
-  /** A contact matches when every rule matches. */
-  rules: SegmentRule[];
+  /** A contact matches when every condition of any one group matches (AND within, OR between). */
+  groups: SegmentCondition[][];
   createdAt: string;
 }
 

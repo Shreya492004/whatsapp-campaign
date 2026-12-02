@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE message_templates\n         SET status = $3, rejection_reason = $4,\n             provider_template_id = COALESCE($5, provider_template_id), updated_at = now()\n         WHERE organization_id = $1 AND id = $2\n           AND (status IS DISTINCT FROM $3 OR rejection_reason IS DISTINCT FROM $4\n                OR ($5::text IS NOT NULL AND provider_template_id IS DISTINCT FROM $5))",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "a0ca6ea9cbff043ff0ea437f4b534a666cce9fa64f7d9f82bf14ea6f963afe31"
+}

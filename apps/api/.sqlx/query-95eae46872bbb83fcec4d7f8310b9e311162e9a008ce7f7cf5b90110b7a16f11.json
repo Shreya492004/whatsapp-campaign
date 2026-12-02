@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE organizations SET routing_last_assigned = routing_last_assigned - $2 WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "95eae46872bbb83fcec4d7f8310b9e311162e9a008ce7f7cf5b90110b7a16f11"
+}

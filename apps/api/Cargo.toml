@@ -1,0 +1,59 @@
+[package]
+name = "zenvora-api"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+members = [".", "migrator"]
+
+[lib]
+name = "zenvora_api"
+path = "src/lib.rs"
+
+[[bin]]
+name = "zenvora-api"
+path = "src/main.rs"
+
+# Dependencies are added phase by phase. Every crate here builds without a C
+# compiler on x86_64-pc-windows-gnu (TLS goes through native-tls / schannel;
+# JWT signing uses the pure-Rust `rust_crypto` backend).
+[dependencies]
+anyhow = "1"
+aes-gcm = "0.10"
+argon2 = { version = "0.5", features = ["std"] }
+hex = "0.4"
+hmac = "0.12"
+async-trait = "0.1"
+axum = { version = "0.8", features = ["macros"] }
+axum-extra = { version = "0.10", features = ["cookie"] }
+base64 = "0.22"
+chrono = { version = "0.4", default-features = false, features = ["clock", "serde", "std"] }
+dotenvy = "0.15"
+lettre = { version = "0.11", default-features = false, features = ["builder", "smtp-transport", "tokio1", "tokio1-native-tls", "hostname"] }
+jsonwebtoken ={ version = "10", default-features = false, features = ["rust_crypto"] }
+rand = "0.9"
+# S3-compatible storage (MinIO in development) over native-tls.
+rust-s3 = { version = "0.35", default-features = false, features = ["use-tokio-native-tls", "fail-on-err"] }
+regex = "1"
+reqwest ={ version = "0.12", default-features = false, features = ["native-tls", "json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "tls-native-tls", "postgres", "macros", "migrate", "uuid", "chrono", "json"] }
+time = { version = "0.3", default-features = false }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "signal", "time", "sync", "fs"] }
+tower-http = { version = "0.6", features = ["cors", "trace", "request-id", "limit", "util"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+
+[dev-dependencies]
+http-body-util = "0.1"
+tower = { version = "0.5", features = ["util"] }
+
+# Argon2 is unusably slow without optimisation; keep debug builds and tests fast.
+[profile.dev.package.argon2]
+opt-level = 3
+[profile.dev.package.blake2]
+opt-level = 3

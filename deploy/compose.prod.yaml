@@ -1,0 +1,95 @@
+# Single-host production stack: PostgreSQL, the API, the web app behind Nginx,
+# and nightly database backups. Put TLS in front of the `web` port (a load
+# balancer or a host Nginx with certificates). Secrets come from deploy/.env
+# (copy deploy/.env.example); nothing secret is baked into the images.
+#
+#   docker compose -f deploy/compose.prod.yaml --env-file deploy/.env up -d --build
+
+name: zenvora
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: zenvora
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_DB: zenvora
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U zenvora -d zenvora"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  api:
+    build:
+      context: ..
+      dockerfile: deploy/api.Dockerfile
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://zenvora:${POSTGRES_PASSWORD}@postgres:5432/zenvora
+      APP_BASE_URL: ${APP_BASE_URL:?set APP_BASE_URL}
+      CORS_ORIGINS: ${APP_BASE_URL}
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET}
+      TOKEN_ENCRYPTION_KEY: ${TOKEN_ENCRYPTION_KEY:?set TOKEN_ENCRYPTION_KEY}
+      WORKER_CONCURRENCY: ${WORKER_CONCURRENCY:-4}
+      MAIL_MODE: live
+      SMTP_HOST: ${SMTP_HOST:?set SMTP_HOST}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_TLS: "true"
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      MAIL_FROM: ${MAIL_FROM:-Zenvora <no-reply@zenvora.app>}
+      META_MODE: ${META_MODE:-live}
+      META_APP_ID: ${META_APP_ID:-}
+      META_APP_SECRET: ${META_APP_SECRET:-}
+      META_VERIFY_TOKEN: ${META_VERIFY_TOKEN:-}
+      PAYMENTS_MODE: ${PAYMENTS_MODE:-live}
+      PAYMENT_WEBHOOK_SECRET: ${PAYMENT_WEBHOOK_SECRET:?set PAYMENT_WEBHOOK_SECRET}
+      RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID:-}
+      RAZORPAY_KEY_SECRET: ${RAZORPAY_KEY_SECRET:-}
+      STORAGE_MODE: s3
+      S3_ENDPOINT: ${S3_ENDPOINT:?set S3_ENDPOINT}
+      S3_REGION: ${S3_REGION:-us-east-1}
+      S3_BUCKET: ${S3_BUCKET:?set S3_BUCKET}
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:?set S3_ACCESS_KEY}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:?set S3_SECRET_KEY}
+      S3_PATH_STYLE: ${S3_PATH_STYLE:-false}
+      RUST_LOG: info,zenvora_api=info,tower_http=info,sqlx=warn
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/web.Dockerfile
+    depends_on:
+      - api
+    ports:
+      - "${WEB_PORT:-8000}:80"
+    restart: unless-stopped
+
+  # Nightly pg_dump into the backups volume, keeping BACKUP_KEEP_DAYS days.
+  backup:
+    image: postgres:16-alpine
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGHOST: postgres
+      PGUSER: zenvora
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: zenvora
+      BACKUP_KEEP_DAYS: ${BACKUP_KEEP_DAYS:-14}
+    volumes:
+      - backups:/backups
+      - ./backup.sh:/usr/local/bin/backup.sh:ro
+    entrypoint: ["/bin/sh", "-c", "while true; do /bin/sh /usr/local/bin/backup.sh; sleep 86400; done"]
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  backups:

@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT name FROM message_templates\n         WHERE organization_id = $1 AND variables @> jsonb_build_array(jsonb_build_object('source', $2::text))\n         ORDER BY created_at",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "name",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "3a22d20b7d430f4ae049862d38b5259b8f1423d15d554d69898c9d9e63241f00"
+}

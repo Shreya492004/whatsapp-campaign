@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE organizations SET max_open_per_agent = $2, fallback_team_id = $3, default_action = $4 WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int4",
+        "Uuid",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "328750ab2126de983a3bac728e892b4ff668c2404d05c2116689a31474790f67"
+}

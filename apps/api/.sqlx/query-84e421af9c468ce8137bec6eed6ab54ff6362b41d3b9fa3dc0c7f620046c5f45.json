@@ -1,0 +1,53 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id, conversation_id, asked_at, agent_member_id, score, rated_at FROM conversation_ratings\n         WHERE organization_id = $1 AND ($2::uuid IS NULL OR conversation_id = $2)\n         ORDER BY asked_at, id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "conversation_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "asked_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 3,
+        "name": "agent_member_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 4,
+        "name": "score",
+        "type_info": "Int2"
+      },
+      {
+        "ordinal": 5,
+        "name": "rated_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "84e421af9c468ce8137bec6eed6ab54ff6362b41d3b9fa3dc0c7f620046c5f45"
+}

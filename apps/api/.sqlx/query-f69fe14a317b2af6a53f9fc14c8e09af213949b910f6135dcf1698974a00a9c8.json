@@ -1,0 +1,27 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO payment_events (provider_event_id, organization_id, type, amount, outcome, payload)\n         VALUES ($1, $2, $3, $4, $5, $6)\n         ON CONFLICT (provider_event_id) DO NOTHING RETURNING id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Uuid",
+        "Text",
+        "Int8",
+        "Text",
+        "Jsonb"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "f69fe14a317b2af6a53f9fc14c8e09af213949b910f6135dcf1698974a00a9c8"
+}

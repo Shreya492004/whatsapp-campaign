@@ -1,0 +1,124 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id, name, language, category, account_id, header_format, header, header_media_name, body,\n                footer, buttons, variables, auth, status, rejection_reason, submitted_at, updated_at,\n                provider_template_id\n         FROM message_templates WHERE organization_id = $1\n         ORDER BY created_at DESC, id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "language",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "category",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "account_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 5,
+        "name": "header_format",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "header",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 7,
+        "name": "header_media_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 8,
+        "name": "body",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 9,
+        "name": "footer",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 10,
+        "name": "buttons",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 11,
+        "name": "variables",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 12,
+        "name": "auth",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 13,
+        "name": "status",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 14,
+        "name": "rejection_reason",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 15,
+        "name": "submitted_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 16,
+        "name": "updated_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 17,
+        "name": "provider_template_id",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      true,
+      true,
+      false,
+      true
+    ]
+  },
+  "hash": "a979b22774c33786e98b8b46f09fcf8a7b2d98563c98454863bffb863bbbcf14"
+}

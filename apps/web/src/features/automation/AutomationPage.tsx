@@ -18,9 +18,12 @@ import type { Actor } from "../../types/team";
 import { formatDateTime } from "../../utils/time";
 import { WorkflowCard } from "./components/WorkflowCard";
 import { WorkflowFormModal } from "./components/WorkflowFormModal";
+import { DefaultActionPanel } from "./components/DefaultActionPanel";
+import { KeywordActionsPanel } from "./components/KeywordActionsPanel";
+import { RuleOrderList } from "./components/RuleOrderList";
 import "./automation.css";
 
-type TabId = "workflows" | "history" | "safety";
+type TabId = "workflows" | "keywords" | "default" | "history" | "safety";
 
 export function AutomationPage({ actor }: { actor: Actor }) {
   const resource = useResource(() => automationService.list(actor), [actor]);
@@ -28,6 +31,7 @@ export function AutomationPage({ actor }: { actor: Actor }) {
   const [tab, setTab] = useState<TabId>("workflows");
   const [editing, setEditing] = useState<Workflow | "new" | null>(null);
   const [confirm, setConfirm] = useState<ConfirmRequest | null>(null);
+  const [reordering, setReordering] = useState(false);
   const canManage = hasPermission(actor.role, "automation:manage");
 
   if (!hasPermission(actor.role, "automation:view")) {
@@ -57,6 +61,8 @@ export function AutomationPage({ actor }: { actor: Actor }) {
         onChange={setTab}
         tabs={[
           { id: "workflows", label: "Workflows", count: data?.workflows.length },
+          { id: "keywords", label: "Keyword actions", count: data?.keywordActions.length },
+          { id: "default", label: "Default action" },
           { id: "history", label: "Run history" },
           { id: "safety", label: "Safety rules" },
         ]}
@@ -67,10 +73,28 @@ export function AutomationPage({ actor }: { actor: Actor }) {
             <>
               {tab === "workflows" && (
                 <div className="stack">
-                  <p className="muted-note">
-                    {d.workflows.length} of {d.limit ?? "unlimited"} workflows used on the {d.planName} plan. A visual workflow builder with branches and delays is planned.
-                  </p>
-                  {d.workflows.length === 0 ? (
+                  <div className="panel-bar">
+                    <p className="muted-note">
+                      {d.workflows.length} of {d.limit ?? "unlimited"} workflows used on the {d.planName} plan. Rules are checked in order, top to bottom.
+                    </p>
+                    {canManage && d.workflows.length > 1 && !reordering && (
+                      <Button size="sm" variant="secondary" icon="list" onClick={() => setReordering(true)}>
+                        Reorder
+                      </Button>
+                    )}
+                  </div>
+                  {reordering ? (
+                    <RuleOrderList
+                      workflows={d.workflows}
+                      onCancel={() => setReordering(false)}
+                      onSave={async (ids) => {
+                        if (await run(() => automationService.reorder(actor, ids), "Rule order saved.")) {
+                          setReordering(false);
+                          await resource.reload();
+                        }
+                      }}
+                    />
+                  ) : d.workflows.length === 0 ? (
                     <EmptyState icon="zap" title="No workflows yet" message="Start with a welcome message or an after-hours reply." />
                   ) : (
                     <div className="card-grid">
@@ -99,6 +123,20 @@ export function AutomationPage({ actor }: { actor: Actor }) {
                     </div>
                   )}
                 </div>
+              )}
+              {tab === "keywords" && (
+                <KeywordActionsPanel actor={actor} actions={d.keywordActions} savedReplies={d.savedReplies} canManage={canManage} onChanged={resource.reload} />
+              )}
+              {tab === "default" && (
+                <DefaultActionPanel
+                  key={JSON.stringify(d.defaultAction)}
+                  value={d.defaultAction}
+                  canManage={canManage}
+                  onSave={async (value) => {
+                    await automationService.saveDefaultAction(actor, value);
+                    await resource.reload();
+                  }}
+                />
               )}
               {tab === "history" && (
                 <DataTable<WorkflowRun>

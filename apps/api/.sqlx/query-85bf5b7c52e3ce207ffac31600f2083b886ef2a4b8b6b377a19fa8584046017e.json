@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE conversation_ratings SET score = $3, rated_at = now()\n                 WHERE organization_id = $1 AND conversation_id = $2 AND score IS NULL AND asked_at > now() - interval '1 day'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Int2"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "85bf5b7c52e3ce207ffac31600f2083b886ef2a4b8b6b377a19fa8584046017e"
+}

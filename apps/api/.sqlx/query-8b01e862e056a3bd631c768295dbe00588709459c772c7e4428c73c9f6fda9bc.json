@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT name FROM campaigns\n         WHERE organization_id = $1 AND status = ANY($2) AND audience->>'type' = 'tags'\n           AND audience->'tagIds' ? $3\n         ORDER BY created_at",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "name",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "TextArray",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "8b01e862e056a3bd631c768295dbe00588709459c772c7e4428c73c9f6fda9bc"
+}

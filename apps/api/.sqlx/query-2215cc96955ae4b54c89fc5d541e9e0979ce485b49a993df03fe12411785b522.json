@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT author_member_id AS \"m!\", count(*) AS \"n!\" FROM messages\n           WHERE organization_id = $1 AND direction = 'out' AND author_member_id IS NOT NULL\n           GROUP BY author_member_id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "m!",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "n!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      true,
+      null
+    ]
+  },
+  "hash": "2215cc96955ae4b54c89fc5d541e9e0979ce485b49a993df03fe12411785b522"
+}

@@ -54,9 +54,11 @@ export const seedSegments: Segment[] = [
     id: "s1",
     name: "Returning customers",
     description: "Returning customers who have opted in.",
-    rules: [
-      { kind: "field", key: "customer_type", value: "Returning" },
-      { kind: "consent", consent: "opted_in" },
+    groups: [
+      [
+        { attribute: "field.customer_type", operator: "equals", value: "Returning" },
+        { attribute: "consent", operator: "equals", value: "opted_in" },
+      ],
     ],
     createdAt: ago(60 * DAY),
   },
@@ -64,7 +66,7 @@ export const seedSegments: Segment[] = [
     id: "s2",
     name: "Wholesale buyers",
     description: "Contacts whose customer type is Wholesale.",
-    rules: [{ kind: "field", key: "customer_type", value: "Wholesale" }],
+    groups: [[{ attribute: "field.customer_type", operator: "equals", value: "Wholesale" }]],
     createdAt: ago(20 * DAY),
   },
 ];

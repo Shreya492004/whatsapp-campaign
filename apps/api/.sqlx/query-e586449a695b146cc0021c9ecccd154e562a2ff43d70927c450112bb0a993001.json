@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO jobs (kind, organization_id, payload, unique_key, run_at)\n                     VALUES ('campaign.start', $1, $2, $3, $4) ON CONFLICT (unique_key) DO NOTHING",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Jsonb",
+        "Text",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "e586449a695b146cc0021c9ecccd154e562a2ff43d70927c450112bb0a993001"
+}

@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO chatbot_sessions (organization_id, conversation_id, chatbot_id, waiting_at)\n             VALUES ($1, $2, $3, $4)\n             ON CONFLICT (organization_id, conversation_id)\n             DO UPDATE SET chatbot_id = EXCLUDED.chatbot_id, waiting_at = EXCLUDED.waiting_at, updated_at = now()",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "08560b4727d84e018778b1dd8b25dcf2bd1aac7a18df0df92ca8dc711c64349e"
+}

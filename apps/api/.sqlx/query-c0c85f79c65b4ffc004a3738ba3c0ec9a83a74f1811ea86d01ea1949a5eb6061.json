@@ -1,0 +1,40 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT mask_phones_for_agents, reply_target_minutes, rating_enabled, rating_question\n         FROM organizations WHERE id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "mask_phones_for_agents",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 1,
+        "name": "reply_target_minutes",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 2,
+        "name": "rating_enabled",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 3,
+        "name": "rating_question",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "c0c85f79c65b4ffc004a3738ba3c0ec9a83a74f1811ea86d01ea1949a5eb6061"
+}

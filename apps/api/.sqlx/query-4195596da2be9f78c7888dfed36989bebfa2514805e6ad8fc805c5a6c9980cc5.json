@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT EXISTS (SELECT 1 FROM saved_replies WHERE organization_id = $1 AND shortcut = $2\n             AND ($3::uuid IS NULL OR id <> $3)) AS \"x!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "x!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "4195596da2be9f78c7888dfed36989bebfa2514805e6ad8fc805c5a6c9980cc5"
+}

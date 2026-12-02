@@ -1,0 +1,164 @@
+.seq-card {
+  display: grid;
+  gap: 12px;
+}
+
+.seq-card.is-off .panel-title {
+  color: #77718a;
+}
+
+.seq-steps-mini {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.seq-steps-mini li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.seq-steps-mini li > span:nth-child(2) {
+  display: grid;
+}
+
+.seq-step-num {
+  display: inline-grid;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  background: #ede6ff;
+  color: #5c40b2;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.seq-step-count {
+  color: #5d586e;
+  font-size: 12px;
+}
+
+.seq-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  align-items: start;
+  gap: 16px;
+}
+
+.seq-form {
+  display: grid;
+  gap: 14px;
+}
+
+.seq-fieldset {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.seq-steps {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.seq-step {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid #eee9f6;
+  border-radius: 12px;
+}
+
+.seq-step-body {
+  display: grid;
+  gap: 8px;
+}
+
+.seq-step-wait {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.seq-delay {
+  width: 80px;
+}
+
+.seq-step-actions {
+  display: flex;
+}
+
+.seq-actions {
+  justify-content: flex-end;
+}
+
+.seq-timeline {
+  position: sticky;
+  top: 16px;
+}
+
+.seq-timeline-list {
+  display: grid;
+  gap: 0;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.seq-timeline-list li {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  padding: 0 0 16px 22px;
+}
+
+.seq-timeline-list li::before {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border: 2px solid #8b70e2;
+  border-radius: 50%;
+  background: #fff;
+  content: "";
+}
+
+.seq-timeline-list li:not(:last-child)::after {
+  position: absolute;
+  top: 18px;
+  bottom: 0;
+  left: 6px;
+  width: 2px;
+  background: #e3dcef;
+  content: "";
+}
+
+.seq-enrolled {
+  margin-top: 20px;
+}
+
+@media (max-width: 1000px) {
+  .seq-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .seq-timeline {
+    position: static;
+  }
+}

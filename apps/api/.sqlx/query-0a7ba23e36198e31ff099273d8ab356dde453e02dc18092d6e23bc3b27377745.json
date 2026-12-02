@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE sequence_sends SET status = 'failed', error = 'Sending was interrupted; not retried to avoid a duplicate.'\n             WHERE organization_id = $1 AND sequence_id = $2 AND contact_id = $3 AND step = $4 AND status = 'sending'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Int4"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "0a7ba23e36198e31ff099273d8ab356dde453e02dc18092d6e23bc3b27377745"
+}

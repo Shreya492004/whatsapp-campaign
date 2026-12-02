@@ -6,7 +6,7 @@ const ago = (ms: number) => new Date(Date.now() - ms).toISOString();
 
 export const seedAccounts: WhatsAppAccount[] = [
   {
-    id: "w1",
+    id: "00000000-0000-4000-8000-000000050001",
     businessName: "Demo Company Pvt Ltd",
     displayName: "Demo Company",
     phoneNumber: "+91 98765 43210",
@@ -23,7 +23,7 @@ export const seedAccounts: WhatsAppAccount[] = [
     error: null,
   },
   {
-    id: "w2",
+    id: "00000000-0000-4000-8000-000000050002",
     businessName: "Demo Company Pvt Ltd",
     displayName: "Demo Support",
     phoneNumber: "+91 91234 56780",

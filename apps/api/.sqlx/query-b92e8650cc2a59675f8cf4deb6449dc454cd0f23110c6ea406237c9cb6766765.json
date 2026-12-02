@@ -1,0 +1,52 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id, name, enabled, condition, target, matched FROM routing_rules\n         WHERE organization_id = $1 ORDER BY position, name",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "enabled",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 3,
+        "name": "condition",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 4,
+        "name": "target",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 5,
+        "name": "matched",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "b92e8650cc2a59675f8cf4deb6449dc454cd0f23110c6ea406237c9cb6766765"
+}

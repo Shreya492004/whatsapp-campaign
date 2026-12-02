@@ -10,28 +10,35 @@ import { Tabs } from "../../components/common/Tabs";
 import { hasPermission } from "../../config/permissions";
 import { usePolling, useResource } from "../../hooks/useResource";
 import { campaignsService } from "../../services/campaignsService";
-import { db } from "../../services/store";
+import { currentPlan } from "../../services/serviceUtils";
+import { CampaignOverview } from "./components/CampaignOverview";
+import { CampaignPlanner } from "./components/CampaignPlanner";
+import { workspace } from "../../services/workspace";
 import type { Campaign, CampaignStatus } from "../../types/campaigns";
 import type { Actor } from "../../types/team";
 import { formatDateTime } from "../../utils/time";
 import { CAMPAIGN_STATUS, describeAudience, percent } from "./campaignMeta";
 import "./campaigns.css";
 
-type View = "all" | "active" | "drafts" | "history";
+type View = "all" | "active" | "drafts" | "history" | "planner";
 
 const VIEW_FILTER: Record<View, (s: CampaignStatus) => boolean> = {
   all: () => true,
   active: (s) => s === "scheduled" || s === "processing" || s === "paused",
   drafts: (s) => s === "draft",
   history: (s) => s === "completed" || s === "failed" || s === "cancelled",
+  planner: () => false,
 };
 
 export function CampaignsPage({ actor }: { actor: Actor }) {
   const navigate = useNavigate();
   const resource = useResource(() => campaignsService.list(actor), [actor]);
+  const overview = useResource(() => campaignsService.overview(actor), [actor]);
   const [view, setView] = useState<View>("all");
   const canManage = hasPermission(actor.role, "campaigns:manage");
-  usePolling(resource.reload, !!resource.data?.some((c) => c.status === "processing"));
+  const sending = !!resource.data?.some((c) => c.status === "processing");
+  usePolling(resource.reload, sending);
+  usePolling(overview.reload, sending, 4000);
 
   const rows = useMemo(() => (resource.data ?? []).filter((c) => VIEW_FILTER[view](c.status)), [resource.data, view]);
 
@@ -39,7 +46,7 @@ export function CampaignsPage({ actor }: { actor: Actor }) {
     return <EmptyState icon="lock" title="Campaigns are restricted" message="Your role can't view campaigns." />;
   }
 
-  const templateName = (id: string) => db.templates.find((t) => t.id === id)?.name ?? "—";
+  const templateName = (id: string) => workspace().templates.find((t) => t.id === id)?.name ?? "—";
   const count = (v: View) => resource.data?.filter((c) => VIEW_FILTER[v](c.status)).length;
 
   return (
@@ -56,6 +63,7 @@ export function CampaignsPage({ actor }: { actor: Actor }) {
           )
         }
       />
+      {overview.data && <CampaignOverview data={overview.data} />}
       <Tabs
         label="Campaign views"
         active={view}
@@ -65,12 +73,15 @@ export function CampaignsPage({ actor }: { actor: Actor }) {
           { id: "active", label: "Scheduled & sending", count: count("active") },
           { id: "drafts", label: "Drafts", count: count("drafts") },
           { id: "history", label: "History", count: count("history") },
+          { id: "planner", label: "Planner" },
         ]}
       />
       <section className="tab-panel" role="tabpanel" id={`panel-${view}`} aria-labelledby={`tab-${view}`}>
         <ResourceView resource={resource} loadingLabel="Loading campaigns…">
           {() =>
-            rows.length === 0 ? (
+            view === "planner" ? (
+              <CampaignPlanner items={campaignsService.plannerItems()} canSchedule={canManage && currentPlan().features.campaignScheduling} />
+            ) : rows.length === 0 ? (
               <EmptyState icon="send" title="No campaigns here" message={canManage ? "Create a campaign to message an audience with an approved template." : "Nothing to show yet."} />
             ) : (
               <DataTable<Campaign>
@@ -87,7 +98,7 @@ export function CampaignsPage({ actor }: { actor: Actor }) {
                         <Link className="member-name" to={`/app/campaigns/${c.id}`} onClick={(e) => e.stopPropagation()}>
                           {c.name}
                         </Link>
-                        <div className="member-email">{describeAudience(c.audience, db.tags, db.segments)}</div>
+                        <div className="member-email">{describeAudience(c.audience, workspace().tags, workspace().segments)}</div>
                       </div>
                     ),
                   },

@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE campaign_recipients SET replied_at = now(), updated_at = now()\n         WHERE organization_id = $1 AND contact_id = $2 AND replied_at IS NULL\n           AND sent_at IS NOT NULL AND sent_at > now() - interval '7 days'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "3f6166fad576208d0e580ab86c38ca8faba4c0dd86bf1769dfa12bd960a0244c"
+}

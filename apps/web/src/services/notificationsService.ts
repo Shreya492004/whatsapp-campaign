@@ -1,35 +1,27 @@
-import type { AppNotification, NotificationKind } from "../types/settings";
+import type { AppNotification } from "../types/settings";
 import type { Actor } from "../types/team";
-import { delay } from "./serviceUtils";
-import { db } from "./store";
+import { api } from "./apiClient";
 
-/** Which roles receive which kinds of notifications. */
-const AUDIENCE: Record<NotificationKind, Actor["role"][]> = {
-  campaign: ["owner", "admin", "marketer"],
-  failed_messages: ["owner", "admin", "marketer"],
-  invitation: ["owner", "admin"],
-  billing: ["owner", "admin"],
-  system: ["owner", "admin", "marketer", "agent", "viewer"],
-};
+/**
+ * /api/v1/notifications. The server picks what each role receives and drops
+ * kinds the member turned off in the app (emails follow their settings too).
+ */
 
-function visibleTo(actor: Actor): AppNotification[] {
-  return db.notifications.filter((n) => AUDIENCE[n.kind].includes(actor.role));
-}
+let cache: AppNotification[] = [];
 
 export const notificationsService = {
-  async list(actor: Actor): Promise<AppNotification[]> {
-    await delay();
-    return structuredClone(visibleTo(actor));
+  async list(_actor: Actor): Promise<AppNotification[]> {
+    cache = await api.get<AppNotification[]>("/notifications");
+    return structuredClone(cache);
   },
 
+  /** From the last list (the layout refreshes it). */
   unreadCount(actor: Actor): number {
-    return visibleTo(actor).filter((n) => !n.readBy.includes(actor.id)).length;
+    return cache.filter((n) => !n.readBy.includes(actor.id)).length;
   },
 
   async markRead(actor: Actor, ids: string[]): Promise<void> {
-    await delay(100);
-    db.notifications = db.notifications.map((n) =>
-      ids.includes(n.id) && !n.readBy.includes(actor.id) ? { ...n, readBy: [...n.readBy, actor.id] } : n,
-    );
+    await api.post("/notifications/read", { ids });
+    cache = cache.map((n) => (ids.includes(n.id) && !n.readBy.includes(actor.id) ? { ...n, readBy: [...n.readBy, actor.id] } : n));
   },
 };

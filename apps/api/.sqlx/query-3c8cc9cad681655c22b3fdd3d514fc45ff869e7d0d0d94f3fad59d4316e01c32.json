@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM idempotency_keys\n         WHERE organization_id = $1 AND scope = $2 AND key = $3 AND completed_at IS NULL",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "3c8cc9cad681655c22b3fdd3d514fc45ff869e7d0d0d94f3fad59d4316e01c32"
+}

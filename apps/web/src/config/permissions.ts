@@ -1,3 +1,4 @@
+import permissionMatrix from "../../../../shared/permissions.json";
 import type { Role } from "../types/roles";
 import type { Actor, Member } from "../types/team";
 
@@ -24,6 +25,7 @@ export type Permission =
   | "inbox:view"
   | "inbox:all"
   | "inbox:reply"
+  | "replies:manage"
   | "automation:view"
   | "automation:manage"
   | "analytics:view"
@@ -32,68 +34,24 @@ export type Permission =
   | "settings:business"
   | "settings:audit";
 
-const all: Permission[] = [
-  "dashboard:view",
-  "team:view",
-  "team:invite",
-  "team:manage",
-  "team:audit",
-  "whatsapp:view",
-  "whatsapp:connect",
-  "whatsapp:disconnect",
-  "contacts:view",
-  "contacts:manage",
-  "contacts:export",
-  "templates:view",
-  "templates:manage",
-  "campaigns:view",
-  "campaigns:manage",
-  "inbox:view",
-  "inbox:all",
-  "inbox:reply",
-  "automation:view",
-  "automation:manage",
-  "analytics:view",
-  "billing:view",
-  "billing:manage",
-  "settings:business",
-  "settings:audit",
-];
-
-const rolePermissions: Record<Role, readonly Permission[]> = {
-  owner: all,
-  // Admin runs daily operations. Disconnecting a number and paying/changing
-  // the plan stay with the Owner.
-  admin: all.filter((p) => p !== "whatsapp:disconnect" && p !== "billing:manage"),
-  marketer: [
-    "dashboard:view",
-    "contacts:view",
-    "contacts:manage",
-    "contacts:export",
-    "templates:view",
-    "templates:manage",
-    "campaigns:view",
-    "campaigns:manage",
-    "analytics:view",
-  ],
-  agent: ["dashboard:view", "inbox:view", "inbox:reply", "contacts:view"],
-  viewer: ["dashboard:view", "contacts:view", "templates:view", "campaigns:view", "analytics:view"],
+/**
+ * The matrix itself lives in shared/permissions.json, which the API enforces
+ * too. Admin runs daily operations; disconnecting a number and paying or
+ * changing the plan stay with the Owner.
+ */
+const matrix = permissionMatrix as {
+  permissions: Permission[];
+  roles: Record<Role, Permission[]>;
+  assignableRoles: Record<Role, Role[]>;
 };
 
 export function hasPermission(role: Role, permission: Permission): boolean {
-  return rolePermissions[role].includes(permission);
+  return matrix.roles[role].includes(permission);
 }
 
 /** Roles an actor may invite or assign. Ownership transfer is a separate flow. */
 export function assignableRoles(actorRole: Role): Role[] {
-  switch (actorRole) {
-    case "owner":
-      return ["admin", "marketer", "agent", "viewer"];
-    case "admin":
-      return ["marketer", "agent", "viewer"];
-    default:
-      return [];
-  }
+  return [...matrix.assignableRoles[actorRole]];
 }
 
 /** Whether the actor may change role, deactivate or remove this member. */

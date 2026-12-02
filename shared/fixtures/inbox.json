@@ -1,0 +1,58 @@
+{
+  "$comment": "Golden cases for services/inboxRules.ts and apps/api/src/rules/inbox.rs. `now` is the reference time for window and overdue checks.",
+  "now": "2026-11-30T12:00:00.000Z",
+  "members": [
+    { "id": "m1", "name": "Sofia Alvarez", "status": "active" },
+    { "id": "m2", "name": "Priya Shah", "status": "active" },
+    { "id": "m3", "name": "Daniel Kim", "status": "deactivated" },
+    { "id": "m4", "name": "Ana María López", "status": "active" }
+  ],
+  "mentions": [
+    { "text": "Ping @sofia please", "expected": ["m1"] },
+    { "text": "@Priya Shah and @SOFIA ALVAREZ", "expected": ["m1", "m2"] },
+    { "text": "cc @daniel", "expected": [] },
+    { "text": "email sofia@example.com", "expected": [] },
+    { "text": "@ana — can you check?", "expected": ["m4"] },
+    { "text": "@Ana María López, thanks", "expected": ["m4"] },
+    { "text": "no mentions here", "expected": [] }
+  ],
+  "window": [
+    { "lastCustomerMessageAt": "2026-11-29T12:00:01.000Z", "expected": true },
+    { "lastCustomerMessageAt": "2026-11-29T12:00:00.000Z", "expected": false },
+    { "lastCustomerMessageAt": null, "expected": false }
+  ],
+  "waiting": [
+    {
+      "status": "open", "blocked": false,
+      "messages": [
+        { "direction": "in", "at": "2026-11-30T09:00:00.000Z", "author": null },
+        { "direction": "out", "at": "2026-11-30T09:05:00.000Z", "author": "Sofia Alvarez" },
+        { "direction": "in", "at": "2026-11-30T10:00:00.000Z", "author": null },
+        { "direction": "in", "at": "2026-11-30T10:30:00.000Z", "author": null },
+        { "direction": "out", "at": "2026-11-30T10:40:00.000Z", "author": "Automatic message" }
+      ],
+      "expected": "2026-11-30T10:00:00.000Z"
+    },
+    {
+      "status": "open", "blocked": false,
+      "messages": [
+        { "direction": "out", "at": "2026-11-30T10:05:00.000Z", "author": "Sofia Alvarez" },
+        { "direction": "in", "at": "2026-11-30T10:00:00.000Z", "author": null }
+      ],
+      "expected": null
+    },
+    { "status": "resolved", "blocked": false, "messages": [{ "direction": "in", "at": "2026-11-30T10:00:00.000Z", "author": null }], "expected": null },
+    { "status": "pending", "blocked": true, "messages": [{ "direction": "in", "at": "2026-11-30T10:00:00.000Z", "author": null }], "expected": null }
+  ],
+  "overdue": [
+    { "since": "2026-11-30T11:29:00.000Z", "target": 30, "expected": true },
+    { "since": "2026-11-30T11:30:00.000Z", "target": 30, "expected": false },
+    { "since": "2026-11-30T01:00:00.000Z", "target": null, "expected": false },
+    { "since": null, "target": 30, "expected": false }
+  ],
+  "fillReply": [
+    { "text": "Hi {first_name}, thanks {name}!", "name": "Asha Rao", "expected": "Hi Asha, thanks Asha Rao!" },
+    { "text": "Hello {name}", "name": "  ", "expected": "Hello there" },
+    { "text": "Hello {first_name}", "name": null, "expected": "Hello there" }
+  ]
+}

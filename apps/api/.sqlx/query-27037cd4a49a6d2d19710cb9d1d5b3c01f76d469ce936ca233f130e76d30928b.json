@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO sequence_enrollments (organization_id, sequence_id, contact_id, enrolled_at)\n             SELECT $1, $2, unnest($3::uuid[]), $4\n             ON CONFLICT DO NOTHING",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "UuidArray",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "27037cd4a49a6d2d19710cb9d1d5b3c01f76d469ce936ca233f130e76d30928b"
+}

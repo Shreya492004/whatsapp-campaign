@@ -1,0 +1,13 @@
+[package]
+name = "zenvora-migrate"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# Applies apps/api/migrations to DATABASE_URL. Kept free of sqlx::query! so it
+# compiles before the schema exists; `npm run sqlx:prepare` runs it first.
+[dependencies]
+anyhow = "1"
+dotenvy = "0.15"
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "tls-native-tls", "postgres", "macros", "migrate"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }

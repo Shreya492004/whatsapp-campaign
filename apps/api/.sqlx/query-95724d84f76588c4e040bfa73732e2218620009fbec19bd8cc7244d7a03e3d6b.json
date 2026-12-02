@@ -1,0 +1,58 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT\n             EXISTS (SELECT 1 FROM whatsapp_accounts WHERE organization_id = $1 AND status = 'connected') AS \"whatsapp!\",\n             EXISTS (SELECT 1 FROM contacts WHERE organization_id = $1) AS \"contacts!\",\n             (SELECT count(*) FROM organization_members WHERE organization_id = $1) > 1\n               OR EXISTS (SELECT 1 FROM invitations WHERE organization_id = $1 AND status IN ('pending', 'accepted')) AS \"team!\",\n             EXISTS (SELECT 1 FROM message_templates WHERE organization_id = $1 AND status <> 'draft') AS \"template!\",\n             EXISTS (SELECT 1 FROM campaigns WHERE organization_id = $1 AND status <> 'draft') AS \"campaign!\",\n             EXISTS (SELECT 1 FROM saved_replies WHERE organization_id = $1) AS \"replies!\",\n             EXISTS (SELECT 1 FROM workflows WHERE organization_id = $1 AND enabled)\n               OR EXISTS (SELECT 1 FROM keyword_actions WHERE organization_id = $1 AND enabled)\n               OR (SELECT (default_action ->> 'enabled')::boolean FROM organizations WHERE id = $1) AS \"automation!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "whatsapp!",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 1,
+        "name": "contacts!",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 2,
+        "name": "team!",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 3,
+        "name": "template!",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 4,
+        "name": "campaign!",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 5,
+        "name": "replies!",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 6,
+        "name": "automation!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "95724d84f76588c4e040bfa73732e2218620009fbec19bd8cc7244d7a03e3d6b"
+}

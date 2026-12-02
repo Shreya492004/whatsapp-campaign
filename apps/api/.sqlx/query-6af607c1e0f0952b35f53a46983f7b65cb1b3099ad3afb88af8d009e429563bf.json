@@ -1,0 +1,25 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO idempotency_keys (organization_id, scope, key, request_hash)\n         VALUES ($1, $2, $3, $4)\n         ON CONFLICT DO NOTHING\n         RETURNING 1 AS one",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "one",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text",
+        "Bytea"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "6af607c1e0f0952b35f53a46983f7b65cb1b3099ad3afb88af8d009e429563bf"
+}

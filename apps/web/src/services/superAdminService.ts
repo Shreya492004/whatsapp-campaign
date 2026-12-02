@@ -2,9 +2,8 @@ import type { PlanDefinition, PlanLimits, SubscriptionStatus } from "../types/bi
 import type { FeatureFlag, IntegrationIncident, Organization, PaymentEvent, QuotaAdjustment, SupportSession } from "../types/superAdmin";
 import type { AuditEntry } from "../types/team";
 import { HOUR, fromNow } from "../utils/time";
-import { GB } from "./billingService";
-import { delay, newId, now, planFor } from "./serviceUtils";
-import { allTenants, platform, tenantById, type TenantData } from "./store";
+import { delay, newId, now } from "./serviceUtils";
+import { platform, savePlatform } from "./superAdminStore";
 
 /**
  * Stand-in for the protected /api/v1/super-admin endpoints. Super Admin is a
@@ -16,32 +15,12 @@ const STAFF = "Platform Admin";
 
 function audit(action: string) {
   platform.platformAudit = [{ id: newId("pa"), actor: STAFF, action, at: now() }, ...platform.platformAudit];
+  savePlatform();
 }
 
-/** A real business from the store, summarised for the Super Admin tables. */
-function orgFromTenant(t: TenantData): Organization {
-  const owner = t.members.find((m) => m.role === "owner");
-  const month = new Date().getMonth();
-  return {
-    id: t.id,
-    name: t.business.name,
-    ownerEmail: owner?.email ?? "",
-    planId: t.subscription.planId,
-    status: t.subscription.status,
-    createdAt: t.createdAt,
-    members: t.members.filter((m) => m.status === "active").length + t.invitations.filter((i) => i.status === "pending").length,
-    seatLimit: planFor(t).limits.teamMembers,
-    whatsappAccounts: t.accounts.length,
-    whatsappHealthy: t.accounts.every((a) => a.status === "connected"),
-    storageUsedGb: Math.round((t.storageUsedBytes / GB) * 100) / 100,
-    campaignsThisMonth: t.campaigns.filter((c) => c.startedAt && new Date(c.startedAt).getMonth() === month).length,
-    suspendedReason: t.subscription.status === "suspended" ? t.suspendedReason : null,
-  };
-}
-
-/** Every signed-up business, plus read-only sample tenants. */
+/** The businesses Super Admin lists (local sample records). */
 function allOrgs(): Organization[] {
-  return [...allTenants().map(orgFromTenant), ...platform.sampleOrganizations];
+  return platform.sampleOrganizations;
 }
 
 function requireReason(reason: string) {
@@ -77,10 +56,10 @@ export const superAdminService = {
       openIncidents: platform.incidents.filter((i) => !i.resolved).length,
       recentSignups: [...orgs].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 4),
       queue: [
-        { name: "campaign-send", waiting: allTenants().reduce((s, t) => s + t.campaigns.filter((c) => c.status === "processing").length, 0) * 120, failed: 0, healthy: true },
+        { name: "campaign-send", waiting: 0, failed: 0, healthy: true },
         { name: "webhook-events", waiting: 3, failed: 0, healthy: true },
         { name: "contact-import", waiting: 0, failed: 1, healthy: true },
-        { name: "automation-runs", waiting: 12, failed: allTenants().reduce((s, t) => s + t.workflowRuns.filter((r) => r.result === "failed").length, 0), healthy: true },
+        { name: "automation-runs", waiting: 12, failed: 0, healthy: true },
       ],
     };
   },
@@ -95,15 +74,9 @@ export const superAdminService = {
     requireReason(reason);
     const org = allOrgs().find((o) => o.id === orgId);
     if (!org) throw new Error("Organization not found.");
-    const tenant = tenantById(orgId);
-    if (tenant) {
-      tenant.subscription = { ...tenant.subscription, status };
-      tenant.suspendedReason = status === "suspended" ? reason.trim() : null;
-    } else {
-      platform.sampleOrganizations = platform.sampleOrganizations.map((o) =>
-        o.id === orgId ? { ...o, status, suspendedReason: status === "suspended" ? reason.trim() : null } : o,
-      );
-    }
+    platform.sampleOrganizations = platform.sampleOrganizations.map((o) =>
+      o.id === orgId ? { ...o, status, suspendedReason: status === "suspended" ? reason.trim() : null } : o,
+    );
     audit(`${status === "suspended" ? "suspended" : "reactivated"} ${org.name}: ${reason.trim()}`);
   },
 
@@ -155,9 +128,8 @@ export const superAdminService = {
     if (!Number.isFinite(to) || to < 0) throw new Error("Enter a valid limit.");
     const org = allOrgs().find((o) => o.id === orgId);
     if (!org) throw new Error("Organization not found.");
-    const tenant = tenantById(orgId);
-    const from = tenant ? planFor(tenant).limits[field] : null;
-    if (tenant) tenant.limitOverrides = { ...tenant.limitOverrides, [field]: to };
+    const plan = platform.plans.find((p) => p.id === org.planId);
+    const from = plan ? plan.limits[field] : null;
     const entry: QuotaAdjustment = { id: newId("qa"), orgId, orgName: org.name, field, from, to, reason: reason.trim(), by: STAFF, at: now() };
     platform.quotaAdjustments = [entry, ...platform.quotaAdjustments];
     audit(`changed ${org.name} ${field} limit${from !== null ? ` from ${from}` : ""} to ${to}: ${reason.trim()}`);

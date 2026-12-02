@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE routing_rules r SET position = o.pos FROM unnest($2::uuid[], $3::int[]) AS o(id, pos)\n         WHERE r.organization_id = $1 AND r.id = o.id",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "UuidArray",
+        "Int4Array"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "555a285eb99c92f8d04c275a9e7524f253ae434fdd41c0ea915d27b73fd1e3eb"
+}

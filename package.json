@@ -2,13 +2,21 @@
   "name": "zenvora-workspace",
   "private": true,
   "workspaces": [
-    "apps/web",
-    "apps/api"
+    "apps/web"
   ],
   "scripts": {
     "dev:web": "npm run dev --workspace=@zenvora/web",
-    "dev:api": "npm run start:dev --workspace=@zenvora/api",
-    "build": "npm run build --workspaces --if-present"
+    "dev:api": "cargo run --manifest-path apps/api/Cargo.toml --target-dir apps/api/target/dev-server --bin zenvora-api",
+    "db:up": "docker compose -f compose.dev.yaml up -d --wait postgres",
+    "dev:deps": "docker compose -f compose.dev.yaml --profile full up -d --wait",
+    "db:down": "docker compose -f compose.dev.yaml --profile full down",
+    "db:migrate": "cargo run --quiet --manifest-path apps/api/Cargo.toml -p zenvora-migrate",
+    "db:seed": "cargo run --manifest-path apps/api/Cargo.toml --bin zenvora-api -- seed-demo",
+    "sqlx:prepare": "node apps/api/scripts/sqlx-prepare.mjs",
+    "test:api": "cargo test --manifest-path apps/api/Cargo.toml --workspace",
+    "lint:api": "cargo fmt --manifest-path apps/api/Cargo.toml --all --check && cargo clippy --manifest-path apps/api/Cargo.toml --workspace --all-targets -- -D warnings",
+    "build": "npm run build --workspace=@zenvora/web",
+    "seed:export": "esbuild apps/web/scripts/export-demo-seed.ts --bundle --platform=node --format=esm --log-level=warning --outfile=apps/web/scripts/.build/export-demo-seed.mjs && node apps/web/scripts/.build/export-demo-seed.mjs"
   },
   "devDependencies": {
     "typescript": "^5.8.3"

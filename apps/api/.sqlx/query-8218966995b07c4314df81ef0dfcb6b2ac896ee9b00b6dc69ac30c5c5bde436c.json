@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO invitations\n           (id, organization_id, email, role, invited_by_member_id, invited_by_name,\n            sent_at, expires_at, status)\n         VALUES ($1, $2, 'meera@zenvora-demo.com', 'agent', $3, 'Priya Shah',\n                 now() - interval '10 days', now() - interval '3 days', 'pending')\n         ON CONFLICT (id) DO NOTHING",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "8218966995b07c4314df81ef0dfcb6b2ac896ee9b00b6dc69ac30c5c5bde436c"
+}

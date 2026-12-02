@@ -1,10 +1,11 @@
 import { useState, type FormEvent } from "react";
 import { Button } from "../../../components/common/Button";
 import { SelectField, TextField } from "../../../components/common/Fields";
+import { AttributePicker } from "./AttributePicker";
 import { TagPicker } from "./TagPicker";
 import { Modal } from "../../../components/common/Modal";
 import { errorMessage } from "../../../hooks/useAction";
-import type { Contact, ContactInput, CustomField, Tag } from "../../../types/contacts";
+import type { Contact, ContactInput, CustomField, CustomFieldType, Tag } from "../../../types/contacts";
 
 interface ContactFormModalProps {
   open: boolean;
@@ -15,6 +16,8 @@ interface ContactFormModalProps {
   onSave: (input: ContactInput) => Promise<void>;
   /** Creates a tag from inside the form; the new tag is selected straight away. */
   onCreateTag: (name: string) => Promise<Tag>;
+  /** Creates a custom attribute from inside the form. */
+  onCreateField: (label: string, type: CustomFieldType) => Promise<CustomField>;
 }
 
 export function ContactFormModal(props: ContactFormModalProps) {
@@ -30,8 +33,9 @@ export function ContactFormModal(props: ContactFormModalProps) {
   );
 }
 
-function ContactForm({ contact, tags, customFields, onClose, onSave, onCreateTag }: ContactFormModalProps) {
+function ContactForm({ contact, tags, customFields, onClose, onSave, onCreateTag, onCreateField }: ContactFormModalProps) {
   const [tagList, setTagList] = useState(tags);
+  const [fieldList, setFieldList] = useState(customFields);
   const [input, setInput] = useState<ContactInput>({
     name: contact?.name ?? "",
     phone: contact?.phone ?? "",
@@ -77,15 +81,6 @@ function ContactForm({ contact, tags, customFields, onClose, onSave, onCreateTag
           required
         />
         <TextField label="Email (optional)" type="email" value={input.email} onChange={(e) => set({ email: e.target.value })} />
-        {customFields.map((f) => (
-          <TextField
-            key={f.id}
-            label={f.label}
-            type={f.type === "number" ? "number" : f.type === "date" ? "date" : "text"}
-            value={input.fields[f.key] ?? ""}
-            onChange={(e) => set({ fields: { ...input.fields, [f.key]: e.target.value } })}
-          />
-        ))}
       </div>
 
       <TagPicker
@@ -97,6 +92,17 @@ function ContactForm({ contact, tags, customFields, onClose, onSave, onCreateTag
           const tag = await onCreateTag(name);
           setTagList((list) => (list.some((t) => t.id === tag.id) ? list : [...list, tag]));
           return tag;
+        }}
+      />
+
+      <AttributePicker
+        fields={fieldList}
+        values={input.fields}
+        onChange={(fields) => set({ fields })}
+        onCreate={async (label, type) => {
+          const field = await onCreateField(label, type);
+          setFieldList((list) => [...list, field]);
+          return field;
         }}
       />
 

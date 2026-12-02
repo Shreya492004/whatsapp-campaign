@@ -1,0 +1,61 @@
+# Local development services for the Rust API (apps/api).
+#
+#   npm run db:up     start Postgres only
+#   npm run dev:deps  start Postgres, MinIO and Mailpit
+#   npm run db:down   stop them (data volumes are kept)
+#
+# Every port binds to 127.0.0.1 and avoids 3000, 5432, 5433 and 5050, which
+# belong to other projects on this machine. The project name, container names
+# and volume names are all prefixed so nothing collides with those containers.
+name: zenvora-dev
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: zenvora-dev-postgres
+    environment:
+      POSTGRES_USER: zenvora
+      POSTGRES_PASSWORD: zenvora
+      POSTGRES_DB: zenvora
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - zenvora-dev-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U zenvora -d zenvora"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  # S3-compatible storage for uploads (Phase 9). Console: http://127.0.0.1:9001
+  minio:
+    # MinIO no longer publishes anonymous images (Docker Hub and quay.io both
+    # refuse pulls); use a licensed image or any S3-compatible store here.
+    image: quay.io/minio/minio:latest
+    container_name: zenvora-dev-minio
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: zenvora
+      MINIO_ROOT_PASSWORD: zenvora-dev-secret
+    ports:
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
+    volumes:
+      - zenvora-dev-minio:/data
+    profiles: ["full"]
+    restart: unless-stopped
+
+  # Catches every outgoing email (invitations, password resets). UI: http://127.0.0.1:8025
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: zenvora-dev-mailpit
+    ports:
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"
+    profiles: ["full"]
+    restart: unless-stopped
+
+volumes:
+  zenvora-dev-pgdata:
+  zenvora-dev-minio:

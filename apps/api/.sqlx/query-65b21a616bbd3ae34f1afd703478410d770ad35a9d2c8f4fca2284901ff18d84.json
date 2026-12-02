@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE campaigns SET status = 'processing', started_at = COALESCE(started_at, now()), excluded = $3\n         WHERE organization_id = $1 AND id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Int4"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "65b21a616bbd3ae34f1afd703478410d770ad35a9d2c8f4fca2284901ff18d84"
+}

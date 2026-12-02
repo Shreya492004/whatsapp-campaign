@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id, contact_id FROM conversations\n         WHERE organization_id = $1 AND assignee_member_id IS NULL AND status <> 'resolved' AND NOT blocked\n         ORDER BY last_message_at",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "contact_id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "96049fe57c7282be8600fb2d4bb11fa183c58d2d6b228b0537b4c8a3d8e293f2"
+}

@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE sequences SET name = $3, entry = $4, steps = $5, exit_on_reply = $6, updated_at = now()\n                 WHERE organization_id = $1 AND id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Jsonb",
+        "Jsonb",
+        "Bool"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "e5e86522dd2d2c2d4a8204d7b289a6204ee6eff5584088af992e19a9fe28f5dd"
+}

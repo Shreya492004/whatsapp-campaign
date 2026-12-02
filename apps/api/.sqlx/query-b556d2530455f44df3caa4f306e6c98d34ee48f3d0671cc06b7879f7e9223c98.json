@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT organization_id FROM whatsapp_accounts WHERE waba_id = $1 AND phone_e164 = $2",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "organization_id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "b556d2530455f44df3caa4f306e6c98d34ee48f3d0671cc06b7879f7e9223c98"
+}

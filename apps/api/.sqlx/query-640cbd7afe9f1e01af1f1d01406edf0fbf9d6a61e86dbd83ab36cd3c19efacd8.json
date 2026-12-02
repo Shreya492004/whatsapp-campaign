@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT keywords FROM keyword_actions WHERE organization_id = $1 AND chatbot_id = $2 ORDER BY position",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "keywords",
+        "type_info": "TextArray"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "640cbd7afe9f1e01af1f1d01406edf0fbf9d6a61e86dbd83ab36cd3c19efacd8"
+}

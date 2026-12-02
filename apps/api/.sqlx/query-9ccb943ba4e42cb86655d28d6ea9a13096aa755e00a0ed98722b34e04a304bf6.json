@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO users (id, email, name, password_hash, created_at)\n             VALUES ($1, $2, $3, $4, now() - make_interval(secs => $5))\n             ON CONFLICT (id) DO UPDATE SET password_hash = EXCLUDED.password_hash",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text",
+        "Text",
+        "Float8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "9ccb943ba4e42cb86655d28d6ea9a13096aa755e00a0ed98722b34e04a304bf6"
+}

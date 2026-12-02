@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT EXISTS (SELECT 1 FROM teams WHERE organization_id = $1 AND lower(name) = lower($2)\n             AND ($3::uuid IS NULL OR id <> $3)) AS \"x!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "x!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "891e4492b1cc83b0b30b4401db2bc369f9ab775a3816e8c16e4ea6b07bb64e6a"
+}

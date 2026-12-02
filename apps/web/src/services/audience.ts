@@ -1,21 +1,11 @@
 import type { CampaignAudience, EligibilitySummary } from "../types/campaigns";
-import type { Contact, Segment, SegmentRule } from "../types/contacts";
+import type { Contact, Segment } from "../types/contacts";
+import { matchesGroups } from "./segmentRules";
 
 /** Pure audience logic shared by Contacts (segments) and Campaigns. */
 
-export function matchesRule(contact: Contact, rule: SegmentRule): boolean {
-  switch (rule.kind) {
-    case "tag":
-      return contact.tagIds.includes(rule.tagId);
-    case "consent":
-      return contact.consent === rule.consent;
-    case "field":
-      return (contact.fields[rule.key] ?? "").toLowerCase() === rule.value.trim().toLowerCase();
-  }
-}
-
 export function matchesSegment(contact: Contact, segment: Segment): boolean {
-  return segment.rules.every((rule) => matchesRule(contact, rule));
+  return matchesGroups(contact, segment.groups);
 }
 
 export function resolveAudience(audience: CampaignAudience, contacts: Contact[], segments: Segment[]): Contact[] {

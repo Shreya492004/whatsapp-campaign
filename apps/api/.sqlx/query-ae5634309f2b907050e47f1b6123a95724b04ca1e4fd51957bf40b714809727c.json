@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE whatsapp_accounts\n         SET status = 'connected', error = NULL, last_webhook_at = now(),\n             access_token_enc = COALESCE($3, access_token_enc)\n         WHERE organization_id = $1 AND id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Bytea"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "ae5634309f2b907050e47f1b6123a95724b04ca1e4fd51957bf40b714809727c"
+}

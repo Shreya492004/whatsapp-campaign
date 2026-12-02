@@ -7,13 +7,35 @@ import { ResourceView } from "../../../components/common/ResourceView";
 import { hasPermission } from "../../../config/permissions";
 import { useAction } from "../../../hooks/useAction";
 import { useResource } from "../../../hooks/useResource";
-import { inboxService } from "../../../services/inboxService";
-import { db } from "../../../services/store";
+import { inboxService, type RatingOutcome } from "../../../services/inboxService";
+import { workspace } from "../../../services/workspace";
 import type { ConversationStatus, Message, ConversationNote } from "../../../types/inbox";
 import type { Actor, Member } from "../../../types/team";
 import { formatDateTime, formatTime } from "../../../utils/time";
 import { ConsentBadge } from "../../contacts/components/ConsentBadge";
+import { Icon } from "../../../components/icons/Icon";
 import { Composer } from "./Composer";
+import { RatingPanel } from "./RatingPanel";
+import { WaitingBadge } from "./WaitingBadge";
+
+/** Highlights @mentions of teammates inside a note. */
+function NoteText({ text, members }: { text: string; members: Member[] }) {
+  const firstNames = new Set(members.map((m) => m.name.split(/\s+/)[0].toLowerCase()));
+  const parts = text.split(/(@[\p{L}][\p{L}.'-]*)/u);
+  return (
+    <p>
+      {parts.map((part, i) =>
+        part.startsWith("@") && firstNames.has(part.slice(1).toLowerCase()) ? (
+          <mark key={i} className="mention">
+            {part}
+          </mark>
+        ) : (
+          part
+        ),
+      )}
+    </p>
+  );
+}
 
 interface ThreadViewProps {
   actor: Actor;
@@ -36,7 +58,7 @@ export function ThreadView({ actor, conversationId, members, labels, onChanged }
     endRef.current?.scrollIntoView({ block: "end" });
   }, [thread.data]);
 
-  async function mutate(action: () => Promise<unknown>, success?: string): Promise<boolean> {
+  async function mutate(action: () => Promise<unknown>, success?: string | (() => string)): Promise<boolean> {
     const ok = await run(action, success);
     if (ok) {
       await thread.reload();
@@ -45,14 +67,26 @@ export function ThreadView({ actor, conversationId, members, labels, onChanged }
     return ok;
   }
 
+  function changeStatus(id: string, status: ConversationStatus) {
+    let outcome: RatingOutcome = null;
+    return mutate(
+      async () => (outcome = await inboxService.setStatus(actor, id, status)),
+      () => {
+        const result = outcome as RatingOutcome;
+        if (!result) return "Status updated.";
+        return result.sent ? "Resolved. The customer was asked for a rating." : `Resolved. No rating request: ${result.reason}`;
+      },
+    );
+  }
+
   return (
     <ResourceView resource={thread} loadingLabel="Loading conversation…">
-      {({ conversation: c, contact, messages, notes, windowOpen, windowClosesAt }) => {
+      {({ conversation: c, contact, messages, notes, windowOpen, windowClosesAt, waitingSince, overdue, contactConversations, contactCampaignMessages }) => {
         const items: Item[] = [
           ...messages.map((m) => ({ kind: "message" as const, at: m.at, message: m })),
           ...notes.map((n) => ({ kind: "note" as const, at: n.at, note: n })),
         ].sort((a, b) => a.at.localeCompare(b.at));
-        const tags = contact.tagIds.map((id) => db.tags.find((t) => t.id === id)?.name).filter(Boolean);
+        const tags = contact.tagIds.map((id) => workspace().tags.find((t) => t.id === id)?.name).filter(Boolean);
 
         return (
           <div className="thread-layout">
@@ -61,10 +95,30 @@ export function ThreadView({ actor, conversationId, members, labels, onChanged }
                 <div>
                   <h2 className="thread-title">{contact.name}</h2>
                   <p className="muted-note">
-                    {contact.phone} · via {db.accounts.find((a) => a.id === c.accountId)?.displayName ?? "—"}
+                    {contact.phone} · via {workspace().accounts.find((a) => a.id === c.accountId)?.displayName ?? "—"}
                   </p>
+                  {waitingSince && <WaitingBadge since={waitingSince} overdue={overdue} />}
                 </div>
                 <div className="row thread-controls">
+                  <button
+                    type="button"
+                    className={`icon-button star-toggle${c.favoriteBy?.includes(actor.id) ? " is-on" : ""}`}
+                    aria-pressed={!!c.favoriteBy?.includes(actor.id)}
+                    aria-label={c.favoriteBy?.includes(actor.id) ? "Remove from favorites" : "Add to favorites"}
+                    title={c.favoriteBy?.includes(actor.id) ? "Remove from favorites" : "Add to favorites"}
+                    onClick={() => mutate(() => inboxService.toggleFavorite(actor, c.id))}
+                  >
+                    <Icon name="star" className="btn-icon" />
+                  </button>
+                  {canAll && (
+                    <Button
+                      size="sm"
+                      variant={c.blocked ? "secondary" : "ghost"}
+                      onClick={() => mutate(() => inboxService.setBlocked(actor, c.id, !c.blocked), c.blocked ? "Contact unblocked." : "Contact blocked. The chat moved to Blocked.")}
+                    >
+                      {c.blocked ? "Unblock" : "Block"}
+                    </Button>
+                  )}
                   {canAll ? (
                     <select className="field-select" aria-label="Assign to" value={c.assigneeId ?? ""} onChange={(e) => mutate(() => inboxService.assign(actor, c.id, e.target.value || null), "Assignment updated.")}>
                       <option value="">Unassigned</option>
@@ -82,7 +136,7 @@ export function ThreadView({ actor, conversationId, members, labels, onChanged }
                     )
                   )}
                   {canReply && (
-                    <select className="field-select" aria-label="Status" value={c.status} onChange={(e) => mutate(() => inboxService.setStatus(actor, c.id, e.target.value as ConversationStatus), "Status updated.")}>
+                    <select className="field-select" aria-label="Status" value={c.status} onChange={(e) => changeStatus(c.id, e.target.value as ConversationStatus)}>
                       <option value="open">Open</option>
                       <option value="pending">Pending</option>
                       <option value="resolved">Resolved</option>
@@ -108,7 +162,7 @@ export function ThreadView({ actor, conversationId, members, labels, onChanged }
                   ) : (
                     <div key={item.note.id} className="msg msg-note">
                       <span className="msg-template">Internal note · {item.note.author}</span>
-                      <p>{item.note.text}</p>
+                      <NoteText text={item.note.text} members={members} />
                       <span className="msg-meta">{formatDateTime(item.note.at)}</span>
                     </div>
                   ),
@@ -116,8 +170,11 @@ export function ThreadView({ actor, conversationId, members, labels, onChanged }
                 <div ref={endRef} />
               </div>
 
+              {c.blocked && <p className="alert alert-warning thread-blocked">This contact is blocked. Their messages are hidden from the inbox and you can't reply until you unblock them.</p>}
               <Composer
-                canReply={canReply && (canAll || c.assigneeId === actor.id || c.assigneeId === null)}
+                canReply={canReply && !c.blocked && (canAll || c.assigneeId === actor.id || c.assigneeId === null)}
+                contactName={contact.name}
+                members={members.filter((m) => m.id !== actor.id)}
                 windowOpen={windowOpen}
                 windowClosesAt={windowClosesAt}
                 onReply={(text) => mutate(() => inboxService.reply(actor, c.id, text))}
@@ -134,7 +191,7 @@ export function ThreadView({ actor, conversationId, members, labels, onChanged }
                 <KV label="Consent">
                   <ConsentBadge consent={contact.consent} />
                 </KV>
-                {db.customFields.map((f) => (
+                {workspace().customFields.map((f) => (
                   <KV key={f.id} label={f.label}>
                     {contact.fields[f.key] || "—"}
                   </KV>
@@ -159,13 +216,20 @@ export function ThreadView({ actor, conversationId, members, labels, onChanged }
                   );
                 })}
               </div>
+              <RatingPanel
+                ratings={c.ratings ?? []}
+                actorId={actor.id}
+                canRecord={canAll}
+                memberName={(id) => workspace().members.find((m) => m.id === id)?.name ?? "Former member"}
+                onRecord={(score) => mutate(() => inboxService.recordRating(actor, c.id, score), "Rating recorded.")}
+              />
               <h3 className="section-heading">Activity</h3>
               <ul className="history-list">
                 <li>
-                  <span>{db.conversations.filter((x) => x.contactId === contact.id).length} conversation(s)</span>
+                  <span>{contactConversations} conversation(s)</span>
                 </li>
                 <li>
-                  <span>{db.recipients.filter((r) => r.contactId === contact.id).length} campaign message(s) received</span>
+                  <span>{contactCampaignMessages} campaign message(s) received</span>
                 </li>
                 <li>
                   <span>Customer since {formatDateTime(contact.createdAt)}</span>

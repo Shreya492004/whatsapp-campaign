@@ -1,0 +1,53 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT status, rows, consent_source, file_bytes, actor_member_id, actor_name\n         FROM contact_imports WHERE organization_id = $1 AND id = $2 FOR UPDATE",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "status",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "rows",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 2,
+        "name": "consent_source",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "file_bytes",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 4,
+        "name": "actor_member_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 5,
+        "name": "actor_name",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false
+    ]
+  },
+  "hash": "ad76f78a81c0c1ef609c93dfafc0e6d65d8fe1473af6e423083895f5c63082b0"
+}

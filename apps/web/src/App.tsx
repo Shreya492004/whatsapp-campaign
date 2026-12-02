@@ -7,6 +7,11 @@ import { InviteAcceptPage } from "./features/auth/InviteAcceptPage";
 import { LoginPage } from "./features/auth/LoginPage";
 import { SignupPage } from "./features/auth/SignupPage";
 import { AutomationPage } from "./features/automation/AutomationPage";
+import { ChatbotEditorPage } from "./features/chatbots/ChatbotEditorPage";
+import { ChatbotsPage } from "./features/chatbots/ChatbotsPage";
+import { RoutingPage } from "./features/routing/RoutingPage";
+import { SequenceEditorPage } from "./features/sequences/SequenceEditorPage";
+import { SequencesPage } from "./features/sequences/SequencesPage";
 import { BillingPage } from "./features/billing/BillingPage";
 import { CampaignDetailPage } from "./features/campaigns/CampaignDetailPage";
 import { CampaignsPage } from "./features/campaigns/CampaignsPage";
@@ -16,6 +21,7 @@ import { DashboardPage } from "./features/dashboard/DashboardPage";
 import { InboxPage } from "./features/inbox/InboxPage";
 import { InternalNotesPage } from "./features/inbox/InternalNotesPage";
 import { PerformancePage } from "./features/inbox/PerformancePage";
+import { SavedRepliesPage } from "./features/inbox/SavedRepliesPage";
 import { NotificationsPage } from "./features/notifications/NotificationsPage";
 import { HomePage } from "./features/public/HomePage";
 import { AboutPage, ContactPage, FaqPage, FeaturesPage, PricingPage, PrivacyPage, TermsPage, UseCasesPage } from "./features/public/InfoPages";
@@ -92,12 +98,19 @@ function App() {
               <Route path="campaigns" element={<Org page={CampaignsPage} />} />
               <Route path="campaigns/new" element={<Org page={NewCampaignPage} />} />
               <Route path="campaigns/:campaignId" element={<Org page={CampaignDetailPage} />} />
-              <Route path="inbox" element={<Org page={InboxPage} view="inbox" />} />
-              <Route path="inbox/assigned" element={<Org page={InboxPage} view="assigned" />} />
-              <Route path="inbox/history" element={<Org page={InboxPage} view="history" />} />
+              <Route path="inbox" element={<Org key="inbox" page={InboxPage} view="inbox" />} />
+              <Route path="inbox/assigned" element={<Org key="assigned" page={InboxPage} view="assigned" />} />
+              <Route path="inbox/history" element={<Org key="history" page={InboxPage} view="history" />} />
               <Route path="inbox/notes" element={<Org page={InternalNotesPage} />} />
+              <Route path="inbox/replies" element={<Org page={SavedRepliesPage} />} />
               <Route path="performance" element={<Org page={PerformancePage} />} />
               <Route path="automation" element={<Org page={AutomationPage} />} />
+              <Route path="chatbots" element={<Org page={ChatbotsPage} />} />
+              <Route path="chatbots/:botId" element={<Org page={ChatbotEditorPage} />} />
+              <Route path="sequences" element={<Org page={SequencesPage} />} />
+              <Route path="sequences/new" element={<Org page={SequenceEditorPage} />} />
+              <Route path="sequences/:sequenceId" element={<Org page={SequenceEditorPage} />} />
+              <Route path="routing" element={<Org page={RoutingPage} />} />
               <Route path="analytics" element={<Org page={AnalyticsPage} />} />
               <Route path="billing" element={<Org page={BillingPage} />} />
               <Route path="settings" element={<Org page={SettingsPage} mode="settings" />} />

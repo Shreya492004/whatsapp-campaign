@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE contacts SET fields = fields || jsonb_build_object($3::text, $4::text), updated_at = now()\n                         WHERE organization_id = $1 AND id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "ce4ee6ccdb5427196cb479503dfa44462e58fd6c30dc94142b30d84824b241d2"
+}

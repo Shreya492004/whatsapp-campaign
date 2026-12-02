@@ -5,7 +5,8 @@ export default defineConfig({
   plugins: [react()],
   server: {
     proxy: {
-      "/api": "http://localhost:3000",
+      // The Rust API (apps/api). 127.0.0.1, not localhost: Node may resolve localhost to ::1.
+      "/api": "http://127.0.0.1:8080",
     },
   },
 });

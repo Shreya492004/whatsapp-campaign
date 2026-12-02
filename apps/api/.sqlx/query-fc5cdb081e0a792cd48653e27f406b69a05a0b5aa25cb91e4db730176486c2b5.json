@@ -1,0 +1,88 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id, name, description, enabled, trigger, blocks, connections, created_at, updated_at, updated_by, runs, completed\n         FROM chatbots WHERE organization_id = $1 ORDER BY created_at",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "description",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "enabled",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 4,
+        "name": "trigger",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 5,
+        "name": "blocks",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 6,
+        "name": "connections",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 7,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 8,
+        "name": "updated_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 9,
+        "name": "updated_by",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 10,
+        "name": "runs",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 11,
+        "name": "completed",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "fc5cdb081e0a792cd48653e27f406b69a05a0b5aa25cb91e4db730176486c2b5"
+}

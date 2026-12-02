@@ -1,0 +1,25 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT EXISTS (SELECT 1 FROM messages WHERE organization_id = $1 AND conversation_id = $2\n                 AND direction = 'out' AND author IS DISTINCT FROM $3 AND at >= $4) AS \"x!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "x!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Timestamptz"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "a43542a36f0d648021a27b72d61411a3a0be1ea9ef259c470022a878597b9198"
+}

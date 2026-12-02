@@ -1,0 +1,101 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT c.id, c.contact_id, c.account_id, c.status, c.assignee_member_id, c.labels, c.unread,\n                  c.last_message_at, c.last_message_preview, c.last_customer_message_at, c.first_response_ms,\n                  c.resolved_at, c.blocked,\n                  COALESCE((SELECT array_agg(f.member_id) FROM conversation_favorites f\n                            WHERE f.organization_id = c.organization_id AND f.conversation_id = c.id), '{}') AS \"favorite_by!\"\n           FROM conversations c\n           WHERE c.organization_id = $1 AND ($2::uuid IS NULL OR c.id = $2)\n           ORDER BY c.last_message_at DESC, c.id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "contact_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "account_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "status",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "assignee_member_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 5,
+        "name": "labels",
+        "type_info": "TextArray"
+      },
+      {
+        "ordinal": 6,
+        "name": "unread",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 7,
+        "name": "last_message_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 8,
+        "name": "last_message_preview",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 9,
+        "name": "last_customer_message_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 10,
+        "name": "first_response_ms",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 11,
+        "name": "resolved_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 12,
+        "name": "blocked",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 13,
+        "name": "favorite_by!",
+        "type_info": "UuidArray"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      null
+    ]
+  },
+  "hash": "bb98834c8dce60931e620416d63aee1a9ca8948abb32781d9527d2256483f1d8"
+}

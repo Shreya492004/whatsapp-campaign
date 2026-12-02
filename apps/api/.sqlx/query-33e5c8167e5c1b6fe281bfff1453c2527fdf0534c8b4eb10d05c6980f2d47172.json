@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT (SELECT count(*) FROM conversations WHERE organization_id = $1 AND contact_id = $2) AS \"conversations!\",\n                  (SELECT count(*) FROM campaign_recipients WHERE organization_id = $1 AND contact_id = $2\n                     AND status IN ('sent', 'delivered', 'read')) AS \"campaign_messages!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "conversations!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "campaign_messages!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "33e5c8167e5c1b6fe281bfff1453c2527fdf0534c8b4eb10d05c6980f2d47172"
+}

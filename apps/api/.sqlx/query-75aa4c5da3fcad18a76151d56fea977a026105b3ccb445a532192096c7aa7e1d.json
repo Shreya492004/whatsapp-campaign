@@ -1,0 +1,25 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO sequence_sends (organization_id, sequence_id, contact_id, step) VALUES ($1, $2, $3, $4)\n         ON CONFLICT DO NOTHING RETURNING step",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "step",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Int4"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "75aa4c5da3fcad18a76151d56fea977a026105b3ccb445a532192096c7aa7e1d"
+}

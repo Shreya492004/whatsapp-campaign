@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO contact_tags (organization_id, contact_id, tag_id, added_at)\n             SELECT $1, c.id, $3, now() + make_interval(secs => $4)\n             FROM contacts c WHERE c.organization_id = $1 AND c.id = ANY($2)\n             ON CONFLICT DO NOTHING",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "UuidArray",
+        "Uuid",
+        "Float8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "5a49b87c6d2f9ef8bbf97f40b6b2d7896bf01068ae71319c347f953f62de2d11"
+}

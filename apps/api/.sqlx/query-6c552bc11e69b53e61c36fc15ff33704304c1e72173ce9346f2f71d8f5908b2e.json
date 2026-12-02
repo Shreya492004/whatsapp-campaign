@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE messages SET status = $3, error = COALESCE($4, error)\n         WHERE organization_id = $1 AND provider_message_id = $2 AND direction = 'out'\n           AND CASE $3\n                 WHEN 'delivered' THEN status IN ('sent')\n                 WHEN 'read' THEN status IN ('sent', 'delivered')\n                 WHEN 'failed' THEN status IN ('sent')\n                 ELSE false\n               END",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "6c552bc11e69b53e61c36fc15ff33704304c1e72173ce9346f2f71d8f5908b2e"
+}

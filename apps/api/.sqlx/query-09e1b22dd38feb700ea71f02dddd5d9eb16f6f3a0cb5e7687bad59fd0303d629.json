@@ -1,0 +1,106 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id, business_name, display_name, phone_number, waba_id, phone_number_id, status,\n                verification, quality, messaging_limit, is_default, connected_at, connected_by,\n                last_webhook_at, error\n         FROM whatsapp_accounts WHERE organization_id = $1\n         ORDER BY connected_at, id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "business_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "display_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "phone_number",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "waba_id",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "phone_number_id",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "status",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 7,
+        "name": "verification",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 8,
+        "name": "quality",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 9,
+        "name": "messaging_limit",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 10,
+        "name": "is_default",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 11,
+        "name": "connected_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 12,
+        "name": "connected_by",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 13,
+        "name": "last_webhook_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 14,
+        "name": "error",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true
+    ]
+  },
+  "hash": "09e1b22dd38feb700ea71f02dddd5d9eb16f6f3a0cb5e7687bad59fd0303d629"
+}

@@ -1,7 +1,10 @@
 import { Icon } from "../../../components/icons/Icon";
-import type { ConsentStatus, Tag } from "../../../types/contacts";
+import { segmentAttributes } from "../../../services/segmentRules";
+import type { ConsentStatus, CustomField, Tag } from "../../../types/contacts";
 
 export interface ContactFilterValues {
+  /** What the search box looks in: "all", "contact.name|phone|email" or "field.<key>". */
+  searchIn: string;
   query: string;
   tagId: string;
   consent: ConsentStatus | "all";
@@ -11,18 +14,35 @@ export interface ContactFilterValues {
 interface ContactFiltersProps {
   value: ContactFilterValues;
   tags: Tag[];
+  customFields: CustomField[];
   onChange: (value: ContactFilterValues) => void;
 }
 
-export function ContactFilters({ value, tags, onChange }: ContactFiltersProps) {
+export function ContactFilters({ value, tags, customFields, onChange }: ContactFiltersProps) {
+  // Tag and consent have their own dropdowns, so they aren't repeated here.
+  const attributes = segmentAttributes(customFields).filter((a) => a.type !== "tag" && a.type !== "consent");
+  // A deleted attribute falls back to searching everything.
+  const selected = attributes.find((a) => a.id === value.searchIn);
+
   return (
     <div className="toolbar">
+      <label>
+        <span className="visually-hidden">Search in</span>
+        <select className="field-select" value={selected?.id ?? "all"} onChange={(e) => onChange({ ...value, searchIn: e.target.value })}>
+          <option value="all">All attributes</option>
+          {attributes.map((a) => (
+            <option key={a.id} value={a.id}>
+              {a.label}
+            </option>
+          ))}
+        </select>
+      </label>
       <label className="search-field">
         <Icon name="search" className="btn-icon" />
         <span className="visually-hidden">Search contacts</span>
         <input
           type="search"
-          placeholder="Search name, phone or email"
+          placeholder={selected ? `Search ${selected.label}…` : "Search contacts…"}
           value={value.query}
           onChange={(e) => onChange({ ...value, query: e.target.value })}
         />

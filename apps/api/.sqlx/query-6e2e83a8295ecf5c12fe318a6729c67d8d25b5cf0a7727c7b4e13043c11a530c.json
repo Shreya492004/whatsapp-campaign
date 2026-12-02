@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE sequence_enrollments SET sent = $3, status = 'completed', updated_at = now()\n                 WHERE organization_id = $1 AND sequence_id = $2 AND status = 'active' AND sent >= $3",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Int4"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "6e2e83a8295ecf5c12fe318a6729c67d8d25b5cf0a7727c7b4e13043c11a530c"
+}

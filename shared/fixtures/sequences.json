@@ -1,0 +1,27 @@
+{
+  "$comment": "Golden cases for services/sequenceRules.ts and apps/api/src/rules/sequences.rs.",
+  "steps": [
+    { "delay": 0, "unit": "minutes" },
+    { "delay": 2, "unit": "hours" },
+    { "delay": 1, "unit": "days" }
+  ],
+  "offsets": [0, 7200000, 93600000],
+  "describe": ["Right after joining", "2 hours after the previous step", "1 day after the previous step"],
+  "describeExtra": [
+    { "step": { "delay": 0, "unit": "hours" }, "index": 2, "expected": "Immediately after the previous step" },
+    { "step": { "delay": 1, "unit": "minutes" }, "index": 0, "expected": "1 minute after joining" }
+  ],
+  "advance": [
+    { "name": "just joined", "e": { "enrolledAt": "2026-11-30T00:00:00.000Z", "shiftMs": 0, "sent": 0 }, "now": "2026-11-30T00:00:00.000Z", "replyAt": null, "expected": { "sent": 1, "status": "active", "exitReason": null } },
+    { "name": "two due", "e": { "enrolledAt": "2026-11-30T00:00:00.000Z", "shiftMs": 0, "sent": 0 }, "now": "2026-11-30T03:00:00.000Z", "replyAt": null, "expected": { "sent": 2, "status": "active", "exitReason": null } },
+    { "name": "all done", "e": { "enrolledAt": "2026-11-30T00:00:00.000Z", "shiftMs": 0, "sent": 2 }, "now": "2026-12-02T00:00:00.000Z", "replyAt": null, "expected": { "sent": 3, "status": "completed", "exitReason": null } },
+    { "name": "shift delays", "e": { "enrolledAt": "2026-11-30T00:00:00.000Z", "shiftMs": 3600000, "sent": 1 }, "now": "2026-11-30T02:30:00.000Z", "replyAt": null, "expected": { "sent": 1, "status": "active", "exitReason": null } },
+    { "name": "reply exits", "e": { "enrolledAt": "2026-11-30T00:00:00.000Z", "shiftMs": 0, "sent": 1 }, "now": "2026-12-05T00:00:00.000Z", "replyAt": "2026-11-30T01:00:00.000Z", "expected": { "sent": 1, "status": "exited", "exitReason": "replied" } },
+    { "name": "reply after the end", "e": { "enrolledAt": "2026-11-30T00:00:00.000Z", "shiftMs": 0, "sent": 0 }, "now": "2026-12-05T00:00:00.000Z", "replyAt": "2026-12-04T00:00:00.000Z", "expected": { "sent": 3, "status": "completed", "exitReason": null } }
+  ],
+  "hold": [
+    { "e": { "enrolledAt": "2026-11-30T00:00:00.000Z", "shiftMs": 0, "sent": 1 }, "at": "2026-11-30T05:00:00.000Z", "expected": 10800000 },
+    { "e": { "enrolledAt": "2026-11-30T00:00:00.000Z", "shiftMs": 0, "sent": 1 }, "at": "2026-11-30T01:00:00.000Z", "expected": 0 },
+    { "e": { "enrolledAt": "2026-11-30T00:00:00.000Z", "shiftMs": 0, "sent": 3 }, "at": "2026-12-30T00:00:00.000Z", "expected": 0 }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE keyword_actions SET enabled = $3, updated_at = now() WHERE organization_id = $1 AND id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Bool"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "2f58dde54eccba4b9aa9c8fbdcd8064633883e2d32d04755cdc759c204f06306"
+}

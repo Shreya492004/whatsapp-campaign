@@ -113,3 +113,264 @@
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+/* Overview tiles and funnel */
+.campaign-overview {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+
+.overview-tiles {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 12px;
+}
+
+.overview-tile {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid #eee9f6;
+  border-radius: 12px;
+}
+
+.overview-tile .meter {
+  width: 100%;
+}
+
+.overview-of {
+  margin-left: 4px;
+  color: #77718a;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.funnel {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.funnel li {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f7f5fc;
+}
+
+.funnel li.is-bad {
+  background: #fdeeee;
+}
+
+.funnel-value {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.funnel-label {
+  color: #5d586e;
+  font-size: 12px;
+}
+
+.funnel-rate {
+  color: #77718a;
+  font-size: 11px;
+}
+
+@media (max-width: 900px) {
+  .overview-tiles {
+    grid-template-columns: 1fr;
+  }
+
+  .funnel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Planner */
+.planner {
+  display: grid;
+  gap: 12px;
+}
+
+.planner-month {
+  min-width: 160px;
+  margin: 0;
+  text-align: center;
+}
+
+.planner-legend {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.planner-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #5d586e;
+  font-size: 12px;
+}
+
+.planner-dot::before {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--chip-color, #8b70e2);
+  content: "";
+}
+
+.segmented {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid #e3dcef;
+  border-radius: 8px;
+}
+
+.segmented button {
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+}
+
+.segmented button.is-on {
+  background: #ede6ff;
+  color: #5c40b2;
+  font-weight: 600;
+}
+
+.planner-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  overflow: hidden;
+  border: 1px solid #eee9f6;
+  border-radius: 12px;
+}
+
+.planner-weekday {
+  padding: 8px;
+  border-bottom: 1px solid #eee9f6;
+  background: #faf9fd;
+  color: #77718a;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.planner-day {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  min-height: 96px;
+  padding: 6px;
+  border-right: 1px solid #f3f0f9;
+  border-bottom: 1px solid #f3f0f9;
+}
+
+.planner-day:nth-child(7n) {
+  border-right: 0;
+}
+
+.planner-day.is-outside {
+  background: #fcfbfe;
+  color: #b3adc2;
+}
+
+.planner-day-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.planner-date {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.planner-day.is-today .planner-date {
+  display: inline-grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border-radius: 50%;
+  background: #6b4fd8;
+  color: #fff;
+}
+
+.planner-add {
+  display: inline-grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: #8b70e2;
+  cursor: pointer;
+  opacity: 0;
+}
+
+.planner-day:hover .planner-add,
+.planner-add:focus-visible {
+  opacity: 1;
+}
+
+.planner-add:hover {
+  background: #ede6ff;
+}
+
+.planner-add .btn-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.planner-chip {
+  display: block;
+  overflow: hidden;
+  padding: 2px 6px;
+  border-left: 3px solid var(--chip-color, #8b70e2);
+  border-radius: 4px;
+  background: #f5f2fd;
+  color: #2d2840;
+  font-size: 12px;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status-scheduled { --chip-color: #8b70e2; }
+.status-processing, .status-paused { --chip-color: #e3a008; }
+.status-completed { --chip-color: #1f9d55; }
+.status-failed { --chip-color: #d64545; }
+.status-cancelled { --chip-color: #a8a3b5; }
+
+.planner-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.planner-list li {
+  display: grid;
+  grid-template-columns: 200px 1fr auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.planner-empty {
+  margin: 0;
+}

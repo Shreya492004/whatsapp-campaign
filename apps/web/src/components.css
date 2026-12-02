@@ -717,3 +717,11 @@ label.btn {
 .field {
   align-content: start;
 }
+
+/* A switch with a visible text label beside it. */
+.inline-switch {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+}

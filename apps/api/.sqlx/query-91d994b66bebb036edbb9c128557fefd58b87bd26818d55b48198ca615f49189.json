@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM keyword_actions WHERE organization_id = $1 AND id = $2 RETURNING keywords",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "keywords",
+        "type_info": "TextArray"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "91d994b66bebb036edbb9c128557fefd58b87bd26818d55b48198ca615f49189"
+}

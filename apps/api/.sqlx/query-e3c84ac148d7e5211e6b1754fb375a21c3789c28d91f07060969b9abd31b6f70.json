@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT phone_number_id FROM whatsapp_accounts\n                 WHERE organization_id = $1 AND waba_id = $2\n                   AND phone_e164 = '+' || ltrim($3, '+')",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "phone_number_id",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "e3c84ac148d7e5211e6b1754fb375a21c3789c28d91f07060969b9abd31b6f70"
+}

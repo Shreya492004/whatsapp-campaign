@@ -7,7 +7,7 @@ const ago = (ms: number) => new Date(Date.now() - ms).toISOString();
 
 export const seedMembers: Member[] = [
   {
-    id: "m1",
+    id: "00000000-0000-4000-8000-000000020001",
     name: "Taylor Morgan",
     email: "taylor@zenvora-demo.com",
     role: "owner",
@@ -16,7 +16,7 @@ export const seedMembers: Member[] = [
     lastLoginAt: ago(1 * HOUR),
   },
   {
-    id: "m2",
+    id: "00000000-0000-4000-8000-000000020002",
     name: "Priya Shah",
     email: "priya@zenvora-demo.com",
     role: "admin",
@@ -25,7 +25,7 @@ export const seedMembers: Member[] = [
     lastLoginAt: ago(5 * HOUR),
   },
   {
-    id: "m3",
+    id: "00000000-0000-4000-8000-000000020003",
     name: "Arjun Mehta",
     email: "arjun@zenvora-demo.com",
     role: "marketer",
@@ -34,7 +34,7 @@ export const seedMembers: Member[] = [
     lastLoginAt: ago(2 * DAY),
   },
   {
-    id: "m4",
+    id: "00000000-0000-4000-8000-000000020004",
     name: "Sofia Alvarez",
     email: "sofia@zenvora-demo.com",
     role: "agent",
@@ -43,7 +43,7 @@ export const seedMembers: Member[] = [
     lastLoginAt: ago(30 * 60_000),
   },
   {
-    id: "m5",
+    id: "00000000-0000-4000-8000-000000020005",
     name: "Daniel Kim",
     email: "daniel@zenvora-demo.com",
     role: "viewer",
@@ -68,9 +68,9 @@ export const seedInvitations: Invitation[] = [
 
 /** One demo identity per role, used by the sidebar role switcher. */
 export const demoActors: Record<Role, Actor> = {
-  owner: { id: "m1", name: "Taylor Morgan", role: "owner" },
-  admin: { id: "m2", name: "Priya Shah", role: "admin" },
-  marketer: { id: "m3", name: "Arjun Mehta", role: "marketer" },
-  agent: { id: "m4", name: "Sofia Alvarez", role: "agent" },
-  viewer: { id: "m5", name: "Daniel Kim", role: "viewer" },
+  owner: { id: "00000000-0000-4000-8000-000000020001", name: "Taylor Morgan", role: "owner" },
+  admin: { id: "00000000-0000-4000-8000-000000020002", name: "Priya Shah", role: "admin" },
+  marketer: { id: "00000000-0000-4000-8000-000000020003", name: "Arjun Mehta", role: "marketer" },
+  agent: { id: "00000000-0000-4000-8000-000000020004", name: "Sofia Alvarez", role: "agent" },
+  viewer: { id: "00000000-0000-4000-8000-000000020005", name: "Daniel Kim", role: "viewer" },
 };

@@ -1,0 +1,94 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT c.id, c.name, c.phone, c.email,\n                  COALESCE(array_agg(ct.tag_id ORDER BY ct.added_at, ct.tag_id)\n                           FILTER (WHERE ct.tag_id IS NOT NULL), '{}') AS \"tag_ids!\",\n                  c.fields, c.consent, c.consent_source, c.consent_at, c.opted_out_at,\n                  c.created_at, c.updated_at, c.last_message_at\n           FROM contacts c\n           LEFT JOIN contact_tags ct ON ct.organization_id = c.organization_id AND ct.contact_id = c.id\n           WHERE c.organization_id = $1\n           GROUP BY c.id\n           ORDER BY c.created_at DESC, c.id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "phone",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "email",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "tag_ids!",
+        "type_info": "UuidArray"
+      },
+      {
+        "ordinal": 5,
+        "name": "fields",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 6,
+        "name": "consent",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 7,
+        "name": "consent_source",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 8,
+        "name": "consent_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 9,
+        "name": "opted_out_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 10,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 11,
+        "name": "updated_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 12,
+        "name": "last_message_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      null,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "77479acb550c3cbd6c3cee9ecf9e85dc9f64ffd8608bb6b0c5eb501678af0c3c"
+}

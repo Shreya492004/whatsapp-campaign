@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE jobs SET status = 'done', finished_at = now(), updated_at = now(),\n                locked_at = NULL, locked_by = NULL, last_error = NULL\n         WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "3f984af45612d79db0a49d8b2127c42dc7a6990a71fc062c4ed91ce1e1b634a4"
+}

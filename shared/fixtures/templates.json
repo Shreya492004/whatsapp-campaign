@@ -1,0 +1,115 @@
+{
+  "$comment": "Golden cases for services/templateRules.ts (+ clean from templatesService.ts) and apps/api/src/rules/templates.rs. `base` is merged under each case's `input`.",
+  "base": {
+    "name": "order_update",
+    "language": "en",
+    "category": "utility",
+    "accountId": "acct-1",
+    "headerFormat": "none",
+    "header": "",
+    "headerMediaName": null,
+    "body": "Hi {{1}}, your order {{2}} has shipped and will arrive soon.",
+    "footer": "",
+    "buttons": [],
+    "variables": [
+      { "index": 1, "label": "Name", "source": "contact.name", "sample": "Asha" },
+      { "index": 2, "label": "Order", "source": "field.order", "sample": "#42" }
+    ],
+    "auth": null
+  },
+  "placeholders": [
+    { "text": "Hi {{1}} and {{2}} then {{1}}", "expected": [1, 2, 1] },
+    { "text": "{{{3}}} {{ 4 }} {{x}}", "expected": [3] },
+    { "text": "none", "expected": [] }
+  ],
+  "validate": [
+    { "name": "valid utility", "input": {}, "errors": [] },
+    { "name": "missing name and account", "input": { "name": "", "accountId": "" }, "errors": ["Give the template a name.", "Choose the WhatsApp account this template belongs to."] },
+    { "name": "bad name", "input": { "name": "Order Update" }, "errors": ["Template names may use only lowercase letters, numbers and underscores."] },
+    { "name": "text header problems", "input": { "headerFormat": "text", "header": "Hi {{1}} this header is far too long to be accepted by meta okay" }, "errors": ["Header text must be 60 characters or fewer.", "Variables aren't supported in the header in this version."] },
+    { "name": "empty text header", "input": { "headerFormat": "text", "header": "  " }, "errors": ["Add header text, or set the header to None."] },
+    { "name": "media header without sample", "input": { "headerFormat": "image", "headerMediaName": "" }, "errors": ["Add a sample image for the header. Meta uses it to review the template."] },
+    { "name": "empty body", "input": { "body": "   ", "variables": [] }, "errors": ["Body text is required."] },
+    { "name": "out of order", "input": { "body": "Hi {{1}}, use code {{3}} at checkout today please" }, "errors": ["Variables must be numbered in order: {{1}}, {{2}}, {{3}}…", "Add a sample for {{3}}. Meta requires samples to review variables."] },
+    { "name": "starts with variable", "input": { "body": "{{1}} your order {{2}} has shipped today and arrives soon" }, "errors": ["The body can't start or end with a variable."] },
+    { "name": "adjacent variables", "input": { "body": "Hello there {{1}} {{2}} thanks for shopping with us" }, "errors": ["Put some text between variables; two variables can't be side by side."] },
+    { "name": "too many variables", "input": { "body": "Hi {{1}} ok {{2}} bye" }, "errors": ["This body has too many variables for its length. Add more text or remove a variable."] },
+    { "name": "missing sample", "input": { "variables": [{ "index": 1, "label": "Name", "source": "contact.name", "sample": " " }] }, "errors": ["Add a sample for {{1}}. Meta requires samples to review variables.", "Add a sample for {{2}}. Meta requires samples to review variables."] },
+    { "name": "footer", "input": { "footer": "Reply STOP {{1}} to opt out of these messages from our online store" }, "errors": ["Footer text must be 60 characters or fewer.", "The footer can't contain variables."] },
+    { "name": "button rules", "input": { "buttons": [
+        { "type": "url", "text": "Site", "value": "http://example.com" },
+        { "type": "phone", "text": "Call us", "value": "+91 98765-43210" },
+        { "type": "copy_code", "text": "Code", "value": "SAVE 10" },
+        { "type": "quick_reply", "text": "site", "value": "" },
+        { "type": "quick_reply", "text": "This button label is much too long", "value": "" }
+      ] }, "errors": [
+        "Button 1 needs a valid https:// website link.",
+        "Button 3 needs an offer code of up to 15 letters or numbers.",
+        "\"Copy offer code\" buttons are only for Marketing templates.",
+        "Button 5 text must be 25 characters or fewer.",
+        "Each button needs different text."
+      ] },
+    { "name": "button limits", "input": { "category": "marketing", "buttons": [
+        { "type": "url", "text": "A", "value": "https://a.example.com" },
+        { "type": "url", "text": "B", "value": "https://b.example.com" },
+        { "type": "url", "text": "C", "value": "https://c.example.com" },
+        { "type": "phone", "text": "D", "value": "12345" },
+        { "type": "marketing_opt_out", "text": "", "value": "" }
+      ] }, "errors": [
+        "Only 2 \"Visit website\" buttons are allowed.",
+        "Button 4 needs a phone number with country code.",
+        "Button 5 needs text."
+      ] },
+    { "name": "auth without options", "input": { "category": "authentication", "auth": null }, "errors": ["Set up the passcode options."] },
+    { "name": "auth one tap", "input": { "category": "authentication", "auth": { "delivery": "one_tap", "addSecurityRecommendation": true, "expiryMinutes": 120, "packageName": "app", "signatureHash": "short" } }, "errors": [
+        "Code expiry must be between 1 and 90 minutes.",
+        "Enter your Android app's package name, like com.example.app.",
+        "Enter your app's 11-character signature hash."
+      ] },
+    { "name": "auth ok", "input": { "category": "authentication", "auth": { "delivery": "one_tap", "addSecurityRecommendation": false, "expiryMinutes": null, "packageName": "com.example.app", "signatureHash": "K8a/AINcGX7" } }, "errors": [] }
+  ],
+  "clean": [
+    {
+      "name": "drops unused variables, header leftovers and orders buttons",
+      "input": {
+        "headerFormat": "none", "header": "stale", "headerMediaName": "old.png",
+        "body": "Hi {{2}} and {{1}}, thanks for your order today!",
+        "variables": [
+          { "index": 3, "label": "Unused", "source": "field.x", "sample": "x" },
+          { "index": 2, "label": "B", "source": "field.b", "sample": "b" },
+          { "index": 1, "label": "A", "source": "contact.name", "sample": "a" }
+        ],
+        "buttons": [
+          { "type": "url", "text": "Site", "value": "https://example.com" },
+          { "type": "quick_reply", "text": "Yes", "value": "" }
+        ],
+        "auth": { "delivery": "copy_code", "addSecurityRecommendation": true, "expiryMinutes": 10, "packageName": "", "signatureHash": "" }
+      },
+      "expected": {
+        "header": "", "headerMediaName": null, "auth": null,
+        "variables": [
+          { "index": 1, "label": "A", "source": "contact.name", "sample": "a" },
+          { "index": 2, "label": "B", "source": "field.b", "sample": "b" }
+        ],
+        "buttons": [
+          { "type": "quick_reply", "text": "Yes", "value": "" },
+          { "type": "url", "text": "Site", "value": "https://example.com" }
+        ]
+      }
+    },
+    {
+      "name": "authentication text is fixed",
+      "input": {
+        "category": "authentication", "headerFormat": "text", "header": "x", "body": "anything", "footer": "y",
+        "auth": { "delivery": "one_tap", "addSecurityRecommendation": true, "expiryMinutes": 5, "packageName": "com.a.b", "signatureHash": "K8a/AINcGX7" }
+      },
+      "expected": {
+        "headerFormat": "none", "header": "", "headerMediaName": null,
+        "body": "{{1}} is your verification code. For your security, do not share this code.",
+        "footer": "This code expires in 5 minutes.",
+        "buttons": [{ "type": "otp", "text": "Autofill", "value": "" }],
+        "variables": [{ "index": 1, "label": "Verification code", "source": "otp.code", "sample": "482913" }]
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT count(*) AS \"total!\",\n                  count(*) FILTER (WHERE r.status IN ('queued', 'sending')) AS \"queued!\",\n                  count(*) FILTER (WHERE r.status IN ('sent', 'delivered', 'read')) AS \"sent!\",\n                  count(*) FILTER (WHERE r.status IN ('delivered', 'read')) AS \"delivered!\",\n                  count(*) FILTER (WHERE r.status = 'read') AS \"read!\",\n                  count(*) FILTER (WHERE r.status = 'failed') AS \"failed!\",\n                  count(*) FILTER (WHERE r.replied_at IS NOT NULL) AS \"replied!\"\n           FROM campaign_recipients r JOIN campaigns c ON c.organization_id = r.organization_id AND c.id = r.campaign_id\n           WHERE r.organization_id = $1 AND c.started_at >= $2",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "total!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "queued!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "sent!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 3,
+        "name": "delivered!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 4,
+        "name": "read!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 5,
+        "name": "failed!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 6,
+        "name": "replied!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Timestamptz"
+      ]
+    },
+    "nullable": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "a58078d1ccbd8ed413177a54e069bb8fd6e7dc5862ed32379fa276989e3aa4a0"
+}

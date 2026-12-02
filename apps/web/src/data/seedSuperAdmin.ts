@@ -16,7 +16,7 @@ export const seedOrganizations: Organization[] = [
 export const seedPaymentEvents: PaymentEvent[] = [
   { id: "pe1", orgId: "org3", orgName: "Northstar Academy", type: "payment.succeeded", amount: 8999, at: ago(2 * HOUR), verified: true },
   { id: "pe2", orgId: "org4", orgName: "Urban Kicks", type: "payment.failed", amount: 3999, at: ago(1 * DAY), verified: true },
-  { id: "pe3", orgId: "org1", orgName: "Demo Company", type: "subscription.renewed", amount: 3999, at: ago(18 * DAY), verified: true },
+  { id: "pe3", orgId: "00000000-0000-4000-8000-000000000001", orgName: "Demo Company", type: "subscription.renewed", amount: 3999, at: ago(18 * DAY), verified: true },
   { id: "pe4", orgId: "org2", orgName: "Bloom Florists", type: "payment.succeeded", amount: 1499, at: ago(9 * DAY), verified: true },
   { id: "pe5", orgId: "org8", orgName: "Lotus Realty", type: "refund.issued", amount: 8999, at: ago(40 * DAY), verified: true },
   { id: "pe6", orgId: "org4", orgName: "Urban Kicks", type: "payment.succeeded", amount: 3999, at: ago(3 * MINUTE), verified: false },

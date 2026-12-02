@@ -1,0 +1,2294 @@
+{
+  "exportedAt": "2026-11-30T06:59:01.198Z",
+  "contacts": [
+    {
+      "id": "c1",
+      "name": "Aarav Sharma",
+      "phone": "+919815938555",
+      "email": "aarav0@example.com",
+      "tagIds": [],
+      "fields": {
+        "city": "Kolkata",
+        "customer_type": "Returning",
+        "reference_number": "REF-1000"
+      },
+      "consent": "opted_in",
+      "consentSource": "Website form",
+      "consentAt": "2026-11-28T20:59:01.196Z",
+      "optedOutAt": null,
+      "createdAt": "2026-11-28T20:59:01.196Z",
+      "updatedAt": "2026-11-28T20:59:01.196Z",
+      "lastMessageAt": "2026-11-30T01:59:01.196Z"
+    },
+    {
+      "id": "c2",
+      "name": "Ananya Iyer",
+      "phone": "+919845723518",
+      "email": "ananya1@example.com",
+      "tagIds": [],
+      "fields": {
+        "city": "Kolkata",
+        "customer_type": "Wholesale"
+      },
+      "consent": "opted_in",
+      "consentSource": "WhatsApp click-to-chat",
+      "consentAt": "2026-11-26T10:11:01.196Z",
+      "optedOutAt": null,
+      "createdAt": "2026-11-26T10:11:01.196Z",
+      "updatedAt": "2026-11-26T10:11:01.196Z",
+      "lastMessageAt": "2026-11-29T20:59:01.196Z"
+    },
+    {
+      "id": "c3",
+      "name": "Rohan Gupta",
+      "phone": "+919881684050",
+      "email": "rohan2@example.com",
+      "tagIds": [],
+      "fields": {
+        "city": "Pune",
+        "customer_type": "New",
+        "reference_number": "REF-1014"
+      },
+      "consent": "opted_in",
+      "consentSource": "Facebook lead ad",
+      "consentAt": "2026-11-23T19:23:01.196Z",
+      "optedOutAt": null,
+      "createdAt": "2026-11-23T19:23:01.196Z",
+      "updatedAt": "2026-11-23T19:23:01.196Z",
+      "lastMessageAt": "2026-11-29T15:59:01.196Z"
+    },
+    {
+      "id": "c4",
+      "name": "Kavya Nair",
+      "phone": "+919841362927",
+      "email": "kavya3@example.com",
+      "tagIds": [],
+      "fields": {
+        "city": "Chennai",
+        "customer_type": "Returning"
+      },
+      "consent": "opted_in",
+      "consentSource": "Website form",
+      "consentAt": "2026-11-20T13:35:01.196Z",
+      "optedOutAt": null,
+      "createdAt": "2026-11-20T13:35:01.196Z",
+      "updatedAt": "2026-11-20T13:35:01.196Z",
+      "lastMessageAt": "2026-11-29T10:59:01.196Z"
+    },
+    {
+      "id": "c5",
+      "name": "Vikram Singh",
+      "phone": "+919859044721",
+      "email": "vikram4@example.com",
+      "tagIds": [],
+      "fields": {
+        "city": "Hyderabad",
+        "customer_type": "New",
+        "reference_number": "REF-1028"
+      },
+      "consent": "opted_out",
+      "consentSource": "WhatsApp click-to-chat",
+      "consentAt": "2026-11-17T21:47:01.196Z",
+      "optedOutAt": "2026-11-26T05:59:01.196Z",
+      "createdAt": "2026-11-17T21:47:01.196Z",
+      "updatedAt": "2026-11-17T21:47:01.196Z",
+      "lastMessageAt": "2026-11-29T05:59:01.196Z"
+    },
+    {
+      "id": "c6",
+      "name": "Isha Patel",
+      "phone": "+919898181897",
+      "email": null,
+      "tagIds": [],
+      "fields": {
+        "city": "Ahmedabad",
+        "customer_type": "Wholesale"
+      },
+      "consent": "opted_in",
+      "consentSource": "Walk-in",
+      "consentAt": "2026-11-15T12:59:01.196Z",
+      "optedOutAt": null,
+      "createdAt": "2026-11-15T12:59:01.196Z",
+      "updatedAt": "2026-11-15T12:59:01.196Z",
+      "lastMessageAt": "2026-11-29T00:59:01.196Z"
+    },
+    {
+      "id": "c7",
+      "name": "Arjun Reddy",
+      "phone": "+919884404154",
+      "email": "arjun6@example.com",
+      "tagIds": [],
+      "fields": {
+        "city": "Chennai",
+        "customer_type": "Returning",
+        "reference_number": "REF-1042"
+      },
+      "consent": "opted_in",
+      "consentSource": "Website form",
+      "consentAt": "2026-11-12T11:11:01.196Z",
+      "optedOutAt": null,
+      "createdAt": "2026-11-12T11:11:01.196Z",
+      "updatedAt": "2026-11-12T11:11:01.196Z",
+      "lastMessageAt": "2026-11-28T19:59:01.196Z"
+    },
+    {
+      "id": "c8",
+      "name": "Meera Joshi",
+      "phone": "+919845774311",
+      "email": "meera7@example.com",
+      "tagIds": [],
+      "fields": {
+        "city": "Delhi",
+        "customer_type": "New"
+      },
+      "consent": "unknown",
+      "consentSource": null,
+      "consentAt": null,
+      "optedOutAt": null,
+      "createdAt": "2026-11-09T21:23:01.196Z",
+      "updatedAt": "2026-11-09T21:23:01.196Z",
+      "lastMessageAt": "2026-11-28T14:59:01.196Z"
+    },
+    {
+      "id": "c9",
+      "name": "Karan Malhotra",
+      "phone": "+919818850009",
+      "email": "karan8@example.com",
+      "tagIds": [],
+      "fields": {
+        "city": "Mumbai",
+        "customer_type": "New",
+        "reference_number": "REF-1056"
+      },
+      "consent": "opted_in",
+      "consentSource": "Walk-in",
+      "consentAt": "2026-11-07T10:35:01.196Z",
+      "optedOutAt": null,
+      "createdAt": "2026-11-07T10:35:01.196Z",
+      "updatedAt": "2026-11-07T10:35:01.196Z",
+      "lastMessageAt": "2026-11-28T09:59:01.196Z"
+    },
+    {
+      "id": "c10",
+      "name": "Diya Kapoor",
+      "phone": "+919825788046",
+      "email": "diya9@example.com",
+      "tagIds": [],
+      "fields": {
+        "city": "Mumbai",
+        "customer_type": "Wholesale"
+      },
+      "consent": "opted_in",
+      "consentSource": "Facebook lead ad",
+      "consentAt": "2026-11-04T11:47:01.196Z",
+      "optedOutAt": null,
+      "createdAt": "2026-11-04T11:47:01.196Z",
+      "updatedAt": "2026-11-04T11:47:01.196Z",
+      "lastMessageAt": "2026-11-28T04:59:01.196Z"
+    },
+    {
+      "id": "c11",
+      "name": "Aditya Rao",
+      "phone": "+919888227451",
+      "email": "aditya10@example.com",
+      "tagIds": [],
+      "fields": {
+        "city": "Kolkata",
+        "customer_type": "New",
+        "reference_number": "REF-1070"
+      },
+      "consent": "opted_in",
+      "consentSource": "Walk-in",
+      "consentAt": "2026-11-02T05:59:01.196Z",
+      "optedOutAt": null,
+      "createdAt": "2026-11-02T05:59:01.196Z",
+      "updatedAt": "2026-11-02T05:59:01.196Z",
+      "lastMessageAt": null
+    },
+    {
+      "id": "c12",
+      "name": "Sneha Kulkarni",
+      "phone": "+919886417543",
+      "email": null,
+      "tagIds": [],
+      "fields": {
+        "city": "Ahmedabad",
+        "customer_type": "New"
+      },
+      "consent": "opted_in",
+      "consentSource": "CSV import",
+      "consentAt": "2026-10-30T01:11:01.196Z",
+      "optedOutAt": null,
+      "createdAt": "2026-10-30T01:11:01.196Z",
+      "updatedAt": "2026-10-30T01:11:01.196Z",
+      "lastMessageAt": null
+    },
+    {
+      "id": "c13",
+      "name": "Rahul Verma",
+      "phone": "+919852513409",
+      "email": "rahul12@example.com",
+      "tagIds": [],
+      "fields": {
+        "city": "Ahmedabad",
+        "customer_type": "Returning",
+        "reference_number": "REF-1084"
+      },
+      "consent": "opted_in",
+      "consentSource": "Facebook lead ad",
+      "consentAt": "2026-10-27T19:23:01.196Z",
+      "optedOutAt": null,
+      "createdAt": "2026-10-27T19:23:01.196Z",
+      "updatedAt": "2026-10-27T19:23:01.196Z",
+      "lastMessageAt": null
+    },
+    {
+      "id": "c14",
+      "name": "Pooja Desai",
+      "phone": "+919812806181",
+      "email": "pooja13@example.com",
+      "tagIds": [],
+      "fields": {
+        "city": "Pune",
+        "customer_type": "Wholesale"
+      },
+      "consent": "opted_in",
+      "consentSource": "CSV import",
+      "consentAt": "2026-10-24T10:35:01.196Z",
+      "optedOutAt": null,
+      "createdAt": "2026-10-24T10:35:01.196Z",
+      "updatedAt": "2026-10-24T10:35:01.196Z",
+      "lastMessageAt": null
+    },
+    {
+      "id": "c15",
+      "name": "Nikhil Menon",
+      "phone": "+919814033591",
+      "email": "nikhil14@example.com",
+      "tagIds": [],
+      "fields": {
+        "city": "Kolkata",
+        "customer_type": "New",
+        "reference_number": "REF-1098"
+      },
+      "consent": "opted_in",
+      "consentSource": "WhatsApp click-to-chat",
+      "consentAt": "2026-10-22T02:47:01.196Z",
+      "optedOutAt": null,
+      "createdAt": "2026-10-22T02:47:01.196Z",
+      "updatedAt": "2026-10-22T02:47:01.196Z",
+      "lastMessageAt": null
+    },
+    {
+      "id": "c16",
+      "name": "Riya Chatterjee",
+      "phone": "+919897259230",
+      "email": "riya15@example.com",
+      "tagIds": [],
+      "fields": {
+        "city": "Delhi",
+        "customer_type": "Returning"
+      },
+      "consent": "opted_out",
+      "consentSource": "WhatsApp click-to-chat",
+      "consentAt": "2026-10-18T23:59:01.196Z",
+      "optedOutAt": "2026-11-21T05:59:01.196Z",
+      "createdAt": "2026-10-18T23:59:01.196Z",
+      "updatedAt": "2026-10-18T23:59:01.196Z",
+      "lastMessageAt": null
+    },
+    {
+      "id": "c17",
+      "name": "Siddharth Bose",
+      "phone": "+919837316184",
+      "email": "siddharth16@example.com",
+      "tagIds": [],
+      "fields": {
+        "city": "Pune",
+        "customer_type": "New",
+        "reference_number": "REF-1112"
+      },
+      "consent": "opted_in",
+      "consentSource": "Website form",
+      "consentAt": "2026-10-16T11:11:01.196Z",
+      "optedOutAt": null,
+      "createdAt": "2026-10-16T11:11:01.196Z",
+      "updatedAt": "2026-10-16T11:11:01.196Z",
+      "lastMessageAt": null
+    },
+    {
+      "id": "c18",
+      "name": "Neha Agarwal",
+      "phone": "+919839403790",
+      "email": null,
+      "tagIds": [],
+      "fields": {
+        "city": "Mumbai",
+        "customer_type": "Wholesale"
+      },
+      "consent": "opted_in",
+      "consentSource": "CSV import",
+      "consentAt": "2026-10-13T15:23:01.196Z",
+      "optedOutAt": null,
+      "createdAt": "2026-10-13T15:23:01.196Z",
+      "updatedAt": "2026-10-13T15:23:01.196Z",
+      "lastMessageAt": null
+    },
+    {
+      "id": "c19",
+      "name": "Manish Pandey",
+      "phone": "+919880139346",
+      "email": "manish18@example.com",
+      "tagIds": [],
+      "fields": {
+        "city": "Pune",
+        "customer_type": "Returning",
+        "reference_number": "REF-1126"
+      },
+      "consent": "opted_in",
+      "consentSource": "Website form",
+      "consentAt": "2026-10-11T16:35:01.196Z",
+      "optedOutAt": null,
+      "createdAt": "2026-10-11T16:35:01.196Z",
+      "updatedAt": "2026-10-11T16:35:01.196Z",
+      "lastMessageAt": null
+    },
+    {
+      "id": "c20",
+      "name": "Tanvi Shah",
+      "phone": "+919832312388",
+      "email": "tanvi19@example.com",
+      "tagIds": [],
+      "fields": {
+        "city": "Kolkata",
+        "customer_type": "New"
+      },
+      "consent": "opted_in",
+      "consentSource": "WhatsApp click-to-chat",
+      "consentAt": "2026-10-08T14:47:01.197Z",
+      "optedOutAt": null,
+      "createdAt": "2026-10-08T14:47:01.197Z",
+      "updatedAt": "2026-10-08T14:47:01.197Z",
+      "lastMessageAt": null
+    },
+    {
+      "id": "c21",
+      "name": "Harsh Vardhan",
+      "phone": "+919862697245",
+      "email": "harsh20@example.com",
+      "tagIds": [],
+      "fields": {
+        "city": "Bengaluru",
+        "customer_type": "New",
+        "reference_number": "REF-1140"
+      },
+      "consent": "unknown",
+      "consentSource": null,
+      "consentAt": null,
+      "optedOutAt": null,
+      "createdAt": "2026-10-06T05:59:01.197Z",
+      "updatedAt": "2026-10-06T05:59:01.197Z",
+      "lastMessageAt": null
+    },
+    {
+      "id": "c22",
+      "name": "Priyanka Das",
+      "phone": "+919894610637",
+      "email": "priyanka21@example.com",
+      "tagIds": [],
+      "fields": {
+        "city": "Pune",
+        "customer_type": "Wholesale"
+      },
+      "consent": "opted_in",
+      "consentSource": "WhatsApp click-to-chat",
+      "consentAt": "2026-10-03T00:11:01.197Z",
+      "optedOutAt": null,
+      "createdAt": "2026-10-03T00:11:01.197Z",
+      "updatedAt": "2026-10-03T00:11:01.197Z",
+      "lastMessageAt": null
+    },
+    {
+      "id": "c23",
+      "name": "Varun Khanna",
+      "phone": "+919848433592",
+      "email": "varun22@example.com",
+      "tagIds": [],
+      "fields": {
+        "city": "Kolkata",
+        "customer_type": "New",
+        "reference_number": "REF-1154"
+      },
+      "consent": "opted_in",
+      "consentSource": "Walk-in",
+      "consentAt": "2026-09-30T15:23:01.197Z",
+      "optedOutAt": null,
+      "createdAt": "2026-09-30T15:23:01.197Z",
+      "updatedAt": "2026-09-30T15:23:01.197Z",
+      "lastMessageAt": null
+    },
+    {
+      "id": "c24",
+      "name": "Aisha Khan",
+      "phone": "+919814698461",
+      "email": null,
+      "tagIds": [],
+      "fields": {
+        "city": "Delhi",
+        "customer_type": "New"
+      },
+      "consent": "opted_in",
+      "consentSource": "Website form",
+      "consentAt": "2026-09-27T13:35:01.197Z",
+      "optedOutAt": null,
+      "createdAt": "2026-09-27T13:35:01.197Z",
+      "updatedAt": "2026-09-27T13:35:01.197Z",
+      "lastMessageAt": null
+    },
+    {
+      "id": "c25",
+      "name": "Yash Thakur",
+      "phone": "+919839163874",
+      "email": "yash24@example.com",
+      "tagIds": [],
+      "fields": {
+        "city": "Bengaluru",
+        "customer_type": "Returning",
+        "reference_number": "REF-1168"
+      },
+      "consent": "opted_in",
+      "consentSource": "Walk-in",
+      "consentAt": "2026-09-25T00:47:01.197Z",
+      "optedOutAt": null,
+      "createdAt": "2026-09-25T00:47:01.197Z",
+      "updatedAt": "2026-09-25T00:47:01.197Z",
+      "lastMessageAt": null
+    },
+    {
+      "id": "c26",
+      "name": "Shreya Ghosh",
+      "phone": "+919873204404",
+      "email": "shreya25@example.com",
+      "tagIds": [],
+      "fields": {
+        "city": "Bengaluru",
+        "customer_type": "Wholesale"
+      },
+      "consent": "opted_in",
+      "consentSource": "Facebook lead ad",
+      "consentAt": "2026-09-22T16:59:01.197Z",
+      "optedOutAt": null,
+      "createdAt": "2026-09-22T16:59:01.197Z",
+      "updatedAt": "2026-09-22T16:59:01.197Z",
+      "lastMessageAt": null
+    },
+    {
+      "id": "c27",
+      "name": "Kunal Bhatt",
+      "phone": "+919877800545",
+      "email": "kunal26@example.com",
+      "tagIds": [],
+      "fields": {
+        "city": "Pune",
+        "customer_type": "New",
+        "reference_number": "REF-1182"
+      },
+      "consent": "opted_out",
+      "consentSource": "Website form",
+      "consentAt": "2026-09-19T21:11:01.197Z",
+      "optedOutAt": "2026-11-25T05:59:01.197Z",
+      "createdAt": "2026-09-19T21:11:01.197Z",
+      "updatedAt": "2026-09-19T21:11:01.197Z",
+      "lastMessageAt": null
+    },
+    {
+      "id": "c28",
+      "name": "Nisha Pillai",
+      "phone": "+919817073746",
+      "email": "nisha27@example.com",
+      "tagIds": [],
+      "fields": {
+        "city": "Delhi",
+        "customer_type": "Returning"
+      },
+      "consent": "opted_in",
+      "consentSource": "Website form",
+      "consentAt": "2026-09-17T04:23:01.197Z",
+      "optedOutAt": null,
+      "createdAt": "2026-09-17T04:23:01.197Z",
+      "updatedAt": "2026-09-17T04:23:01.197Z",
+      "lastMessageAt": null
+    },
+    {
+      "id": "c29",
+      "name": "Gaurav Saxena",
+      "phone": "+919824043514",
+      "email": "gaurav28@example.com",
+      "tagIds": [],
+      "fields": {
+        "city": "Kolkata",
+        "customer_type": "New",
+        "reference_number": "REF-1196"
+      },
+      "consent": "opted_in",
+      "consentSource": "Facebook lead ad",
+      "consentAt": "2026-09-14T09:35:01.197Z",
+      "optedOutAt": null,
+      "createdAt": "2026-09-14T09:35:01.197Z",
+      "updatedAt": "2026-09-14T09:35:01.197Z",
+      "lastMessageAt": null
+    },
+    {
+      "id": "c30",
+      "name": "Lakshmi Rao",
+      "phone": "+919856355666",
+      "email": null,
+      "tagIds": [],
+      "fields": {
+        "city": "Mumbai",
+        "customer_type": "Wholesale"
+      },
+      "consent": "opted_in",
+      "consentSource": "Facebook lead ad",
+      "consentAt": "2026-09-11T11:47:01.197Z",
+      "optedOutAt": null,
+      "createdAt": "2026-09-11T11:47:01.197Z",
+      "updatedAt": "2026-09-11T11:47:01.197Z",
+      "lastMessageAt": null
+    },
+    {
+      "id": "c31",
+      "name": "Omkar Patil",
+      "phone": "+919885912889",
+      "email": "omkar30@example.com",
+      "tagIds": [],
+      "fields": {
+        "city": "Hyderabad",
+        "customer_type": "Returning",
+        "reference_number": "REF-1210"
+      },
+      "consent": "opted_in",
+      "consentSource": "Website form",
+      "consentAt": "2026-09-08T15:59:01.197Z",
+      "optedOutAt": null,
+      "createdAt": "2026-09-08T15:59:01.197Z",
+      "updatedAt": "2026-09-08T15:59:01.197Z",
+      "lastMessageAt": null
+    },
+    {
+      "id": "c32",
+      "name": "Fatima Sheikh",
+      "phone": "+919847407994",
+      "email": "fatima31@example.com",
+      "tagIds": [],
+      "fields": {
+        "city": "Kolkata",
+        "customer_type": "New"
+      },
+      "consent": "opted_in",
+      "consentSource": "Facebook lead ad",
+      "consentAt": "2026-09-06T07:11:01.197Z",
+      "optedOutAt": null,
+      "createdAt": "2026-09-06T07:11:01.197Z",
+      "updatedAt": "2026-09-06T07:11:01.197Z",
+      "lastMessageAt": null
+    },
+    {
+      "id": "c33",
+      "name": "Dev Arora",
+      "phone": "+919890700252",
+      "email": "dev32@example.com",
+      "tagIds": [],
+      "fields": {
+        "city": "Delhi",
+        "customer_type": "New",
+        "reference_number": "REF-1224"
+      },
+      "consent": "opted_in",
+      "consentSource": "CSV import",
+      "consentAt": "2026-09-03T18:23:01.197Z",
+      "optedOutAt": null,
+      "createdAt": "2026-09-03T18:23:01.197Z",
+      "updatedAt": "2026-09-03T18:23:01.197Z",
+      "lastMessageAt": null
+    },
+    {
+      "id": "c34",
+      "name": "Simran Kaur",
+      "phone": "+919850618848",
+      "email": "simran33@example.com",
+      "tagIds": [],
+      "fields": {
+        "city": "Pune",
+        "customer_type": "Wholesale"
+      },
+      "consent": "unknown",
+      "consentSource": null,
+      "consentAt": null,
+      "optedOutAt": null,
+      "createdAt": "2026-08-31T20:35:01.197Z",
+      "updatedAt": "2026-08-31T20:35:01.197Z",
+      "lastMessageAt": null
+    },
+    {
+      "id": "c35",
+      "name": "Akash Mishra",
+      "phone": "+919840667885",
+      "email": "akash34@example.com",
+      "tagIds": [],
+      "fields": {
+        "city": "Hyderabad",
+        "customer_type": "New",
+        "reference_number": "REF-1238"
+      },
+      "consent": "opted_in",
+      "consentSource": "CSV import",
+      "consentAt": "2026-08-29T08:47:01.197Z",
+      "optedOutAt": null,
+      "createdAt": "2026-08-29T08:47:01.197Z",
+      "updatedAt": "2026-08-29T08:47:01.197Z",
+      "lastMessageAt": null
+    },
+    {
+      "id": "c36",
+      "name": "Pallavi Jain",
+      "phone": "+919821487864",
+      "email": null,
+      "tagIds": [],
+      "fields": {
+        "city": "Chennai",
+        "customer_type": "New"
+      },
+      "consent": "opted_in",
+      "consentSource": "Walk-in",
+      "consentAt": "2026-08-26T12:59:01.197Z",
+      "optedOutAt": null,
+      "createdAt": "2026-08-26T12:59:01.197Z",
+      "updatedAt": "2026-08-26T12:59:01.197Z",
+      "lastMessageAt": null
+    },
+    {
+      "id": "c37",
+      "name": "Ritesh Yadav",
+      "phone": "+919813697468",
+      "email": "ritesh36@example.com",
+      "tagIds": [],
+      "fields": {
+        "city": "Chennai",
+        "customer_type": "Returning",
+        "reference_number": "REF-1252"
+      },
+      "consent": "opted_in",
+      "consentSource": "Website form",
+      "consentAt": "2026-08-23T21:11:01.197Z",
+      "optedOutAt": null,
+      "createdAt": "2026-08-23T21:11:01.197Z",
+      "updatedAt": "2026-08-23T21:11:01.197Z",
+      "lastMessageAt": null
+    },
+    {
+      "id": "c38",
+      "name": "Anjali Mehta",
+      "phone": "+919813606660",
+      "email": "anjali37@example.com",
+      "tagIds": [],
+      "fields": {
+        "city": "Kolkata",
+        "customer_type": "Wholesale"
+      },
+      "consent": "opted_out",
+      "consentSource": "Walk-in",
+      "consentAt": "2026-08-21T08:23:01.197Z",
+      "optedOutAt": "2026-11-29T05:59:01.197Z",
+      "createdAt": "2026-08-21T08:23:01.197Z",
+      "updatedAt": "2026-08-21T08:23:01.197Z",
+      "lastMessageAt": null
+    },
+    {
+      "id": "c39",
+      "name": "Sameer Qureshi",
+      "phone": "+919817472401",
+      "email": "sameer38@example.com",
+      "tagIds": [],
+      "fields": {
+        "city": "Mumbai",
+        "customer_type": "New",
+        "reference_number": "REF-1266"
+      },
+      "consent": "opted_in",
+      "consentSource": "Website form",
+      "consentAt": "2026-08-18T11:35:01.197Z",
+      "optedOutAt": null,
+      "createdAt": "2026-08-18T11:35:01.197Z",
+      "updatedAt": "2026-08-18T11:35:01.197Z",
+      "lastMessageAt": null
+    },
+    {
+      "id": "c40",
+      "name": "Divya Krishnan",
+      "phone": "+919861314048",
+      "email": "divya39@example.com",
+      "tagIds": [],
+      "fields": {
+        "city": "Ahmedabad",
+        "customer_type": "Returning"
+      },
+      "consent": "opted_in",
+      "consentSource": "Facebook lead ad",
+      "consentAt": "2026-08-15T21:47:01.197Z",
+      "optedOutAt": null,
+      "createdAt": "2026-08-15T21:47:01.197Z",
+      "updatedAt": "2026-08-15T21:47:01.197Z",
+      "lastMessageAt": null
+    },
+    {
+      "id": "c41",
+      "name": "Tarun Bajaj",
+      "phone": "+919854540700",
+      "email": "tarun40@example.com",
+      "tagIds": [],
+      "fields": {
+        "city": "Pune",
+        "customer_type": "New",
+        "reference_number": "REF-1280"
+      },
+      "consent": "opted_in",
+      "consentSource": "Facebook lead ad",
+      "consentAt": "2026-08-12T23:59:01.197Z",
+      "optedOutAt": null,
+      "createdAt": "2026-08-12T23:59:01.197Z",
+      "updatedAt": "2026-08-12T23:59:01.197Z",
+      "lastMessageAt": null
+    },
+    {
+      "id": "c42",
+      "name": "Zoya Mirza",
+      "phone": "+919813600788",
+      "email": null,
+      "tagIds": [],
+      "fields": {
+        "city": "Pune",
+        "customer_type": "Wholesale"
+      },
+      "consent": "opted_in",
+      "consentSource": "CSV import",
+      "consentAt": "2026-08-10T11:11:01.197Z",
+      "optedOutAt": null,
+      "createdAt": "2026-08-10T11:11:01.197Z",
+      "updatedAt": "2026-08-10T11:11:01.197Z",
+      "lastMessageAt": null
+    }
+  ],
+  "tags": [],
+  "customFields": [
+    {
+      "id": "f1",
+      "key": "city",
+      "label": "City",
+      "type": "text"
+    },
+    {
+      "id": "f2",
+      "key": "customer_type",
+      "label": "Customer type",
+      "type": "text"
+    },
+    {
+      "id": "f3",
+      "key": "reference_number",
+      "label": "Reference number",
+      "type": "text"
+    }
+  ],
+  "segments": [
+    {
+      "id": "s1",
+      "name": "Returning customers",
+      "description": "Returning customers who have opted in.",
+      "groups": [
+        [
+          {
+            "attribute": "field.customer_type",
+            "operator": "equals",
+            "value": "Returning"
+          },
+          {
+            "attribute": "consent",
+            "operator": "equals",
+            "value": "opted_in"
+          }
+        ]
+      ],
+      "createdAt": "2026-10-01T06:59:01.197Z"
+    },
+    {
+      "id": "s2",
+      "name": "Wholesale buyers",
+      "description": "Contacts whose customer type is Wholesale.",
+      "groups": [
+        [
+          {
+            "attribute": "field.customer_type",
+            "operator": "equals",
+            "value": "Wholesale"
+          }
+        ]
+      ],
+      "createdAt": "2026-11-10T06:59:01.197Z"
+    }
+  ],
+  "templates": [
+    {
+      "headerFormat": "text",
+      "headerMediaName": null,
+      "auth": null,
+      "id": "tp1",
+      "name": "order_update",
+      "language": "en",
+      "category": "utility",
+      "accountId": "00000000-0000-4000-8000-000000050001",
+      "header": "Update on your request",
+      "body": "Hi {{1}},\nYour request {{2}} is confirmed. We'll keep you updated here on WhatsApp.",
+      "footer": "Demo Company",
+      "buttons": [
+        {
+          "type": "quick_reply",
+          "text": "Talk to us",
+          "value": ""
+        }
+      ],
+      "variables": [
+        {
+          "index": 1,
+          "label": "Customer Name",
+          "source": "contact.name",
+          "sample": "Alex"
+        },
+        {
+          "index": 2,
+          "label": "Reference number",
+          "source": "field.reference_number",
+          "sample": "REF-1042"
+        }
+      ],
+      "status": "approved",
+      "rejectionReason": null,
+      "submittedAt": "2026-09-11T06:59:01.197Z",
+      "updatedAt": "2026-09-11T06:59:01.197Z"
+    },
+    {
+      "headerFormat": "text",
+      "headerMediaName": null,
+      "auth": null,
+      "id": "tp2",
+      "name": "seasonal_offer",
+      "language": "en",
+      "category": "marketing",
+      "accountId": "00000000-0000-4000-8000-000000050001",
+      "header": "This week's offer",
+      "body": "Hi {{1}}, our seasonal offer is live for customers in {{2}}. Reply YES and our team will share the details.",
+      "footer": "Reply STOP to opt out",
+      "buttons": [
+        {
+          "type": "quick_reply",
+          "text": "Yes, tell me more",
+          "value": ""
+        },
+        {
+          "type": "marketing_opt_out",
+          "text": "Stop promotions",
+          "value": ""
+        }
+      ],
+      "variables": [
+        {
+          "index": 1,
+          "label": "Customer Name",
+          "source": "contact.name",
+          "sample": "Alex"
+        },
+        {
+          "index": 2,
+          "label": "City",
+          "source": "field.city",
+          "sample": "Pune"
+        }
+      ],
+      "status": "approved",
+      "rejectionReason": null,
+      "submittedAt": "2026-10-21T06:59:01.197Z",
+      "updatedAt": "2026-10-21T06:59:01.197Z"
+    },
+    {
+      "headerFormat": "none",
+      "headerMediaName": null,
+      "auth": null,
+      "id": "tp3",
+      "name": "payment_reminder",
+      "language": "en",
+      "category": "utility",
+      "accountId": "00000000-0000-4000-8000-000000050001",
+      "header": "",
+      "body": "Hi {{1}}, this is a reminder that payment for {{2}} is due this week. Reply here if you have any questions.",
+      "footer": "",
+      "buttons": [],
+      "variables": [
+        {
+          "index": 1,
+          "label": "Customer Name",
+          "source": "contact.name",
+          "sample": "Alex"
+        },
+        {
+          "index": 2,
+          "label": "Reference number",
+          "source": "field.reference_number",
+          "sample": "REF-1042"
+        }
+      ],
+      "status": "pending",
+      "rejectionReason": null,
+      "submittedAt": "2026-11-30T01:59:01.197Z",
+      "updatedAt": "2026-11-30T01:59:01.197Z"
+    },
+    {
+      "headerFormat": "none",
+      "headerMediaName": null,
+      "auth": null,
+      "id": "tp4",
+      "name": "flash_sale",
+      "language": "en",
+      "category": "utility",
+      "accountId": "00000000-0000-4000-8000-000000050001",
+      "header": "",
+      "body": "{{1}}! Flash sale today only. Shop now.",
+      "footer": "",
+      "buttons": [
+        {
+          "type": "url",
+          "text": "Shop now",
+          "value": "https://example.com/sale"
+        }
+      ],
+      "variables": [
+        {
+          "index": 1,
+          "label": "Customer Name",
+          "source": "contact.name",
+          "sample": "Alex"
+        }
+      ],
+      "status": "rejected",
+      "rejectionReason": "Promotional content submitted as Utility. Resubmit under the Marketing category.",
+      "submittedAt": "2026-11-18T06:59:01.197Z",
+      "updatedAt": "2026-11-18T06:59:01.197Z"
+    },
+    {
+      "headerFormat": "none",
+      "headerMediaName": null,
+      "auth": null,
+      "id": "tp5",
+      "name": "feedback_request",
+      "language": "en",
+      "category": "utility",
+      "accountId": "00000000-0000-4000-8000-000000050001",
+      "header": "",
+      "body": "Hi {{1}}, thank you for choosing us! How was your experience? Reply with a rating from 1 to 5.",
+      "footer": "",
+      "buttons": [],
+      "variables": [
+        {
+          "index": 1,
+          "label": "Customer Name",
+          "source": "contact.name",
+          "sample": "Alex"
+        }
+      ],
+      "status": "draft",
+      "rejectionReason": null,
+      "submittedAt": null,
+      "updatedAt": "2026-11-28T06:59:01.197Z"
+    },
+    {
+      "headerFormat": "none",
+      "headerMediaName": null,
+      "auth": null,
+      "id": "tp6",
+      "name": "appointment_reminder",
+      "language": "hi",
+      "category": "utility",
+      "accountId": "00000000-0000-4000-8000-000000050002",
+      "header": "",
+      "body": "नमस्ते {{1}}, आपकी अपॉइंटमेंट कल है। समय बदलना हो तो इसी नंबर पर जवाब दें।",
+      "footer": "",
+      "buttons": [],
+      "variables": [
+        {
+          "index": 1,
+          "label": "Customer Name",
+          "source": "contact.name",
+          "sample": "Alex"
+        }
+      ],
+      "status": "paused",
+      "rejectionReason": "Paused by Meta after low quality feedback from recipients.",
+      "submittedAt": "2026-09-21T06:59:01.197Z",
+      "updatedAt": "2026-11-21T06:59:01.197Z"
+    },
+    {
+      "headerFormat": "image",
+      "headerMediaName": "new-arrivals-banner.jpg",
+      "auth": null,
+      "id": "tp7",
+      "name": "new_arrivals",
+      "language": "en",
+      "category": "marketing",
+      "accountId": "00000000-0000-4000-8000-000000050001",
+      "header": "",
+      "body": "Hi {{1}}, fresh new arrivals have just landed in store and online. Be among the first to see them.",
+      "footer": "",
+      "buttons": [
+        {
+          "type": "url",
+          "text": "See what's new",
+          "value": "https://www.example.com/new"
+        },
+        {
+          "type": "marketing_opt_out",
+          "text": "Stop promotions",
+          "value": ""
+        }
+      ],
+      "variables": [
+        {
+          "index": 1,
+          "label": "Customer Name",
+          "source": "contact.name",
+          "sample": "Alex"
+        }
+      ],
+      "status": "approved",
+      "rejectionReason": null,
+      "submittedAt": "2026-11-10T06:59:01.197Z",
+      "updatedAt": "2026-11-10T06:59:01.197Z"
+    },
+    {
+      "headerFormat": "none",
+      "headerMediaName": null,
+      "auth": {
+        "delivery": "copy_code",
+        "addSecurityRecommendation": true,
+        "expiryMinutes": 10,
+        "packageName": "",
+        "signatureHash": ""
+      },
+      "id": "tp8",
+      "name": "login_code",
+      "language": "en",
+      "category": "authentication",
+      "accountId": "00000000-0000-4000-8000-000000050001",
+      "header": "",
+      "body": "{{1}} is your verification code. For your security, do not share this code.",
+      "footer": "This code expires in 10 minutes.",
+      "buttons": [
+        {
+          "type": "otp",
+          "text": "Copy code",
+          "value": ""
+        }
+      ],
+      "variables": [
+        {
+          "index": 1,
+          "label": "Verification code",
+          "source": "otp.code",
+          "sample": "482913"
+        }
+      ],
+      "status": "approved",
+      "rejectionReason": null,
+      "submittedAt": "2026-10-01T06:59:01.198Z",
+      "updatedAt": "2026-10-01T06:59:01.198Z"
+    }
+  ],
+  "campaigns": [
+    {
+      "id": "cp1",
+      "name": "Seasonal offer",
+      "accountId": "00000000-0000-4000-8000-000000050001",
+      "templateId": "tp2",
+      "audience": {
+        "type": "all",
+        "tagIds": [],
+        "segmentId": null
+      },
+      "variableMap": {
+        "1": "contact.name",
+        "2": "field.city"
+      },
+      "scheduledAt": null,
+      "timezone": "Asia/Kolkata",
+      "status": "completed",
+      "createdBy": "Arjun Mehta",
+      "createdAt": "2026-09-15T06:59:01.196Z",
+      "startedAt": "2026-09-16T06:59:01.196Z",
+      "completedAt": "2026-09-16T07:59:01.196Z",
+      "stats": {
+        "total": 0,
+        "queued": 0,
+        "sent": 0,
+        "delivered": 0,
+        "read": 0,
+        "failed": 0,
+        "replied": 0,
+        "excluded": 0
+      }
+    },
+    {
+      "id": "cp2",
+      "name": "Wholesale order confirmations",
+      "accountId": "00000000-0000-4000-8000-000000050001",
+      "templateId": "tp1",
+      "audience": {
+        "type": "segment",
+        "tagIds": [],
+        "segmentId": "s2"
+      },
+      "variableMap": {
+        "1": "contact.name",
+        "2": "field.reference_number"
+      },
+      "scheduledAt": null,
+      "timezone": "Asia/Kolkata",
+      "status": "completed",
+      "createdBy": "Priya Shah",
+      "createdAt": "2026-10-15T06:59:01.196Z",
+      "startedAt": "2026-10-16T06:59:01.196Z",
+      "completedAt": "2026-10-16T07:59:01.196Z",
+      "stats": {
+        "total": 0,
+        "queued": 0,
+        "sent": 0,
+        "delivered": 0,
+        "read": 0,
+        "failed": 0,
+        "replied": 0,
+        "excluded": 0
+      }
+    },
+    {
+      "id": "cp3",
+      "name": "Early access for returning customers",
+      "accountId": "00000000-0000-4000-8000-000000050001",
+      "templateId": "tp2",
+      "audience": {
+        "type": "segment",
+        "tagIds": [],
+        "segmentId": "s1"
+      },
+      "variableMap": {
+        "1": "contact.name",
+        "2": "field.city"
+      },
+      "scheduledAt": null,
+      "timezone": "Asia/Kolkata",
+      "status": "completed",
+      "createdBy": "Arjun Mehta",
+      "createdAt": "2026-11-17T06:59:01.196Z",
+      "startedAt": "2026-11-18T06:59:01.196Z",
+      "completedAt": "2026-11-18T07:59:01.196Z",
+      "stats": {
+        "total": 0,
+        "queued": 0,
+        "sent": 0,
+        "delivered": 0,
+        "read": 0,
+        "failed": 0,
+        "replied": 0,
+        "excluded": 0
+      }
+    },
+    {
+      "id": "cp4",
+      "name": "Newsletter: new arrivals",
+      "accountId": "00000000-0000-4000-8000-000000050001",
+      "templateId": "tp2",
+      "audience": {
+        "type": "all",
+        "tagIds": [],
+        "segmentId": null
+      },
+      "variableMap": {
+        "1": "contact.name",
+        "2": "field.city"
+      },
+      "scheduledAt": null,
+      "timezone": "Asia/Kolkata",
+      "status": "completed",
+      "createdBy": "Arjun Mehta",
+      "createdAt": "2026-11-25T06:59:01.196Z",
+      "startedAt": "2026-11-26T06:59:01.196Z",
+      "completedAt": "2026-11-26T07:59:01.196Z",
+      "stats": {
+        "total": 0,
+        "queued": 0,
+        "sent": 0,
+        "delivered": 0,
+        "read": 0,
+        "failed": 0,
+        "replied": 0,
+        "excluded": 0
+      }
+    },
+    {
+      "id": "cp5",
+      "name": "Weekend offer reminder",
+      "accountId": "00000000-0000-4000-8000-000000050001",
+      "templateId": "tp2",
+      "audience": {
+        "type": "all",
+        "tagIds": [],
+        "segmentId": null
+      },
+      "variableMap": {
+        "1": "contact.name",
+        "2": "field.city"
+      },
+      "scheduledAt": "2026-12-02T06:59:01.196Z",
+      "timezone": "Asia/Kolkata",
+      "status": "scheduled",
+      "createdBy": "Arjun Mehta",
+      "createdAt": "2026-11-29T06:59:01.196Z",
+      "startedAt": null,
+      "completedAt": null,
+      "stats": {
+        "total": 0,
+        "queued": 0,
+        "sent": 0,
+        "delivered": 0,
+        "read": 0,
+        "failed": 0,
+        "replied": 0,
+        "excluded": 0
+      }
+    },
+    {
+      "id": "cp6",
+      "name": "Event invitation",
+      "accountId": "00000000-0000-4000-8000-000000050001",
+      "templateId": "tp2",
+      "audience": {
+        "type": "all",
+        "tagIds": [],
+        "segmentId": null
+      },
+      "variableMap": {
+        "1": "contact.name",
+        "2": "field.city"
+      },
+      "scheduledAt": null,
+      "timezone": "Asia/Kolkata",
+      "status": "draft",
+      "createdBy": "Arjun Mehta",
+      "createdAt": "2026-11-30T03:59:01.196Z",
+      "startedAt": null,
+      "completedAt": null,
+      "stats": {
+        "total": 0,
+        "queued": 0,
+        "sent": 0,
+        "delivered": 0,
+        "read": 0,
+        "failed": 0,
+        "replied": 0,
+        "excluded": 0
+      }
+    },
+    {
+      "id": "cp7",
+      "name": "Summer sale",
+      "accountId": "00000000-0000-4000-8000-000000050001",
+      "templateId": "tp2",
+      "audience": {
+        "type": "all",
+        "tagIds": [],
+        "segmentId": null
+      },
+      "variableMap": {
+        "1": "contact.name",
+        "2": "field.city"
+      },
+      "scheduledAt": "2026-11-10T06:59:01.196Z",
+      "timezone": "Asia/Kolkata",
+      "status": "cancelled",
+      "createdBy": "Priya Shah",
+      "createdAt": "2026-11-05T06:59:01.196Z",
+      "startedAt": null,
+      "completedAt": null,
+      "stats": {
+        "total": 0,
+        "queued": 0,
+        "sent": 0,
+        "delivered": 0,
+        "read": 0,
+        "failed": 0,
+        "replied": 0,
+        "excluded": 0
+      }
+    }
+  ],
+  "conversations": [
+    {
+      "id": "cv1",
+      "contactId": "c1",
+      "accountId": "00000000-0000-4000-8000-000000050001",
+      "status": "open",
+      "assigneeId": "00000000-0000-4000-8000-000000020004",
+      "labels": [
+        "Order"
+      ],
+      "unread": 2,
+      "firstResponseMs": 240000,
+      "resolvedAt": null,
+      "lastMessageAt": "2026-11-30T06:39:01.197Z",
+      "lastMessagePreview": "Also, do you deliver on Sundays?",
+      "lastCustomerMessageAt": "2026-11-30T06:39:01.197Z"
+    },
+    {
+      "id": "cv2",
+      "contactId": "c2",
+      "accountId": "00000000-0000-4000-8000-000000050001",
+      "status": "open",
+      "assigneeId": null,
+      "labels": [
+        "Lead"
+      ],
+      "unread": 1,
+      "firstResponseMs": null,
+      "resolvedAt": null,
+      "lastMessageAt": "2026-11-30T05:57:01.197Z",
+      "lastMessagePreview": "Hello, I saw your seasonal offer. What's the price for the large pack?",
+      "lastCustomerMessageAt": "2026-11-30T05:57:01.197Z"
+    },
+    {
+      "id": "cv3",
+      "contactId": "c3",
+      "accountId": "00000000-0000-4000-8000-000000050001",
+      "status": "pending",
+      "assigneeId": "00000000-0000-4000-8000-000000020004",
+      "labels": [
+        "Payment"
+      ],
+      "unread": 0,
+      "firstResponseMs": 660000,
+      "resolvedAt": null,
+      "lastMessageAt": "2026-11-30T01:40:01.197Z",
+      "lastMessagePreview": "Thanks Rohan, I've asked our accounts team to check. I'll update you shortly.",
+      "lastCustomerMessageAt": "2026-11-30T01:29:01.197Z"
+    },
+    {
+      "id": "cv4",
+      "contactId": "c4",
+      "accountId": "00000000-0000-4000-8000-000000050001",
+      "status": "open",
+      "assigneeId": "00000000-0000-4000-8000-000000020002",
+      "labels": [
+        "Complaint"
+      ],
+      "unread": 0,
+      "firstResponseMs": 360000,
+      "resolvedAt": null,
+      "lastMessageAt": "2026-11-30T03:59:01.197Z",
+      "lastMessagePreview": "Sending them now.",
+      "lastCustomerMessageAt": "2026-11-30T03:59:01.197Z"
+    },
+    {
+      "id": "cv5",
+      "contactId": "c5",
+      "accountId": "00000000-0000-4000-8000-000000050001",
+      "status": "resolved",
+      "assigneeId": "00000000-0000-4000-8000-000000020004",
+      "labels": [
+        "Appointment"
+      ],
+      "unread": 0,
+      "firstResponseMs": 180000,
+      "resolvedAt": "2026-11-29T06:59:01.197Z",
+      "ratings": [
+        {
+          "id": "rt1",
+          "askedAt": "2026-11-29T06:59:01.197Z",
+          "agentId": "00000000-0000-4000-8000-000000020004",
+          "score": 5,
+          "ratedAt": "2026-11-29T07:59:01.197Z"
+        }
+      ],
+      "lastMessageAt": "2026-11-28T07:09:01.197Z",
+      "lastMessagePreview": "Perfect, thanks!",
+      "lastCustomerMessageAt": "2026-11-28T07:09:01.197Z"
+    },
+    {
+      "id": "cv6",
+      "contactId": "c6",
+      "accountId": "00000000-0000-4000-8000-000000050001",
+      "status": "open",
+      "assigneeId": "00000000-0000-4000-8000-000000020004",
+      "labels": [
+        "Lead"
+      ],
+      "unread": 0,
+      "firstResponseMs": 900000,
+      "resolvedAt": null,
+      "lastMessageAt": "2026-11-29T01:14:01.197Z",
+      "lastMessagePreview": "Yes, it's in stock. Shall I send photos?",
+      "lastCustomerMessageAt": "2026-11-29T00:59:01.197Z"
+    },
+    {
+      "id": "cv7",
+      "contactId": "c7",
+      "accountId": "00000000-0000-4000-8000-000000050002",
+      "status": "resolved",
+      "assigneeId": "00000000-0000-4000-8000-000000020002",
+      "labels": [],
+      "unread": 0,
+      "firstResponseMs": 1320000,
+      "resolvedAt": "2026-11-27T06:59:01.197Z",
+      "ratings": [
+        {
+          "id": "rt2",
+          "askedAt": "2026-11-27T06:59:01.197Z",
+          "agentId": "00000000-0000-4000-8000-000000020002",
+          "score": 4,
+          "ratedAt": "2026-11-27T07:59:01.197Z"
+        }
+      ],
+      "lastMessageAt": "2026-11-26T07:21:01.197Z",
+      "lastMessagePreview": "Yes, this is our support line. How can we help?",
+      "lastCustomerMessageAt": "2026-11-26T06:59:01.197Z"
+    },
+    {
+      "id": "cv8",
+      "contactId": "c8",
+      "accountId": "00000000-0000-4000-8000-000000050001",
+      "status": "pending",
+      "assigneeId": null,
+      "labels": [
+        "Lead"
+      ],
+      "unread": 1,
+      "firstResponseMs": null,
+      "resolvedAt": null,
+      "lastMessageAt": "2026-11-29T04:59:01.197Z",
+      "lastMessagePreview": "Please call me about a bulk order for 200 units.",
+      "lastCustomerMessageAt": "2026-11-29T04:59:01.197Z"
+    }
+  ],
+  "messages": [
+    {
+      "id": "cv1-m0",
+      "conversationId": "cv1",
+      "direction": "in",
+      "text": "Hi, I placed order REF-1000 yesterday. Can I change the delivery address?",
+      "at": "2026-11-30T05:24:01.197Z",
+      "status": null,
+      "author": null,
+      "templateName": null
+    },
+    {
+      "id": "cv1-m1",
+      "conversationId": "cv1",
+      "direction": "out",
+      "text": "Hi Aarav! Yes, we can update it before dispatch. Please share the new address.",
+      "at": "2026-11-30T05:28:01.197Z",
+      "status": "read",
+      "author": "Sofia Alvarez",
+      "templateName": null
+    },
+    {
+      "id": "cv1-m2",
+      "conversationId": "cv1",
+      "direction": "in",
+      "text": "It's 12 Park Street, Pune 411001.",
+      "at": "2026-11-30T06:34:01.197Z",
+      "status": null,
+      "author": null,
+      "templateName": null
+    },
+    {
+      "id": "cv1-m3",
+      "conversationId": "cv1",
+      "direction": "in",
+      "text": "Also, do you deliver on Sundays?",
+      "at": "2026-11-30T06:39:01.197Z",
+      "status": null,
+      "author": null,
+      "templateName": null
+    },
+    {
+      "id": "cv2-m0",
+      "conversationId": "cv2",
+      "direction": "in",
+      "text": "Hello, I saw your seasonal offer. What's the price for the large pack?",
+      "at": "2026-11-30T05:57:01.197Z",
+      "status": null,
+      "author": null,
+      "templateName": null
+    },
+    {
+      "id": "cv3-m0",
+      "conversationId": "cv3",
+      "direction": "in",
+      "text": "I paid yesterday but haven't received a receipt.",
+      "at": "2026-11-30T01:29:01.197Z",
+      "status": null,
+      "author": null,
+      "templateName": null
+    },
+    {
+      "id": "cv3-m1",
+      "conversationId": "cv3",
+      "direction": "out",
+      "text": "Thanks Rohan, I've asked our accounts team to check. I'll update you shortly.",
+      "at": "2026-11-30T01:40:01.197Z",
+      "status": "read",
+      "author": "Sofia Alvarez",
+      "templateName": null
+    },
+    {
+      "id": "cv4-m0",
+      "conversationId": "cv4",
+      "direction": "in",
+      "text": "The product I received was damaged. Very disappointed.",
+      "at": "2026-11-30T03:39:01.197Z",
+      "status": null,
+      "author": null,
+      "templateName": null
+    },
+    {
+      "id": "cv4-m1",
+      "conversationId": "cv4",
+      "direction": "out",
+      "text": "I'm really sorry to hear that, Kavya. Could you share a few photos so we can arrange a replacement?",
+      "at": "2026-11-30T03:45:01.197Z",
+      "status": "read",
+      "author": "Priya Shah",
+      "templateName": null
+    },
+    {
+      "id": "cv4-m2",
+      "conversationId": "cv4",
+      "direction": "in",
+      "text": "Sending them now.",
+      "at": "2026-11-30T03:59:01.197Z",
+      "status": null,
+      "author": null,
+      "templateName": null
+    },
+    {
+      "id": "cv5-m0",
+      "conversationId": "cv5",
+      "direction": "in",
+      "text": "Can you confirm my appointment time for Friday?",
+      "at": "2026-11-28T06:59:01.197Z",
+      "status": null,
+      "author": null,
+      "templateName": null
+    },
+    {
+      "id": "cv5-m1",
+      "conversationId": "cv5",
+      "direction": "out",
+      "text": "Your appointment is at 11 AM on Friday. Reply here if you need to change it.",
+      "at": "2026-11-28T07:02:01.197Z",
+      "status": "read",
+      "author": "Sofia Alvarez",
+      "templateName": null
+    },
+    {
+      "id": "cv5-m2",
+      "conversationId": "cv5",
+      "direction": "in",
+      "text": "Perfect, thanks!",
+      "at": "2026-11-28T07:09:01.197Z",
+      "status": null,
+      "author": null,
+      "templateName": null
+    },
+    {
+      "id": "cv6-m0",
+      "conversationId": "cv6",
+      "direction": "in",
+      "text": "Do you have this product in blue?",
+      "at": "2026-11-29T00:59:01.197Z",
+      "status": null,
+      "author": null,
+      "templateName": null
+    },
+    {
+      "id": "cv6-m1",
+      "conversationId": "cv6",
+      "direction": "out",
+      "text": "Yes, it's in stock. Shall I send photos?",
+      "at": "2026-11-29T01:14:01.197Z",
+      "status": "read",
+      "author": "Sofia Alvarez",
+      "templateName": null
+    },
+    {
+      "id": "cv7-m0",
+      "conversationId": "cv7",
+      "direction": "in",
+      "text": "Is the support number working?",
+      "at": "2026-11-26T06:59:01.197Z",
+      "status": null,
+      "author": null,
+      "templateName": null
+    },
+    {
+      "id": "cv7-m1",
+      "conversationId": "cv7",
+      "direction": "out",
+      "text": "Yes, this is our support line. How can we help?",
+      "at": "2026-11-26T07:21:01.197Z",
+      "status": "read",
+      "author": "Priya Shah",
+      "templateName": null
+    },
+    {
+      "id": "cv8-m0",
+      "conversationId": "cv8",
+      "direction": "in",
+      "text": "Please call me about a bulk order for 200 units.",
+      "at": "2026-11-29T04:59:01.197Z",
+      "status": null,
+      "author": null,
+      "templateName": null
+    }
+  ],
+  "notes": [
+    {
+      "id": "n1",
+      "conversationId": "cv1",
+      "authorId": "00000000-0000-4000-8000-000000020004",
+      "author": "Sofia Alvarez",
+      "text": "Sunday delivery is available only in Pune city limits. Confirm his pincode.",
+      "at": "2026-11-30T06:41:01.197Z"
+    },
+    {
+      "id": "n2",
+      "conversationId": "cv4",
+      "authorId": "00000000-0000-4000-8000-000000020002",
+      "author": "Priya Shah",
+      "text": "Escalated to the quality team. Offer a replacement or refund if photos confirm the damage.",
+      "at": "2026-11-30T04:59:01.197Z"
+    },
+    {
+      "id": "n3",
+      "conversationId": "cv3",
+      "authorId": "00000000-0000-4000-8000-000000020004",
+      "author": "Sofia Alvarez",
+      "text": "Accounts confirmed payment received. Receipt will be emailed today.",
+      "at": "2026-11-30T02:59:01.197Z"
+    }
+  ],
+  "savedReplies": [
+    {
+      "id": "sr1",
+      "shortcut": "hello",
+      "title": "Greeting",
+      "text": "Hi {first_name}! Thanks for reaching out to Demo Company. How can I help you today?",
+      "createdBy": "Priya Shah",
+      "updatedAt": "2026-11-10T06:59:01.197Z"
+    },
+    {
+      "id": "sr2",
+      "shortcut": "price",
+      "title": "Pricing request",
+      "text": "Prices depend on quantity and options. Could you tell me which product and how many you need? I'll send a quote right away.",
+      "createdBy": "Priya Shah",
+      "updatedAt": "2026-11-18T06:59:01.197Z"
+    },
+    {
+      "id": "sr3",
+      "shortcut": "delivery",
+      "title": "Delivery times",
+      "text": "We deliver Monday to Saturday, usually within 2–4 working days. Sunday delivery is available inside Pune city limits.",
+      "createdBy": "Sofia Alvarez",
+      "updatedAt": "2026-11-24T06:59:01.197Z"
+    },
+    {
+      "id": "sr4",
+      "shortcut": "thanks",
+      "title": "Closing the chat",
+      "text": "Glad I could help, {first_name}! Reply here anytime if you need anything else.",
+      "createdBy": "Sofia Alvarez",
+      "updatedAt": "2026-11-27T06:59:01.197Z"
+    }
+  ],
+  "keywordActions": [
+    {
+      "id": "ka1",
+      "keywords": [
+        "price",
+        "pricing",
+        "cost"
+      ],
+      "match": "contains",
+      "reply": "",
+      "savedReplyId": "sr2",
+      "enabled": true,
+      "triggered": 41,
+      "updatedAt": "2026-11-18T06:59:01.197Z"
+    },
+    {
+      "id": "ka2",
+      "keywords": [
+        "delivery",
+        "shipping"
+      ],
+      "match": "fuzzy",
+      "reply": "",
+      "savedReplyId": "sr3",
+      "enabled": true,
+      "triggered": 18,
+      "updatedAt": "2026-11-24T06:59:01.197Z"
+    },
+    {
+      "id": "ka3",
+      "keywords": [
+        "stop",
+        "unsubscribe"
+      ],
+      "match": "exact",
+      "reply": "You've been unsubscribed from our messages.",
+      "savedReplyId": null,
+      "optOut": true,
+      "enabled": true,
+      "triggered": 3,
+      "updatedAt": "2026-10-31T06:59:01.197Z"
+    }
+  ],
+  "defaultAction": {
+    "enabled": false,
+    "message": "Thanks for your message! All our agents are busy right now. We'll get back to you as soon as possible.",
+    "waitMinutes": 10,
+    "oncePerDay": true
+  },
+  "workflows": [
+    {
+      "id": "wf1",
+      "name": "Welcome new customers",
+      "type": "welcome",
+      "enabled": true,
+      "config": {
+        "message": "Hi! Thanks for contacting Demo Company. Our team will reply shortly."
+      },
+      "createdAt": "2026-08-02T06:59:01.197Z",
+      "updatedAt": "2026-10-31T06:59:01.197Z",
+      "runs": 214,
+      "lastRunAt": "2026-11-30T05:57:01.197Z"
+    },
+    {
+      "id": "wf2",
+      "name": "Pricing keyword reply",
+      "type": "keyword",
+      "enabled": true,
+      "config": {
+        "keywords": "price, pricing, cost",
+        "reply": "Prices depend on quantity and options. Tell us what you need and we'll send a quote."
+      },
+      "createdAt": "2026-09-01T06:59:01.197Z",
+      "updatedAt": "2026-09-01T06:59:01.197Z",
+      "runs": 87,
+      "lastRunAt": "2026-11-30T01:59:01.197Z"
+    },
+    {
+      "id": "wf3",
+      "name": "After-hours reply",
+      "type": "business_hours",
+      "enabled": true,
+      "config": {
+        "days": "Mon–Sat",
+        "start": "09:30",
+        "end": "19:00",
+        "awayMessage": "We're closed right now. We'll reply when we open at 9:30 AM."
+      },
+      "createdAt": "2026-09-01T06:59:01.197Z",
+      "updatedAt": "2026-11-20T06:59:01.197Z",
+      "runs": 133,
+      "lastRunAt": "2026-11-29T16:59:01.197Z"
+    },
+    {
+      "id": "wf4",
+      "name": "Round-robin assignment",
+      "type": "assign",
+      "enabled": false,
+      "config": {
+        "strategy": "round_robin",
+        "agentId": ""
+      },
+      "createdAt": "2026-11-15T06:59:01.197Z",
+      "updatedAt": "2026-11-15T06:59:01.197Z",
+      "runs": 0,
+      "lastRunAt": null
+    }
+  ],
+  "workflowRuns": [
+    {
+      "id": "r1",
+      "workflowId": "wf1",
+      "workflowName": "Welcome new customers",
+      "at": "2026-11-30T05:57:01.197Z",
+      "contactName": "Ananya Iyer",
+      "result": "success",
+      "detail": "Welcome message sent."
+    },
+    {
+      "id": "r2",
+      "workflowId": "wf2",
+      "workflowName": "Pricing keyword reply",
+      "at": "2026-11-30T01:59:01.197Z",
+      "contactName": "Ananya Iyer",
+      "result": "success",
+      "detail": "Matched keyword \"price\"."
+    },
+    {
+      "id": "r3",
+      "workflowId": "wf1",
+      "workflowName": "Welcome new customers",
+      "at": "2026-11-29T22:59:01.197Z",
+      "contactName": "Vikram Singh",
+      "result": "skipped",
+      "detail": "Contact has opted out of messages."
+    },
+    {
+      "id": "r4",
+      "workflowId": "wf3",
+      "workflowName": "After-hours reply",
+      "at": "2026-11-29T16:59:01.197Z",
+      "contactName": "Pooja Desai",
+      "result": "success",
+      "detail": "Away message sent outside business hours."
+    },
+    {
+      "id": "r5",
+      "workflowId": "wf2",
+      "workflowName": "Pricing keyword reply",
+      "at": "2026-11-29T00:59:01.197Z",
+      "contactName": "Rahul Verma",
+      "result": "skipped",
+      "detail": "Already replied to this contact in the last 24 hours (loop prevention)."
+    },
+    {
+      "id": "r6",
+      "workflowId": "wf1",
+      "workflowName": "Welcome new customers",
+      "at": "2026-11-28T06:59:01.197Z",
+      "contactName": "Isha Patel",
+      "result": "failed",
+      "detail": "Meta rejected the message: number not on WhatsApp."
+    }
+  ],
+  "chatbots": [
+    {
+      "id": "bot1",
+      "name": "Customer support menu",
+      "description": "Greets customers, answers delivery questions and hands complex cases to the support team.",
+      "enabled": true,
+      "trigger": {
+        "kind": "keyword",
+        "keywords": [
+          "hi",
+          "hello",
+          "menu"
+        ]
+      },
+      "blocks": [
+        {
+          "id": "b-start",
+          "type": "start",
+          "x": 40,
+          "y": 160,
+          "data": {}
+        },
+        {
+          "id": "b-menu",
+          "type": "buttons",
+          "x": 330,
+          "y": 120,
+          "data": {
+            "text": "Hi {first_name}! 👋 Welcome to Demo Company. What can we help you with?",
+            "options": [
+              {
+                "id": "o-order",
+                "label": "Track my order"
+              },
+              {
+                "id": "o-delivery",
+                "label": "Delivery info"
+              },
+              {
+                "id": "o-agent",
+                "label": "Talk to a person"
+              }
+            ]
+          }
+        },
+        {
+          "id": "b-ref",
+          "type": "question",
+          "x": 660,
+          "y": 0,
+          "data": {
+            "text": "Sure! Please send your order reference number (it starts with REF-).",
+            "saveTo": "reference_number",
+            "validation": "text",
+            "retryText": ""
+          }
+        },
+        {
+          "id": "b-ref-ok",
+          "type": "message",
+          "x": 980,
+          "y": 0,
+          "data": {
+            "text": "Thanks! Order {reference_number} is being prepared and will ship within 2 working days."
+          }
+        },
+        {
+          "id": "b-city",
+          "type": "question",
+          "x": 660,
+          "y": 220,
+          "data": {
+            "text": "Which city should we deliver to?",
+            "saveTo": "city",
+            "validation": "text",
+            "retryText": ""
+          }
+        },
+        {
+          "id": "b-pune",
+          "type": "condition",
+          "x": 980,
+          "y": 220,
+          "data": {
+            "subject": "field",
+            "tagId": "",
+            "fieldKey": "city",
+            "operator": "equals",
+            "value": "Pune"
+          }
+        },
+        {
+          "id": "b-sunday",
+          "type": "message",
+          "x": 1300,
+          "y": 160,
+          "data": {
+            "text": "Great news, we deliver in Pune every day, including Sundays."
+          }
+        },
+        {
+          "id": "b-weekday",
+          "type": "message",
+          "x": 1300,
+          "y": 330,
+          "data": {
+            "text": "We deliver to {city} Monday to Saturday, usually within 2–4 working days."
+          }
+        },
+        {
+          "id": "b-handoff",
+          "type": "assign",
+          "x": 660,
+          "y": 440,
+          "data": {
+            "target": "team",
+            "memberId": "",
+            "teamId": "team-support",
+            "note": "Customer asked for a person from the bot menu."
+          }
+        },
+        {
+          "id": "b-end",
+          "type": "end",
+          "x": 1620,
+          "y": 220,
+          "data": {
+            "text": "Anything else? Just type menu to see the options again."
+          }
+        }
+      ],
+      "connections": [
+        {
+          "id": "c1",
+          "from": "b-start",
+          "port": "next",
+          "to": "b-menu"
+        },
+        {
+          "id": "c2",
+          "from": "b-menu",
+          "port": "o-order",
+          "to": "b-ref"
+        },
+        {
+          "id": "c3",
+          "from": "b-menu",
+          "port": "o-delivery",
+          "to": "b-city"
+        },
+        {
+          "id": "c4",
+          "from": "b-menu",
+          "port": "o-agent",
+          "to": "b-handoff"
+        },
+        {
+          "id": "c5",
+          "from": "b-ref",
+          "port": "next",
+          "to": "b-ref-ok"
+        },
+        {
+          "id": "c6",
+          "from": "b-city",
+          "port": "next",
+          "to": "b-pune"
+        },
+        {
+          "id": "c7",
+          "from": "b-pune",
+          "port": "yes",
+          "to": "b-sunday"
+        },
+        {
+          "id": "c8",
+          "from": "b-pune",
+          "port": "no",
+          "to": "b-weekday"
+        },
+        {
+          "id": "c9",
+          "from": "b-sunday",
+          "port": "next",
+          "to": "b-end"
+        },
+        {
+          "id": "c10",
+          "from": "b-weekday",
+          "port": "next",
+          "to": "b-end"
+        },
+        {
+          "id": "c11",
+          "from": "b-ref-ok",
+          "port": "next",
+          "to": "b-end"
+        }
+      ],
+      "createdAt": "2026-10-21T06:59:01.195Z",
+      "updatedAt": "2026-11-27T06:59:01.196Z",
+      "updatedBy": "Priya Shah",
+      "runs": 312,
+      "completed": 241
+    }
+  ],
+  "sequences": [
+    {
+      "id": "sq1",
+      "name": "Returning customer win-back",
+      "enabled": true,
+      "entry": {
+        "kind": "segment",
+        "segmentId": "s1"
+      },
+      "steps": [
+        {
+          "id": "st1",
+          "delay": 0,
+          "unit": "minutes",
+          "templateId": "tp7"
+        },
+        {
+          "id": "st2",
+          "delay": 2,
+          "unit": "days",
+          "templateId": "tp2"
+        },
+        {
+          "id": "st3",
+          "delay": 5,
+          "unit": "days",
+          "templateId": "tp1"
+        }
+      ],
+      "exitOnReply": true,
+      "createdAt": "2026-11-10T06:59:01.196Z",
+      "updatedAt": "2026-11-24T06:59:01.196Z"
+    }
+  ],
+  "teams": [
+    {
+      "id": "team-support",
+      "name": "Support",
+      "memberIds": [
+        "00000000-0000-4000-8000-000000020004",
+        "00000000-0000-4000-8000-000000020002"
+      ]
+    },
+    {
+      "id": "team-sales",
+      "name": "Sales",
+      "memberIds": [
+        "00000000-0000-4000-8000-000000020002"
+      ]
+    }
+  ],
+  "routingRules": [
+    {
+      "id": "rr1",
+      "name": "Pricing and bulk orders to Sales",
+      "enabled": true,
+      "condition": {
+        "kind": "keyword",
+        "keywords": [
+          "price",
+          "quote",
+          "bulk",
+          "wholesale"
+        ]
+      },
+      "target": {
+        "kind": "team",
+        "teamId": "team-sales",
+        "strategy": "round_robin"
+      },
+      "matched": 58
+    },
+    {
+      "id": "rr2",
+      "name": "Returning customers to Support",
+      "enabled": true,
+      "condition": {
+        "kind": "field",
+        "key": "customer_type",
+        "value": "Returning"
+      },
+      "target": {
+        "kind": "team",
+        "teamId": "team-support",
+        "strategy": "least_busy"
+      },
+      "matched": 131
+    }
+  ],
+  "routingSettings": {
+    "maxOpenPerAgent": 8,
+    "fallbackTeamId": "team-support",
+    "lastAssigned": {}
+  },
+  "notifications": [
+    {
+      "id": "nt1",
+      "kind": "campaign",
+      "title": "Campaign completed",
+      "body": "\"Newsletter: new arrivals\" finished sending.",
+      "at": "2026-11-26T07:59:01.197Z",
+      "link": "/app/campaigns/cp4",
+      "readBy": []
+    },
+    {
+      "id": "nt2",
+      "kind": "failed_messages",
+      "title": "Some messages failed",
+      "body": "A few messages in \"Early access for returning customers\" couldn't be delivered.",
+      "at": "2026-11-18T06:59:01.197Z",
+      "link": "/app/campaigns/cp3",
+      "readBy": [
+        "00000000-0000-4000-8000-000000020001"
+      ]
+    },
+    {
+      "id": "nt3",
+      "kind": "system",
+      "title": "WhatsApp number needs attention",
+      "body": "Demo Support lost its connection to Meta. Reconnect it to keep sending.",
+      "at": "2026-11-27T06:59:01.197Z",
+      "link": "/app/whatsapp",
+      "readBy": []
+    },
+    {
+      "id": "nt4",
+      "kind": "billing",
+      "title": "Payment failed, then recovered",
+      "body": "Your August payment failed and was retried successfully.",
+      "at": "2026-09-13T06:59:01.197Z",
+      "link": "/app/billing",
+      "readBy": [
+        "00000000-0000-4000-8000-000000020001",
+        "00000000-0000-4000-8000-000000020002"
+      ]
+    },
+    {
+      "id": "nt5",
+      "kind": "invitation",
+      "title": "Invitation expired",
+      "body": "The invitation to meera@zenvora-demo.com expired before it was accepted.",
+      "at": "2026-11-27T06:59:01.197Z",
+      "link": "/app/team",
+      "readBy": []
+    }
+  ],
+  "invoices": [
+    {
+      "id": "inv1",
+      "number": "ZEN-2026-1046",
+      "date": "2026-11-12T06:59:01.197Z",
+      "description": "Growth plan · monthly",
+      "amount": 3999,
+      "status": "paid"
+    },
+    {
+      "id": "inv2",
+      "number": "ZEN-2026-1045",
+      "date": "2026-10-13T06:59:01.197Z",
+      "description": "Growth plan · monthly",
+      "amount": 3999,
+      "status": "paid"
+    },
+    {
+      "id": "inv3",
+      "number": "ZEN-2026-1044",
+      "date": "2026-09-13T06:59:01.197Z",
+      "description": "Growth plan · monthly",
+      "amount": 3999,
+      "status": "failed"
+    },
+    {
+      "id": "inv4",
+      "number": "ZEN-2026-1043",
+      "date": "2026-08-14T06:59:01.197Z",
+      "description": "Growth plan · monthly",
+      "amount": 3999,
+      "status": "paid"
+    },
+    {
+      "id": "inv5",
+      "number": "ZEN-2026-1042",
+      "date": "2026-07-15T06:59:01.197Z",
+      "description": "Growth plan · monthly",
+      "amount": 3999,
+      "status": "paid"
+    },
+    {
+      "id": "inv6",
+      "number": "ZEN-2026-1041",
+      "date": "2026-06-15T06:59:01.197Z",
+      "description": "Growth plan · monthly",
+      "amount": 3999,
+      "status": "paid"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT c.contact_id, c.account_id, c.blocked, c.last_customer_message_at, k.phone\n         FROM conversations c JOIN contacts k ON k.organization_id = c.organization_id AND k.id = c.contact_id\n         WHERE c.organization_id = $1 AND c.id = $2",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "contact_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "account_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "blocked",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 3,
+        "name": "last_customer_message_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 4,
+        "name": "phone",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      false,
+      true,
+      false
+    ]
+  },
+  "hash": "47376c053f37c8783492576e6b8bcaddb38779fa64b57597ede6a802c2975d73"
+}

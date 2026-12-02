@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE message_templates\n         SET status = 'pending', submitted_at = now(), updated_at = now(), rejection_reason = NULL,\n             provider_template_id = NULL\n         WHERE organization_id = $1 AND id = $2\n         RETURNING submitted_at AS \"submitted_at!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "submitted_at!",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "ef5cde33d6f85d4bbc94280498a9397ad31c5ce8e54cdaada6640e4cff8c5398"
+}

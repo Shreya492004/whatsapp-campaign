@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE campaign_recipients SET status = $3, error = $4, updated_at = $5,\n                delivered_at = CASE WHEN $3 IN ('delivered', 'read') THEN COALESCE(delivered_at, $5) ELSE delivered_at END,\n                read_at = CASE WHEN $3 = 'read' THEN $5 ELSE read_at END,\n                failed_at = CASE WHEN $3 = 'failed' THEN $5 ELSE failed_at END\n         WHERE organization_id = $1 AND id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Text",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "50364c591905bf094387ef2ba9233c60dcaebf6a7ff62519bbf915243f8181c2"
+}

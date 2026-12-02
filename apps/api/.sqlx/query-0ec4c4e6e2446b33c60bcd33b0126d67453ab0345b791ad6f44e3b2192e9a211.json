@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE contacts SET name = $3, phone = $4, email = $5, fields = $6, consent = $7,\n                consent_source = $8, consent_at = $9, opted_out_at = $10, updated_at = now()\n         WHERE organization_id = $1 AND id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Text",
+        "Text",
+        "Jsonb",
+        "Text",
+        "Text",
+        "Timestamptz",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "0ec4c4e6e2446b33c60bcd33b0126d67453ab0345b791ad6f44e3b2192e9a211"
+}

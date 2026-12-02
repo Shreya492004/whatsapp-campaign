@@ -5,10 +5,11 @@ import { useToast } from "../components/common/Toast";
 export function useAction() {
   const toast = useToast();
   return useCallback(
-    async (action: () => Promise<unknown>, success?: string): Promise<boolean> => {
+    async (action: () => Promise<unknown>, success?: string | (() => string)): Promise<boolean> => {
       try {
         await action();
-        if (success) toast(success);
+        // A function lets the message depend on what the action returned.
+        if (success) toast(typeof success === "function" ? success() : success);
         return true;
       } catch (err) {
         toast(err instanceof Error ? err.message : "Something went wrong.", "error");

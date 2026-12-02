@@ -1,0 +1,54 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT c.id, k.name, c.last_message_preview, c.last_message_at, c.status, c.unread\n                 FROM conversations c JOIN contacts k ON k.organization_id = c.organization_id AND k.id = c.contact_id\n                 WHERE c.organization_id = $1 AND c.status <> 'resolved'\n                   AND ($2 OR c.assignee_member_id = $3 OR c.assignee_member_id IS NULL)\n                 ORDER BY c.last_message_at DESC LIMIT 5",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "last_message_preview",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "last_message_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 4,
+        "name": "status",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "unread",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Bool",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "5696c859c7cfca5b9c0111bda8e36827065b53ee09d0b523ef95ae8ab66187e3"
+}

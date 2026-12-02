@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE contact_imports SET status = 'done', created_count = $3, skipped_count = $4, finished_at = now()\n         WHERE organization_id = $1 AND id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Int4",
+        "Int4"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "32ec0085124e39d0b1fc1dd48d67461fcac8ad3e34520d93342b30381954ce9b"
+}

@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE campaign_recipients\n         SET status = 'failed', failed_at = now(), updated_at = now(),\n             error = 'Delivery status unknown after an interruption; not resent to avoid a duplicate.'\n         WHERE organization_id = $1 AND campaign_id = $2 AND status = 'sending'\n           AND sending_at < now() - make_interval(secs => $3)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Float8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "fa5dee37d4ae97940933f5cc134e7cc1319817ee88fbd805c47b4eaeed2defc9"
+}

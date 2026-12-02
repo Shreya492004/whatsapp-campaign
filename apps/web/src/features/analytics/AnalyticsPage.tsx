@@ -10,9 +10,8 @@ import { StatCard } from "../../components/common/StatCard";
 import { useToast } from "../../components/common/Toast";
 import { hasPermission } from "../../config/permissions";
 import { useResource } from "../../hooks/useResource";
-import { analyticsService, type AnalyticsFilters, type AnalyticsReport, type CampaignRow } from "../../services/analyticsService";
+import { analyticsOptions, analyticsService, type AnalyticsFilters, type AnalyticsReport, type CampaignRow } from "../../services/analyticsService";
 import { currentPlan } from "../../services/serviceUtils";
-import { db } from "../../services/store";
 import type { Actor } from "../../types/team";
 import { downloadFile, toCsv } from "../../utils/csv";
 import { formatDuration } from "../../utils/time";
@@ -66,17 +65,15 @@ export function AnalyticsPage({ actor }: { actor: Actor }) {
         </div>
         <select className="field-select" aria-label="WhatsApp account" value={filters.accountId} onChange={(e) => setFilters({ ...filters, accountId: e.target.value })}>
           <option value="all">All accounts</option>
-          {db.accounts.map((a) => (
+          {analyticsOptions().accounts.map((a) => (
             <option key={a.id} value={a.id}>
-              {a.displayName}
+              {a.name}
             </option>
           ))}
         </select>
         <select className="field-select" aria-label="Campaign" value={filters.campaignId} onChange={(e) => setFilters({ ...filters, campaignId: e.target.value })}>
           <option value="all">All campaigns</option>
-          {db.campaigns
-            .filter((c) => c.startedAt)
-            .map((c) => (
+          {analyticsOptions().campaigns.map((c) => (
               <option key={c.id} value={c.id}>
                 {c.name}
               </option>
@@ -142,6 +139,8 @@ export function AnalyticsPage({ actor }: { actor: Actor }) {
                           <th scope="col">Open</th>
                           <th scope="col">Resolved</th>
                           <th scope="col">Avg. first response</th>
+                          <th scope="col">Within target</th>
+                          <th scope="col">Rating</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -151,6 +150,8 @@ export function AnalyticsPage({ actor }: { actor: Actor }) {
                             <td>{a.open}</td>
                             <td>{a.resolved}</td>
                             <td>{a.avgFirstResponseMs !== null ? formatDuration(a.avgFirstResponseMs) : "—"}</td>
+                            <td>{a.withinTargetPercent !== null ? `${a.withinTargetPercent}%` : "—"}</td>
+                            <td>{a.avgRating !== null ? `${a.avgRating} / 5 (${a.ratingCount})` : "—"}</td>
                           </tr>
                         ))}
                       </tbody>

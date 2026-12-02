@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE invitations SET status = $3, accepted_member_id = COALESCE($4, accepted_member_id)\n         WHERE organization_id = $1 AND id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "1c656a67a3c3e959a0ee1c7f2b5cc8cca2c442745f0abe63c46e476a125db96b"
+}

@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO notification_reads (organization_id, notification_id, member_id)\n         SELECT $1, n.id, $2 FROM notifications n WHERE n.organization_id = $1 AND n.id = ANY($3)\n         ON CONFLICT DO NOTHING",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "UuidArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "c3a692bcd2a8f6f6973bd74935dee4bb1bfc9d48030a4fa05ae1f3e258985588"
+}

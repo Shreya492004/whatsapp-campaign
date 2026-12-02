@@ -5,7 +5,7 @@ import { TextAreaField, TextField } from "../../components/common/Fields";
 import { Icon } from "../../components/icons/Icon";
 import { PRICES_ARE_DRAFT } from "../../config/plans";
 import { delay } from "../../services/serviceUtils";
-import { platform } from "../../services/store";
+import { publicPlans } from "../../services/workspace";
 import type { BillingCycle } from "../../types/billing";
 import { isValidEmail } from "../../utils/format";
 import { CycleToggle, PlanComparison, PlanPrice } from "../billing/components/PlanComparison";
@@ -76,7 +76,7 @@ export function UseCasesPage() {
 
 export function PricingPage() {
   const [cycle, setCycle] = useState<BillingCycle>("monthly");
-  const plans = platform.plans.filter((p) => !p.archived).sort((a, b) => a.displayOrder - b.displayOrder);
+  const plans = publicPlans();
   return (
     <>
       <PageIntro kicker="Pricing" title="One platform, every plan" lead="All plans use the same workspace. Higher plans raise limits and unlock scheduling, advanced analytics and API access." />

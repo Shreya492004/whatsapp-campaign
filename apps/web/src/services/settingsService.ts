@@ -1,98 +1,90 @@
 import type { BusinessProfile, NotificationPrefs, PersonalProfile, Preferences, UserSession } from "../types/settings";
 import type { Actor, AuditEntry } from "../types/team";
-import { isValidEmail } from "../utils/format";
-import { GB } from "./billingService";
-import { currentPlan, delay, listAudit, recordAudit, requirePermission } from "./serviceUtils";
-import { db, defaultPreferences, notificationPrefsFor } from "./store";
+import { api } from "./apiClient";
+import { loadWorkspace } from "./workspace";
 
-/** Stand-in for /api/v1/settings, /storage (logo/photo uploads) and /audit-logs. */
+/**
+ * /api/v1/settings, /uploads (logo and photo), /sessions, /auth/change-password
+ * and /audit-logs. Images are uploaded first and checked by the server (type
+ * from the content, 1 MB, plan storage); the profile then points at the file.
+ */
 
 export const MAX_IMAGE_BYTES = 1024 * 1024;
 export const IMAGE_TYPES = ["image/png", "image/jpeg", "image/webp"];
 
-function checkImage(dataUrl: string | null, previous: string | null) {
-  if (!dataUrl || dataUrl === previous) return;
-  const bytes = Math.round((dataUrl.length * 3) / 4);
-  if (bytes > MAX_IMAGE_BYTES) throw new Error("Images must be 1 MB or smaller.");
-  const limit = currentPlan().limits.storageGb;
-  if (limit !== null && (db.storageUsedBytes + bytes) / GB > limit) throw new Error("Not enough storage left on your plan.");
-  db.storageUsedBytes += bytes;
+/**
+ * The file id to save for an image field: a new upload for a picked image
+ * (a data: URL), null when cleared, undefined when unchanged.
+ */
+async function imageField(value: string | null, previous: string | null, purpose: "logo" | "photo"): Promise<string | null | undefined> {
+  if (value === previous) return undefined;
+  if (value === null) return null;
+  if (!value.startsWith("data:")) return undefined;
+  const blob = await (await fetch(value)).blob();
+  if (blob.size > MAX_IMAGE_BYTES) throw new Error("Images must be 1 MB or smaller.");
+  const uploaded = await api.upload<{ id: string }>(`/uploads?purpose=${purpose}`, blob);
+  return uploaded.id;
 }
 
+let lastBusiness: BusinessProfile | null = null;
+let lastProfile: PersonalProfile | null = null;
+
 export const settingsService = {
-  async business(actor: Actor): Promise<BusinessProfile> {
-    await delay();
-    requirePermission(actor, "settings:business");
-    return structuredClone(db.business);
+  async business(_actor: Actor): Promise<BusinessProfile> {
+    lastBusiness = await api.get<BusinessProfile>("/settings/business");
+    return structuredClone(lastBusiness);
   },
 
-  async saveBusiness(actor: Actor, profile: BusinessProfile): Promise<void> {
-    await delay();
-    requirePermission(actor, "settings:business");
-    if (!profile.name.trim()) throw new Error("Organization name is required.");
-    if (profile.email && !isValidEmail(profile.email)) throw new Error("Enter a valid business email.");
-    checkImage(profile.logoDataUrl, db.business.logoDataUrl);
-    db.business = { ...profile, name: profile.name.trim() };
-    recordAudit(actor, "settings", "updated the business profile");
+  async saveBusiness(_actor: Actor, profile: BusinessProfile): Promise<void> {
+    const logoFileId = await imageField(profile.logoDataUrl, lastBusiness?.logoDataUrl ?? null, "logo");
+    const { logoDataUrl: _logo, ...rest } = profile;
+    await api.put("/settings/business", logoFileId === undefined ? rest : { ...rest, logoFileId });
+    await loadWorkspace().catch(() => undefined);
   },
 
-  async profile(actor: Actor): Promise<PersonalProfile> {
-    await delay();
-    const member = db.members.find((m) => m.id === actor.id);
-    return structuredClone(db.profiles[actor.id] ?? { name: member?.name ?? actor.name, email: member?.email ?? "", photoDataUrl: null });
+  async profile(_actor: Actor): Promise<PersonalProfile> {
+    lastProfile = await api.get<PersonalProfile>("/settings/profile");
+    return structuredClone(lastProfile);
   },
 
-  async saveProfile(actor: Actor, profile: PersonalProfile): Promise<void> {
-    await delay();
-    if (!profile.name.trim()) throw new Error("Name is required.");
-    checkImage(profile.photoDataUrl, db.profiles[actor.id]?.photoDataUrl ?? null);
-    db.profiles[actor.id] = { ...profile, name: profile.name.trim() };
-    db.members = db.members.map((m) => (m.id === actor.id ? { ...m, name: profile.name.trim() } : m));
+  async saveProfile(_actor: Actor, profile: PersonalProfile): Promise<void> {
+    const photoFileId = await imageField(profile.photoDataUrl, lastProfile?.photoDataUrl ?? null, "photo");
+    const { photoDataUrl: _photo, ...rest } = profile;
+    await api.put("/settings/profile", photoFileId === undefined ? rest : { ...rest, photoFileId });
   },
 
-  /** DEMO: no password is stored. The API must verify the current password and hash the new one. */
   async changePassword(_actor: Actor, current: string, next: string): Promise<void> {
-    await delay(400);
     if (!current) throw new Error("Enter your current password.");
     if (next.length < 10) throw new Error("Use at least 10 characters for the new password.");
     if (next === current) throw new Error("The new password must be different.");
+    await api.post("/auth/change-password", { current, next });
   },
 
-  async preferences(actor: Actor): Promise<Preferences> {
-    await delay();
-    return structuredClone(db.preferences[actor.id] ?? defaultPreferences());
+  async preferences(_actor: Actor): Promise<Preferences> {
+    return api.get<Preferences>("/settings/preferences");
   },
 
-  async savePreferences(actor: Actor, prefs: Preferences): Promise<void> {
-    await delay();
-    db.preferences[actor.id] = prefs;
+  async savePreferences(_actor: Actor, prefs: Preferences): Promise<void> {
+    await api.put("/settings/preferences", prefs);
   },
 
   async sessions(): Promise<UserSession[]> {
-    await delay();
-    return structuredClone(db.sessions);
+    return api.get<UserSession[]>("/sessions");
   },
 
-  async revokeSession(actor: Actor, id: string | "others"): Promise<void> {
-    await delay();
-    db.sessions = db.sessions.filter((s) => s.current || (id !== "others" && s.id !== id));
-    recordAudit(actor, "settings", id === "others" ? "signed out all other sessions" : "signed out a session");
+  async revokeSession(_actor: Actor, id: string | "others"): Promise<void> {
+    await api.delete(`/sessions/${encodeURIComponent(id)}`);
   },
 
-  async notificationPrefs(actor: Actor): Promise<NotificationPrefs> {
-    await delay();
-    return notificationPrefsFor(actor.id);
+  async notificationPrefs(_actor: Actor): Promise<NotificationPrefs> {
+    return api.get<NotificationPrefs>("/settings/notifications");
   },
 
-  async saveNotificationPrefs(actor: Actor, prefs: NotificationPrefs): Promise<void> {
-    await delay();
-    db.notificationPrefs[actor.id] = prefs;
+  async saveNotificationPrefs(_actor: Actor, prefs: NotificationPrefs): Promise<void> {
+    await api.put("/settings/notifications", prefs);
   },
 
-  async activity(actor: Actor): Promise<AuditEntry[]> {
-    await delay();
-    requirePermission(actor, "settings:audit");
-    return listAudit();
+  async activity(_actor: Actor): Promise<AuditEntry[]> {
+    return api.get<AuditEntry[]>("/audit-logs");
   },
-
 };

@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE campaign_recipients\n                     SET status = 'sent', provider_message_id = $3, sent_at = now(), updated_at = now()\n                     WHERE organization_id = $1 AND id = $2 AND status = 'sending'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "80fdc3313287a213099f7eff417d015151114c79e4173677cfaecc112fa6e997"
+}

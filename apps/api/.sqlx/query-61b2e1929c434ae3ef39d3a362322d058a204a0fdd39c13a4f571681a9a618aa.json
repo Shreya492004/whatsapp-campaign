@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO payment_checkouts (id, organization_id, purpose, plan_id, cycle, amount, invoice_id, provider_ref,\n                                        created_by_member_id, created_by_name)\n         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Text",
+        "Text",
+        "Int8",
+        "Uuid",
+        "Text",
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "61b2e1929c434ae3ef39d3a362322d058a204a0fdd39c13a4f571681a9a618aa"
+}

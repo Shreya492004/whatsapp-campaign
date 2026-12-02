@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT u.email, m.notification_prefs FROM organization_members m JOIN users u ON u.id = m.user_id\n         WHERE m.organization_id = $1 AND m.status = 'active' AND m.role = ANY($2)",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "email",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "notification_prefs",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "TextArray"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "0f158b73d05cc526d0544c376bb45e2be291cac60da50ab97147decd597f38df"
+}

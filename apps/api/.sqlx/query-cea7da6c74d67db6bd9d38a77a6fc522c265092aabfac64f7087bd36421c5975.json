@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE conversations\n         SET last_message_at = now(), last_message_preview = $3, last_customer_message_at = now(),\n             unread = unread + 1, account_id = COALESCE(account_id, $4),\n             status = CASE WHEN status = 'resolved' THEN 'open' ELSE status END,\n             resolved_at = CASE WHEN status = 'resolved' THEN NULL ELSE resolved_at END\n         WHERE organization_id = $1 AND id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "cea7da6c74d67db6bd9d38a77a6fc522c265092aabfac64f7087bd36421c5975"
+}

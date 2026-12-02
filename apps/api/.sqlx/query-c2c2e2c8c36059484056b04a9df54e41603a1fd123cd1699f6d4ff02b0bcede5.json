@@ -1,0 +1,27 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE message_templates\n         SET name = $3, language = $4, category = $5, account_id = $6, header_format = $7, header = $8,\n             header_media_name = $9, body = $10, footer = $11, buttons = $12, variables = $13, auth = $14,\n             status = 'draft', rejection_reason = NULL, provider_template_id = NULL, updated_at = now()\n         WHERE organization_id = $1 AND id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Text",
+        "Text",
+        "Uuid",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Jsonb",
+        "Jsonb",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "c2c2e2c8c36059484056b04a9df54e41603a1fd123cd1699f6d4ff02b0bcede5"
+}

@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT\n             (SELECT count(*) FROM organization_members\n               WHERE organization_id = $1 AND status = 'active')\n           + (SELECT count(*) FROM invitations\n               WHERE organization_id = $1 AND status = 'pending' AND expires_at > now())\n           AS \"used!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "used!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "7f8352cbd3265a7ca004414af1c5703c109636537227c9dc26ef61db261caf02"
+}

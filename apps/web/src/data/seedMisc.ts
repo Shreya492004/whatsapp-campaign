@@ -103,9 +103,9 @@ export const defaultNotificationPrefs: NotificationPrefs = {
 
 export const seedNotifications: AppNotification[] = [
   { id: "nt1", kind: "campaign", title: "Campaign completed", body: "\"Newsletter: new arrivals\" finished sending.", at: ago(4 * DAY - HOUR), link: "/app/campaigns/cp4", readBy: [] },
-  { id: "nt2", kind: "failed_messages", title: "Some messages failed", body: "A few messages in \"Early access for returning customers\" couldn't be delivered.", at: ago(12 * DAY), link: "/app/campaigns/cp3", readBy: ["m1"] },
+  { id: "nt2", kind: "failed_messages", title: "Some messages failed", body: "A few messages in \"Early access for returning customers\" couldn't be delivered.", at: ago(12 * DAY), link: "/app/campaigns/cp3", readBy: ["00000000-0000-4000-8000-000000020001"] },
   { id: "nt3", kind: "system", title: "WhatsApp number needs attention", body: "Demo Support lost its connection to Meta. Reconnect it to keep sending.", at: ago(3 * DAY), link: "/app/whatsapp", readBy: [] },
-  { id: "nt4", kind: "billing", title: "Payment failed, then recovered", body: "Your August payment failed and was retried successfully.", at: ago(78 * DAY), link: "/app/billing", readBy: ["m1", "m2"] },
+  { id: "nt4", kind: "billing", title: "Payment failed, then recovered", body: "Your August payment failed and was retried successfully.", at: ago(78 * DAY), link: "/app/billing", readBy: ["00000000-0000-4000-8000-000000020001", "00000000-0000-4000-8000-000000020002"] },
   { id: "nt5", kind: "invitation", title: "Invitation expired", body: "The invitation to meera@zenvora-demo.com expired before it was accepted.", at: ago(3 * DAY), link: "/app/team", readBy: [] },
 ];
 

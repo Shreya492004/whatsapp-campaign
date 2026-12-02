@@ -12,7 +12,7 @@ import { hasPermission } from "../../config/permissions";
 import { useAction } from "../../hooks/useAction";
 import { useResource } from "../../hooks/useResource";
 import { contactsService, EXPORT_LIMIT_ROWS, type ContactsSnapshot } from "../../services/contactsService";
-import type { Contact, Segment } from "../../types/contacts";
+import type { Contact, CustomField, Segment } from "../../types/contacts";
 import type { Actor } from "../../types/team";
 import { downloadFile } from "../../utils/csv";
 import { ContactDrawer } from "./components/ContactDrawer";
@@ -37,12 +37,25 @@ interface ContactsPageProps {
   title?: string;
 }
 
+/** Case-insensitive "contains" search, in one attribute or across all of them. */
+function matchesSearch(c: Contact, searchIn: string, q: string, fields: CustomField[]): boolean {
+  if (!q) return true;
+  const has = (v: string | null | undefined) => (v ?? "").toLowerCase().includes(q);
+  // Phone numbers match on digits, so spaces and brackets don't matter.
+  const digits = q.replace(/\D/g, "");
+  if (searchIn === "contact.name") return has(c.name);
+  if (searchIn === "contact.email") return has(c.email);
+  if (searchIn === "contact.phone") return digits.length > 0 && c.phone.includes(digits);
+  if (searchIn.startsWith("field.")) return has(c.fields[searchIn.slice("field.".length)]);
+  return has(c.name) || has(c.email) || (digits.length > 2 && c.phone.includes(digits)) || fields.some((f) => has(c.fields[f.key]));
+}
+
 export function ContactsPage({ actor, tab = "contacts", title = "Contacts" }: ContactsPageProps) {
   const navigate = useNavigate();
   const toast = useToast();
   const run = useAction();
   const resource = useResource(() => contactsService.list(actor), [actor]);
-  const [filters, setFilters] = useState<ContactFilterValues>({ query: "", tagId: "all", consent: "all", sort: "newest" });
+  const [filters, setFilters] = useState<ContactFilterValues>({ searchIn: "all", query: "", tagId: "all", consent: "all", sort: "newest" });
   const [page, setPage] = useState(1);
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [open, setOpen] = useState<Contact | null>(null);
@@ -60,12 +73,14 @@ export function ContactsPage({ actor, tab = "contacts", title = "Contacts" }: Co
     const data = resource.data;
     if (!data) return [];
     const q = filters.query.trim().toLowerCase();
-    const digits = q.replace(/\D/g, "");
+    // A deleted attribute falls back to searching everything.
+    const known = filters.searchIn.startsWith("contact.") || data.customFields.some((f) => `field.${f.key}` === filters.searchIn);
+    const searchIn = known ? filters.searchIn : "all";
     const rows = data.contacts.filter(
       (c) =>
         (filters.tagId === "all" || (filters.tagId === "default" ? c.tagIds.length === 0 : c.tagIds.includes(filters.tagId))) &&
         (filters.consent === "all" || c.consent === filters.consent) &&
-        (!q || c.name.toLowerCase().includes(q) || (c.email ?? "").includes(q) || (digits.length > 2 && c.phone.includes(digits))),
+        matchesSearch(c, searchIn, q, data.customFields),
     );
     return rows.sort((a, b) =>
       filters.sort === "name" ? a.name.localeCompare(b.name) : filters.sort === "oldest" ? a.createdAt.localeCompare(b.createdAt) : b.createdAt.localeCompare(a.createdAt),
@@ -93,7 +108,7 @@ export function ContactsPage({ actor, tab = "contacts", title = "Contacts" }: Co
   function askDelete(ids: string[], label: string) {
     setConfirm({
       title: `Delete ${label}?`,
-      message: "Deleted contacts can't be recovered. Their opt-in records are removed too, so export first if you need them.",
+      message: "Deleted contacts can't be recovered. Their opt-in records, chats, notes and sequence progress are removed too, so export first if you need them.",
       confirmLabel: "Delete",
       destructive: true,
       onConfirm: async () => {
@@ -161,7 +176,7 @@ export function ContactsPage({ actor, tab = "contacts", title = "Contacts" }: Co
           <section className="tab-panel" role={isCustomers ? undefined : "tabpanel"} id={`panel-${tab}`} aria-labelledby={isCustomers ? undefined : `tab-${tab}`}>
             {tab === "contacts" && (
               <>
-                <ContactFilters value={filters} tags={data.tags} onChange={(v) => { setFilters(v); setPage(1); }} />
+                <ContactFilters value={filters} tags={data.tags} customFields={data.customFields} onChange={(v) => { setFilters(v); setPage(1); }} />
                 {selected.size > 0 && canManage && (
                   <div className="bulk-bar" role="region" aria-label="Bulk actions">
                     <strong>{selected.size} selected</strong>
@@ -304,6 +319,11 @@ export function ContactsPage({ actor, tab = "contacts", title = "Contacts" }: Co
                 const tag = await contactsService.saveTag(actor, name);
                 toast(`Tag "${tag.name}" created.`);
                 return tag;
+              }}
+              onCreateField={async (label, type) => {
+                const field = await contactsService.createField(actor, label, type);
+                toast(`Attribute "${field.label}" created.`);
+                return field;
               }}
               onSave={async (input) => {
                 if (editing && editing !== "new") await contactsService.update(actor, editing.id, input);

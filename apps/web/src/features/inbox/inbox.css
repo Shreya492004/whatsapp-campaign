@@ -352,3 +352,149 @@
 .thread-layout {
   grid-template-columns: minmax(0, 1fr) 280px;
 }
+
+/* Quick views */
+.quick-views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 12px 12px 0;
+}
+
+.quick-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid #e3dcef;
+  border-radius: 999px;
+  background: #fff;
+  color: #5d586e;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+}
+
+.quick-chip.is-on {
+  border-color: #8b70e2;
+  background: #ede6ff;
+  color: #5c40b2;
+  font-weight: 600;
+}
+
+.quick-count {
+  min-width: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #f3f0f9;
+  color: #5d586e;
+  font-size: 11px;
+  text-align: center;
+}
+
+.quick-chip.is-on .quick-count {
+  background: #fff;
+}
+
+.conv-star {
+  width: 13px;
+  height: 13px;
+  margin-right: 4px;
+  vertical-align: -1px;
+  fill: #f2b21b;
+  stroke: #d99a00;
+}
+
+.star-toggle .btn-icon {
+  fill: none;
+}
+
+.star-toggle.is-on .btn-icon {
+  fill: #f2b21b;
+  stroke: #d99a00;
+}
+
+
+.thread-blocked {
+  margin: 0 16px;
+}
+
+mark.mention {
+  padding: 0 2px;
+  border-radius: 4px;
+  background: #ede6ff;
+  color: #5c40b2;
+  font-weight: 600;
+}
+
+/* Saved-reply and @mention picker */
+/* Shown in the normal flow above the text box, so scrolling panels never clip it. */
+.composer-picker {
+  max-height: 200px;
+  margin: 0;
+  padding: 4px;
+  overflow-y: auto;
+  border: 1px solid #e3dcef;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(40 24 90 / 12%);
+  list-style: none;
+}
+
+.composer-picker button {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+.composer-picker [aria-selected="true"] button,
+.composer-picker button:hover {
+  background: #f3effd;
+}
+
+/* Saved replies page */
+.replies-search {
+  max-width: 360px;
+}
+
+.reply-shortcut {
+  color: #5c40b2;
+  font-weight: 600;
+}
+
+.reply-text {
+  display: -webkit-box;
+  max-width: 560px;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.reply-preview {
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+  border-radius: 10px;
+  background: #efeae2;
+}
+
+.reply-preview .msg {
+  max-width: 100%;
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.rating-demo {
+  display: grid;
+  gap: 6px;
+}

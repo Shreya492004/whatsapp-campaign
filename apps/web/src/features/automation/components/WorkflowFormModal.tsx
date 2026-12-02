@@ -4,6 +4,7 @@ import { SelectField, TextAreaField, TextField } from "../../../components/commo
 import { Modal } from "../../../components/common/Modal";
 import { WORKFLOW_TYPES } from "../../../config/automation";
 import { errorMessage } from "../../../hooks/useAction";
+import { chatbotService } from "../../../services/chatbotService";
 import type { Workflow, WorkflowType } from "../../../types/automation";
 import type { Member } from "../../../types/team";
 
@@ -79,6 +80,17 @@ function WorkflowForm({ workflow, agents, onClose, onSave }: WorkflowFormModalPr
           const onChange = (v: string) => setConfig({ ...config, [f.key]: v });
           if (f.kind === "textarea") return <TextAreaField key={f.key} label={f.label} hint={f.hint} rows={3} value={value} onChange={(e) => onChange(e.target.value)} className="span-2" />;
           if (f.kind === "select") return <SelectField key={f.key} label={f.label} hint={f.hint} value={value} onChange={(e) => onChange(e.target.value)} options={f.options ?? []} />;
+          if (f.kind === "chatbot")
+            return (
+              <SelectField
+                key={f.key}
+                label={f.label}
+                hint={f.hint}
+                value={value}
+                onChange={(e) => onChange(e.target.value)}
+                options={[{ value: "", label: "No chatbot" }, ...chatbotService.listNow().map((b) => ({ value: b.id, label: b.enabled ? b.name : `${b.name} (off)` }))]}
+              />
+            );
           if (f.kind === "agent")
             return (
               <SelectField

@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE organizations SET routing_last_assigned = routing_last_assigned || jsonb_build_object($2::text, $3::text)\n                 WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "034d1233e4e5b87bfb520f09797c3b9e8d9b508f40011f3edf03c628578dc0e8"
+}

@@ -1,0 +1,21 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE keyword_actions SET keywords = $3, match = $4, reply = $5, saved_reply_id = $6, chatbot_id = $7,\n                   opt_out = $8, updated_at = now()\n                 WHERE organization_id = $1 AND id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "TextArray",
+        "Text",
+        "Text",
+        "Uuid",
+        "Uuid",
+        "Bool"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "d4084b718da2b2dc500ed8dbbd0541ebe2ae4101fc47b8e18b7188a96f71a513"
+}

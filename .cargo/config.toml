@@ -1,0 +1,20 @@
+# Repo-wide Cargo settings. Cargo reads this file from any directory inside the
+# repo, including `cargo run --manifest-path apps/api/Cargo.toml` from the root.
+
+# This machine builds with the x86_64-pc-windows-gnu toolchain without
+# Visual Studio. `windows-sys` generates import libraries with dlltool, which
+# needs a full binutils (dlltool + as). MSYS2's UCRT64 binutils provide it.
+# Only Windows GNU builds read this section; Linux/Docker builds ignore it.
+# If MSYS2 lives elsewhere on your machine, change this path.
+[target.x86_64-pc-windows-gnu]
+rustflags = ["-C", "dlltool=C:/msys64/ucrt64/bin/dlltool.exe"]
+
+[env]
+# Local development database from compose.dev.yaml (port 5434). Used by
+# `cargo test` (#[sqlx::test] creates throwaway databases on this server).
+# A DATABASE_URL already set in the environment wins over this value.
+DATABASE_URL = "postgres://zenvora:zenvora@127.0.0.1:5434/zenvora"
+# Compile sqlx::query! macros from the committed apps/api/.sqlx files, so a
+# build never needs a running database. `npm run sqlx:prepare` regenerates them
+# (it sets SQLX_OFFLINE=false for its own run).
+SQLX_OFFLINE = "true"

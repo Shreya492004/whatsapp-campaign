@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: zenvora
+          POSTGRES_PASSWORD: zenvora
+          POSTGRES_DB: zenvora
+        ports:
+          - 5434:5432
+        options: >-
+          --health-cmd "pg_isready -U zenvora -d zenvora"
+          --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      DATABASE_URL: postgres://zenvora:zenvora@127.0.0.1:5434/zenvora
+      SQLX_OFFLINE: "true"
+      CARGO_TERM_COLOR: always
+    defaults:
+      run:
+        working-directory: apps/api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: apps/api
+      - run: cargo fmt --all --check
+      - run: cargo clippy --all-targets --locked -- -D warnings
+      # The committed .sqlx data must match the queries (sqlx:prepare was run).
+      - run: cargo run --locked -p zenvora-migrate
+      - run: cargo test --locked
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test --workspace=@zenvora/web
+      - run: npm run build --workspace=@zenvora/web
+
+  images:
+    runs-on: ubuntu-latest
+    needs: [api, web]
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f deploy/api.Dockerfile -t zenvora-api:ci .
+      - run: docker build -f deploy/web.Dockerfile -t zenvora-web:ci .

@@ -1,0 +1,111 @@
+.route-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.route-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid #eee9f6;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.route-item.is-off {
+  opacity: 0.6;
+}
+
+.route-copy {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 240px;
+}
+
+.rule-position {
+  display: inline-grid;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  background: #ede6ff;
+  color: #5c40b2;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.team-card {
+  display: grid;
+  gap: 10px;
+}
+
+.team-members {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.team-members li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #faf9fd;
+}
+
+.team-members li.is-picked {
+  background: #e9f7ef;
+  font-weight: 600;
+}
+
+.load-full {
+  color: #b42318;
+  font-weight: 600;
+}
+
+.route-settings {
+  display: grid;
+  gap: 14px;
+  max-width: 640px;
+}
+
+.route-tester {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+}
+
+.route-tester .form {
+  display: grid;
+  gap: 12px;
+}
+
+.route-result {
+  display: grid;
+  gap: 10px;
+}
+
+.route-result .panel-title {
+  margin: 0;
+}
+
+.route-result p {
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .route-tester {
+    grid-template-columns: 1fr;
+  }
+}

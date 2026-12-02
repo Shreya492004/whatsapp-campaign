@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE invitations SET status = 'expired'\n         WHERE organization_id = $1 AND status = 'pending' AND expires_at <= now()",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "9cba3b8ab5cf057f4b01340dd04c84a9b8dcf5fafe473338342f7bc8146c757b"
+}

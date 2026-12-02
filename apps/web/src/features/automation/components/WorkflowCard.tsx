@@ -1,6 +1,7 @@
 import { Button } from "../../../components/common/Button";
 import { Switch } from "../../../components/common/Fields";
 import { WORKFLOW_TYPES } from "../../../config/automation";
+import { chatbotService } from "../../../services/chatbotService";
 import type { Workflow } from "../../../types/automation";
 import { formatRelative } from "../../../utils/format";
 
@@ -15,8 +16,10 @@ interface WorkflowCardProps {
 function summary(w: Workflow): string {
   const c = w.config;
   switch (w.type) {
-    case "welcome":
-      return `Replies: "${c.message}"`;
+    case "welcome": {
+      const bot = c.chatbotId ? chatbotService.listNow().find((b) => b.id === c.chatbotId) : null;
+      return `Replies: "${c.message}"${bot ? `, then starts chatbot "${bot.name}"` : ""}`;
+    }
     case "keyword":
       return `Keywords: ${c.keywords}`;
     case "business_hours":

@@ -32,7 +32,7 @@ export function InviteAcceptPage() {
     setBusy(true);
     setError(null);
     try {
-      const { orgId, actor } = await teamService.acceptInvitation(invitationId, { name });
+      const { orgId, actor } = await teamService.acceptInvitation(invitationId, { name, password });
       signInOrg(orgId, actor);
       navigate("/app");
     } catch (err) {

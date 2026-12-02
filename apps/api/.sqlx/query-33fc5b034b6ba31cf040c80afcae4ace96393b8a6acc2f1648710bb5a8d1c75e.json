@@ -1,0 +1,30 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE user_sessions\n           SET previous_token_hash = token_hash,\n               token_hash = $2,\n               rotated_at = now(),\n               last_active_at = now(),\n               expires_at = now() + make_interval(days => $3)\n           WHERE token_hash = $1 AND revoked_at IS NULL AND expires_at > now()\n           RETURNING id AS session_id, user_id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "session_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "user_id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Bytea",
+        "Bytea",
+        "Int4"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "33fc5b034b6ba31cf040c80afcae4ace96393b8a6acc2f1648710bb5a8d1c75e"
+}

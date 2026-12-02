@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO organizations (id, name, email, phone, address, timezone, storage_used_bytes, created_at)\n         VALUES ($1, 'Demo Company', 'hello@demo-company.example', '+91 98765 43210',\n                 '4th Floor, Example Tower, Bandra Kurla Complex, Mumbai 400051', 'Asia/Kolkata',\n                 1975684956, now() - interval '270 days')\n         ON CONFLICT (id) DO NOTHING",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "e62ec5668e7f2554de40749d0486b1cfba5e1daf09e46f53fb902453f15bc15b"
+}

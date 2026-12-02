@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO custom_fields (id, organization_id, key, label, type) VALUES ($1, $2, $3, $4, $5)\n             ON CONFLICT (id) DO NOTHING",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "a9585ef1031af9205b376333a81c5214c0cdec0b3cbc3bcba2bea3787853c66a"
+}

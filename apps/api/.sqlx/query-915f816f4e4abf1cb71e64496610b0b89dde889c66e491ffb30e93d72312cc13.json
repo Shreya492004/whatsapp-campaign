@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT count(DISTINCT r.contact_id) AS \"n!\"\n                   FROM campaign_recipients r JOIN campaigns c ON c.organization_id = r.organization_id AND c.id = r.campaign_id\n                   WHERE r.organization_id = $1 AND c.account_id = $2\n                     AND r.status NOT IN ('queued', 'sending') AND r.updated_at >= now() - interval '1 day'",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "n!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "915f816f4e4abf1cb71e64496610b0b89dde889c66e491ffb30e93d72312cc13"
+}

@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE whatsapp_accounts\n         SET quality = COALESCE($3, quality), messaging_limit = COALESCE($4, messaging_limit)\n         WHERE organization_id = $1 AND phone_number_id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "f4e8ee2dfcfc2bbcd72a7b1e17cb353dd8acb6cf15d98f34323e349985debf69"
+}

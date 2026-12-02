@@ -1,0 +1,41 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT count(*) FILTER (WHERE status NOT IN ('queued', 'failed', 'sending', 'excluded')) AS \"sent!\",\n                      count(*) FILTER (WHERE status IN ('delivered', 'read')) AS \"delivered!\",\n                      count(*) FILTER (WHERE status = 'read') AS \"read!\",\n                      count(*) FILTER (WHERE status = 'failed') AS \"failed!\"\n               FROM campaign_recipients WHERE organization_id = $1 AND updated_at >= $2",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "sent!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "delivered!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "read!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 3,
+        "name": "failed!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Timestamptz"
+      ]
+    },
+    "nullable": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "f8da394bd79fc8e45b0aa941a3089b9536462f4d6759e44422a3508c88e5a410"
+}

@@ -7,7 +7,7 @@ import { PageHeader } from "../../components/common/PageHeader";
 import { ResourceView } from "../../components/common/ResourceView";
 import { useAction } from "../../hooks/useAction";
 import { useResource } from "../../hooks/useResource";
-import { resetDemoData } from "../../services/persistence";
+import { resetDemoData } from "../../services/superAdminStore";
 import { superAdminService } from "../../services/superAdminService";
 import type { IntegrationIncident } from "../../types/superAdmin";
 import { capitalize } from "../../utils/format";

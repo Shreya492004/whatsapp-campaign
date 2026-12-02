@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT k FROM keyword_actions, unnest(keywords) AS k\n         WHERE organization_id = $1 AND ($2::uuid IS NULL OR id <> $2) AND k = ANY($3) LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "k",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "TextArray"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "bda9c8fa93a8c01bac56b55567f2150287edfa8d30fc0fde600a3ea5ddf6ede1"
+}

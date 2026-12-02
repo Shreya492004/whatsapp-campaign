@@ -23,3 +23,13 @@ Thumbs.db
 
 # Local editor settings
 .idea/
+
+# Rust
+target/
+# sqlx offline query data (.sqlx/) is committed on purpose.
+
+# Build output of helper scripts
+apps/web/scripts/.build/
+apps/api/.data/
+
+deploy/.env

@@ -1,0 +1,21 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE chatbots SET name = $3, description = $4, trigger = $5, blocks = $6, connections = $7,\n           updated_at = now(), updated_by = $8\n         WHERE organization_id = $1 AND id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Text",
+        "Jsonb",
+        "Jsonb",
+        "Jsonb",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "d427c2ce2840fc90baf21de655fce7984cec065bba9f7e28079fc5c0a037e3e1"
+}

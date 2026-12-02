@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE invitations\n         SET status = 'pending', sent_at = now(), expires_at = now() + make_interval(days => $3)\n         WHERE organization_id = $1 AND id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Int4"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "ace16ad577929d8fc320019fc80b9e694aaebd0b2c42a2fe05c86875d27124ff"
+}

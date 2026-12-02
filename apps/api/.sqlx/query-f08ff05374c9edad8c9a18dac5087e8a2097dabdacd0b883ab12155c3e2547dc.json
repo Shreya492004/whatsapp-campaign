@@ -1,0 +1,41 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT count(*) FILTER (WHERE assignee_member_id = $2 AND status = 'open') AS \"open!\",\n                      count(*) FILTER (WHERE assignee_member_id = $2 AND status = 'pending') AS \"pending!\",\n                      count(*) FILTER (WHERE assignee_member_id = $2 AND resolved_at >= date_trunc('day', now())) AS \"resolved_today!\",\n                      count(*) FILTER (WHERE assignee_member_id IS NULL AND status <> 'resolved') AS \"unassigned!\"\n               FROM conversations WHERE organization_id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "open!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "pending!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "resolved_today!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 3,
+        "name": "unassigned!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "f08ff05374c9edad8c9a18dac5087e8a2097dabdacd0b883ab12155c3e2547dc"
+}

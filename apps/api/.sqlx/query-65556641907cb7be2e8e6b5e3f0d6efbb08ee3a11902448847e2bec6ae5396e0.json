@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO workflow_runs (organization_id, workflow_id, workflow_name, contact_name, result, detail)\n         VALUES ($1, $2, $3, $4, 'success', 'Notified about a conversation unanswered for 30 minutes.')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "65556641907cb7be2e8e6b5e3f0d6efbb08ee3a11902448847e2bec6ae5396e0"
+}

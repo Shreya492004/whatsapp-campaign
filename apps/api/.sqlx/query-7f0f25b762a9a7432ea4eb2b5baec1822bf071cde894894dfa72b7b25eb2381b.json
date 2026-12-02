@@ -1,0 +1,34 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT max_open_per_agent, fallback_team_id, routing_last_assigned FROM organizations WHERE id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "max_open_per_agent",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 1,
+        "name": "fallback_team_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "routing_last_assigned",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      true,
+      true,
+      false
+    ]
+  },
+  "hash": "7f0f25b762a9a7432ea4eb2b5baec1822bf071cde894894dfa72b7b25eb2381b"
+}

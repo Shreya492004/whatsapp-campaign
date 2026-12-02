@@ -1,0 +1,34 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT count(*) FILTER (WHERE status = 'approved') AS \"approved!\",\n                      count(*) FILTER (WHERE status = 'pending') AS \"pending!\",\n                      count(*) FILTER (WHERE status IN ('rejected', 'paused')) AS \"rejected!\"\n               FROM message_templates WHERE organization_id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "approved!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "pending!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "rejected!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "8e3c2cf59bd1ad675a5ea85c394badb494d69f480503dc7ede36229c85ebe682"
+}

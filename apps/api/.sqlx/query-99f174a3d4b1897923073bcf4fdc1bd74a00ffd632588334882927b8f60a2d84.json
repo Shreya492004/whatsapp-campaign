@@ -1,0 +1,76 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id, keywords, match AS match_kind, reply, saved_reply_id, chatbot_id, opt_out, enabled, triggered, updated_at\n           FROM keyword_actions WHERE organization_id = $1 ORDER BY position, updated_at",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "keywords",
+        "type_info": "TextArray"
+      },
+      {
+        "ordinal": 2,
+        "name": "match_kind",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "reply",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "saved_reply_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 5,
+        "name": "chatbot_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 6,
+        "name": "opt_out",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 7,
+        "name": "enabled",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 8,
+        "name": "triggered",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 9,
+        "name": "updated_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "99f174a3d4b1897923073bcf4fdc1bd74a00ffd632588334882927b8f60a2d84"
+}

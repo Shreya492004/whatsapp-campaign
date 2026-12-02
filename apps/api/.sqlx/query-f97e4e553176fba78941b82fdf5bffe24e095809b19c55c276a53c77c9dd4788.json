@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO workflows (organization_id, name, type, config, position)\n                 VALUES ($1, $2, $3, $4,\n                   (SELECT COALESCE(max(position) + 1, 0) FROM workflows WHERE organization_id = $1))",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "f97e4e553176fba78941b82fdf5bffe24e095809b19c55c276a53c77c9dd4788"
+}

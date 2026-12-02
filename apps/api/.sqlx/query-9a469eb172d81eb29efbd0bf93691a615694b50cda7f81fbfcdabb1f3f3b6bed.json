@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM contact_tags WHERE organization_id = $1 AND contact_id = $2 AND NOT (tag_id = ANY($3))",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "UuidArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "9a469eb172d81eb29efbd0bf93691a615694b50cda7f81fbfcdabb1f3f3b6bed"
+}

@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE conversations\n         SET blocked = $3,\n             status = CASE WHEN $3 THEN 'resolved' ELSE status END,\n             resolved_at = CASE WHEN $3 THEN now() ELSE resolved_at END\n         WHERE organization_id = $1 AND id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Bool"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "680afe0f8adf63361e7bc0a68395c43d3b3a2f1a01e090f8b1049531fda74ee3"
+}
